@@ -7,18 +7,19 @@ Repo LaTeX praskripsi (proposal) Informatika UPN "Veteran" Jawa Timur, kelas `up
 ## Status
 - **Praskripsi.** Bab I–III saja.
 - Eksperimen 14–20 Okt 2026 (satu minggu) hanya **uji coba awal**. Eksperimen final dijalankan Februari 2027 dengan data Oktober 2026 – Februari 2027.
-- **Hasil eksperimen tidak boleh muncul di Bab I–III**, termasuk angka MAE, persentase vs Naive, model/metode/horizon terbaik. Yang boleh: desain, deskripsi data, alasan pemilihan metode, literatur, dan angka dari paper orang lain yang tercatat di kartu.
+- **ARAH BARU (1 Des 2026):** penelitian pendahuluan **sudah dijalankan** (data 10 Okt – 9 Nov 2026): **XGBoost + TPE**, *candle* 5 menit, horizon 5 menit, data latih 80%. Skripsi berfokus pada satu model + satu metode; model/metode/pembagian data lain, Naive, dan *default* menjadi pembanding. Metode optimasi 7 dari 4 *framework* (Grid, Random, TPE, CMA-ES, GA di Optuna; GP di scikit-optimize; PSO di Nevergrad). QMC dan Tahap 4 dikeluarkan. **Uji DM, HLN, dan Holm dihapus (arahan dosen).** Bab I–III akan dirombak mengikuti kerangka daftar isi di `konteks_skripsi_v*` Bagian 5. Rincian: `hasil_riset_v4*` blok ARAH BARU, hasil: `hasil_eksperimen_v*` Bagian 3a. **Jangan merombak naskah sebelum ada brief.**
+- **Hasil eksperimen tidak boleh muncul di Bab I–III**, termasuk angka MAE, persentase vs Naive, model/metode/horizon terbaik. Yang boleh: desain, deskripsi data, alasan pemilihan metode, literatur, dan angka dari paper orang lain yang tercatat di kartu. Apakah hasil penelitian pendahuluan boleh disebut di proposal masih menunggu dosen; sampai itu, aturan ini tetap berlaku.
 
 ## Sumber konteks (`context/`) — selalu pakai nomor versi tertinggi
-- `kartu_paper_v3*.md` — **satu-satunya sumber klaim isi paper.** Ikuti baris "Boleh dikutip untuk" dan "Jangan". Tidak semua kartu wajib dipakai.
-- `hasil_riset_v3*.md` — posisi riset, penelitian terdahulu, research gap, desain ringkas.
-- `konteks_collector_data_v3*.md` — sistem pengumpulan data (API, cron, SQLite, candle/ticker).
-- `hasil_eksperimen_v3*.md` — desain terkunci, hasil uji coba awal (bukan hasil skripsi), dan source code `prediksi_btc`.
-- `konteks_skripsi_v3*.md` — arah penelitian dan aturan penulisan.
+- `kartu_paper_v*.md` — **satu-satunya sumber klaim isi paper.** Ikuti baris "Boleh dikutip untuk" dan "Jangan". Tidak semua kartu wajib dipakai.
+- `hasil_riset_v*.md` — posisi riset, penelitian terdahulu, research gap, desain ringkas.
+- `konteks_collector_data_v*.md` — sistem pengumpulan data (API, cron, SQLite, candle/ticker).
+- `hasil_eksperimen_v*.md` — desain terkunci, hasil uji coba awal (bukan hasil skripsi), dan source code `prediksi_btc`.
+- `konteks_skripsi_v*.md` — arah penelitian dan aturan penulisan.
 - `briefs/` — instruksi kerja per tugas.
 - `arsip/` — dokumen v2.x. **Jangan dipakai.**
 
-**Urutan otoritas:** brief terbaru > `kartu_paper_v3*` (isi paper) > `hasil_riset_v3*` > `konteks_collector_data_v3*` dan source code di `hasil_eksperimen_v3*` > `konteks_skripsi_v3*` > arsip.
+**Urutan otoritas:** brief terbaru > `kartu_paper_v*` (isi paper) > `hasil_riset_v*` > `konteks_collector_data_v*` dan source code di `hasil_eksperimen_v*` > `konteks_skripsi_v*` > arsip.
 
 ## Aturan menulis
 - **Jangan mengarang** angka, metadata referensi, klaim isi paper, atau parameter. Bila tidak bisa dipastikan, tulis komentar `% CEK: <alasan>` dan biarkan.
@@ -64,19 +65,19 @@ Repo LaTeX praskripsi (proposal) Informatika UPN "Veteran" Jawa Timur, kelas `up
 - Jangan commit/push kecuali Ferdi minta.
 
 ## Fakta kunci (ringkas)
-- Judul sementara: "Prediksi Harga BTC/IDR Jangka Pendek dengan Model Boosting dan Optimasi Hyperparameter" (23 Nov 2026); final diputuskan bersama dosen. Dosen pembimbing 1: Dr. Rizky Parlika, S.Kom., M.Kom.; pembimbing 2: Angga Lisdiyanto, S.Kom., M.Kom.
-- **Rumusan masalah:**
+- Judul sementara: "Prediksi Harga Bitcoin Jangka Pendek dengan Model Boosting dan Optimasi Hyperparameter" (`metadata.tex`, 1 Des 2026); usulan setelah penelitian pendahuluan: "Prediksi Harga Bitcoin Jangka Pendek dengan Model XGBoost dan Optimasi *Tree-structured Parzen Estimator*"; final diputuskan bersama dosen. Dosen pembimbing 1: Dr. Rizky Parlika, S.Kom., M.Kom.; pembimbing 2: Angga Lisdiyanto, S.Kom., M.Kom.
+- **Rumusan masalah** (versi naskah sekarang; usulan RM baru ada di `hasil_riset_v*` Bagian VI):
   1. Bagaimana membangun model XGBoost, LightGBM, CatBoost, dan AdaBoost untuk memprediksi harga BTC/IDR pada berbagai horizon prediksi?
   2. Bagaimana pengaruh optimasi *hyperparameter* terhadap akurasi keempat model tersebut?
   3. Model mana yang memiliki performa terbaik berdasarkan nilai MAE, RMSE, dan MAPE dibandingkan dengan Naive?
 - **Data:** API publik Indodax; *collector* Python dijalankan cron tiap 1 menit di VPS (UTC) dan disimpan di SQLite. *Candle* 1 menit dari `tradingview/history_v2` (`tf=1`). **Indodax tidak menyediakan candle 5 menit**, jadi *candle* 5 menit dibentuk dari agregasi *candle* 1 menit. Snapshot ticker ikut disimpan, tetapi tidak dipakai dalam eksperimen.
-- **Desain:**
+- **Desain lama (naskah `ddafadf`; sebagian sudah diganti, lihat ARAH BARU):**
   - horizon prediksi 1, 5, 15, 30, 60 menit (1 menit hanya untuk *candle* 1 menit); *time frame* *candle* 1 dan 5 menit;
   - harga *typical* (high+low+close)/3; target *log return*, dikonversi ke rupiah;
   - fitur dari harga dan volume *candle* saja;
   - model XGBoost, LightGBM, CatBoost, AdaBoost (AdaBoost.R2) + Naive;
-  - optimasi: default, Grid (27), Random, TPE, CMA-ES, GA (NSGA-II), QMC (30 *trial*); teknik tambahan *early stopping*, top-15 fitur, *loss* L1, *pruner* median;
-  - data latih ±80% + data uji 20% (*purging* berbasis waktu); validasi *walk-forward* 5 fold dengan *purging* berbasis waktu; Tahap 3 = panjang data latih 100/75/50%;
-  - metrik MAE, RMSE, MAPE, akurasi arah; uji Diebold-Mariano dengan koreksi HLN; koreksi Holm untuk uji berganda;
+  - optimasi: default, Grid (27), Random, TPE, CMA-ES, GA (NSGA-II) (30 *trial*); **sekarang** + GP dan PSO, tanpa QMC dan tanpa teknik tambahan;
+  - data latih ±80% + data uji 20% (*purging* berbasis waktu); validasi *walk-forward* 5 fold dengan *purging* berbasis waktu; Tahap 3 = panjang data latih 100/75/50% (**sekarang** pembagian data 80/70/60%, data uji tetap);
+  - metrik MAE, RMSE, MAPE, akurasi arah; uji Diebold-Mariano dengan koreksi HLN; koreksi Holm untuk uji berganda (**sekarang** DM/HLN/Holm dihapus);
   - Tahap 1 dan 2 memilih dari median MAE validasi vs Naive 4 model (rata-rata dua nilai tengah); RM2 diuji dengan DM metode optimasi terpilih vs default (keluarga Holm sendiri).
-- **Menunggu keputusan dosen:** ada/tidaknya aplikasi web, aturan menentukan "model terbaik" (dikunci sebelum eksperimen final), QMC 30/32, multi-*seed*, dan 7 hal dari panduan format (`hasil_riset_v3*` Bagian IX no. 9). Periode data sudah pasti: 10 Okt 2026 – 10 Feb 2027.
+- **Menunggu keputusan dosen:** ada/tidaknya aplikasi web, aturan menentukan "model terbaik" (dikunci sebelum eksperimen final), multi-*seed*, 7 hal dari panduan format, dan 5 pertanyaan arah baru 1 Des 2026 (`hasil_riset_v*` blok ARAH BARU butir 10). Periode data sudah pasti: 10 Okt 2026 – 10 Feb 2027.
