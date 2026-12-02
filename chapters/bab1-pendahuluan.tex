@@ -1,6 +1,6 @@
 \chapter{Pendahuluan}
 % Bab I v3.0 -- prediksi harga BTC/IDR dengan model boosting.
-% Sumber klaim: context/kartu_paper_v3.7.md (kode kartu di komentar).
+% Sumber klaim: context/kartu_paper_v3.8.md (kode kartu di komentar).
 % Versi v2.9 diarsipkan di chapters/arsip-v2.9/bab1-pendahuluan.tex.
 
 \section{Latar Belakang}
@@ -54,9 +54,13 @@ pasar Bitcoin ditemukan mendekati kondisi tersebut \cite{yi2023}. Pada data per 
 hanya sekitar 51 sampai 56 persen, sedikit di atas tebakan acak 50 persen
 \cite{jaquart2021}. Pada data harian, model naive bahkan
 lebih akurat daripada model \textit{machine learning}. Untuk Bitcoin, nilai \textit{Mean Absolute Percentage Error} (MAPE)
-model naive 1,296\%, sedangkan XGBoost 1,902\% \cite{puoti2024}. Karena itu,
-prediksi model perlu dibandingkan dengan Naive, yaitu tebakan bahwa harga
-tidak berubah.
+model naive 1,296\%, sedangkan XGBoost 1,902\% \cite{puoti2024}.
+% [kartu B9] Tabel 4 hlm. 17; hlm. 26
+Hasil serupa ditemukan pada prediksi harga Bitcoin satu hari ke depan.
+Prediksi XGBoost kalah dari \textit{random walk}, yaitu tebakan bahwa harga
+besok sama dengan harga hari ini \cite{araichi2026}. Karena itu, prediksi
+model perlu dibandingkan dengan Naive, yaitu tebakan bahwa harga tidak
+berubah.
 
 % P4 -- [kartu B1, A1, F1]
 Salah satu kelompok model yang dipakai untuk prediksi harga kripto
@@ -65,22 +69,43 @@ hasil yang baik untuk \textit{return} Bitcoin harian \cite{bouteska2024}.
 Penelitian ini memakai empat model boosting, yaitu XGBoost, LightGBM,
 CatBoost, dan AdaBoost. Akurasi model boosting bergantung pada
 pengaturan \textit{hyperparameter}, yaitu pengaturan model yang ditetapkan
-sebelum pelatihan. Namun, pada sebagian penelitian, pengaturan tersebut kurang
-diperhatikan. Ada penelitian kripto yang memakai pengaturan \textit{default} tanpa \textit{tuning} \cite{rodrigues2025}, dan ada yang hanya memakai Grid Search
-\cite{bouteska2024,jaquart2021}. Padahal, Random Search ditemukan lebih
-efisien daripada Grid Search \cite{bergstra2012}. Bukti tersebut berasal dari
-eksperimen pada jaringan saraf, bukan dari model boosting untuk harga kripto,
-sehingga masih perlu diuji.
+sebelum pelatihan.
+% [kartu E11] hlm. PDF 14, 29 (data klasifikasi)
+Perbandingan XGBoost, LightGBM, dan CatBoost pada 28 kumpulan data
+menunjukkan bahwa XGBoost dan LightGBM dengan pengaturan \textit{default}
+memberi hasil paling lemah. Hasilnya lebih buruk daripada XGBoost dan CatBoost
+yang dioptimasi \cite{bentejac2021}.
+% [kartu F23] hlm. 163825--163828
+Namun, optimasi tidak selalu memperbaiki model. Pada prediksi harga saham,
+pengaruh optimasi berbeda antarmodel, dan sebagian model justru memburuk karena
+\textit{overfitting} \cite{hoque2021}.
+% [kartu A1, B14, B1, B2]
+Pada penelitian kripto, pengaturan tersebut juga sering kurang diperhatikan.
+Ada penelitian yang memakai pengaturan \textit{default} tanpa \textit{tuning}
+\cite{rodrigues2025,chen2020}, dan ada yang hanya memakai Grid Search
+\cite{bouteska2024,jaquart2021}.
+% [kartu F1, F13, F18]
+Padahal, Random Search ditemukan lebih efisien daripada Grid Search
+\cite{bergstra2012}, dan TPE lebih efisien daripada Random Search
+\cite{bergstra2013}. Pada perbandingan beberapa metode optimasi, TPE juga
+biasanya unggul pada model \textit{gradient boosting} \cite{motz2022}. Bukti
+tersebut berasal dari data gambar, data klasifikasi, dan data manufaktur,
+bukan dari harga kripto, sehingga masih perlu diuji.
 
 % P5 -- [kartu B3, B2, A1]
-Celah penelitian muncul dari dua hal. Pertama, sebagian penelitian
-\textit{intraday} Bitcoin masih memprediksi arah pergerakan harga, bukan nilai
-harganya \cite{akyildirim2023}. Hasil seperti itu belum menjawab berapa
-harga yang akan terjadi. Kedua, penelitian yang paling dekat memprediksi nilai
-harga kripto per menit masih punya beberapa kekurangan \cite{rodrigues2025}.
+% [kartu B9, B12, B3, B14, A1]
+Celah penelitian muncul dari tiga hal. Pertama, penelitian yang memakai
+XGBoost untuk harga atau \textit{return} kripto umumnya memakai data harian
+\cite{araichi2026,liu2023ribaf}. Kedua, penelitian \textit{intraday} Bitcoin,
+termasuk yang memakai data 5 menit, sebagian besar memprediksi arah pergerakan
+harga, bukan nilai harganya \cite{akyildirim2023,chen2020}. Hasil seperti itu
+belum menjawab berapa harga yang akan terjadi. Ketiga, penelitian yang paling
+dekat memprediksi nilai harga kripto per menit masih punya beberapa kekurangan
+\cite{rodrigues2025}.
 Penelitian tersebut tidak melakukan \textit{tuning} pada model boosting, tidak memakai pembanding
-naive, dan melakukan normalisasi sebelum data dibagi, sehingga informasi dari data uji ikut masuk ke data latih. Dari literatur yang dibaca, belum ada penelitian yang memprediksi harga Bitcoin dalam rupiah (BTC/IDR) dengan membandingkan
-keempat model boosting yang semuanya dioptimasi.
+naive, dan melakukan normalisasi sebelum data dibagi, sehingga informasi dari data uji ikut masuk ke data latih. Dari literatur yang dibaca, belum ditemukan penelitian yang memprediksi nilai
+harga Bitcoin dalam rupiah (BTC/IDR) pada data per menit dengan model boosting
+yang dioptimasi dan dibandingkan dengan Naive.
 
 % P5b -- hipotesis (dugaan, bukan hasil)
 Berdasarkan uraian tersebut, penelitian ini menduga bahwa optimasi
