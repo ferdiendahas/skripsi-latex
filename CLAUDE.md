@@ -65,11 +65,12 @@ Repo LaTeX praskripsi (proposal) Informatika UPN "Veteran" Jawa Timur, kelas `up
 - Jangan commit/push kecuali Ferdi minta.
 
 ## Fakta kunci (ringkas)
-- Judul sementara: "Prediksi Harga Bitcoin Jangka Pendek dengan Model Boosting dan Optimasi Hyperparameter" (`metadata.tex`, 1 Des 2026); usulan setelah penelitian pendahuluan: "Prediksi Harga Bitcoin Jangka Pendek dengan Model XGBoost dan Optimasi *Tree-structured Parzen Estimator*"; final diputuskan bersama dosen. Dosen pembimbing 1: Dr. Rizky Parlika, S.Kom., M.Kom.; pembimbing 2: Angga Lisdiyanto, S.Kom., M.Kom.
-- **Rumusan masalah** (versi naskah sekarang; usulan RM baru ada di `hasil_riset_v*` Bagian VI):
-  1. Bagaimana membangun model XGBoost, LightGBM, CatBoost, dan AdaBoost untuk memprediksi harga BTC/IDR pada berbagai horizon prediksi?
-  2. Bagaimana pengaruh optimasi *hyperparameter* terhadap akurasi keempat model tersebut?
-  3. Model mana yang memiliki performa terbaik berdasarkan nilai MAE, RMSE, dan MAPE dibandingkan dengan Naive?
+- Judul: "Prediksi Harga Bitcoin Jangka Pendek dengan Model XGBoost dan Optimasi Tree-structured Parzen Estimator" (`metadata.tex`, diganti Ferdi 2 Des 2026 sesudah penelitian pendahuluan; sebelumnya "... dengan Model Boosting dan Optimasi Hyperparameter"); tetap dikonfirmasi ke dosen. Dosen pembimbing 1: Dr. Rizky Parlika, S.Kom., M.Kom.; pembimbing 2: Angga Lisdiyanto, S.Kom., M.Kom.
+- **Rumusan masalah** (dipakai di Bab I sejak 2 Des 2026; fokus XGBoost + TPE diputuskan Ferdi):
+  1. Bagaimana membangun model XGBoost dengan optimasi TPE untuk memprediksi harga Bitcoin jangka pendek?
+  2. Bagaimana pengaruh optimasi TPE terhadap akurasi model XGBoost dibandingkan dengan pengaturan *default* dan metode optimasi lain?
+  3. Bagaimana performa model XGBoost dibandingkan dengan Naive dan model lain berdasarkan nilai MAE, RMSE, dan MAPE?
+  Bab I tidak menyebut hasil penelitian pendahuluan (menunggu dosen, butir 10a). Bab II–III masih memuat alur empat model dan tiga tahap; perombakan menunggu brief Bab III.
 - **Data:** API publik Indodax; *collector* Python dijalankan cron tiap 1 menit di VPS (UTC) dan disimpan di SQLite. *Candle* 1 menit dari `tradingview/history_v2` (`tf=1`). **Indodax tidak menyediakan candle 5 menit**, jadi *candle* 5 menit dibentuk dari agregasi *candle* 1 menit. Snapshot ticker ikut disimpan, tetapi tidak dipakai dalam eksperimen.
 - **Desain lama (naskah `ddafadf`; sebagian sudah diganti, lihat ARAH BARU):**
   - horizon prediksi 1, 5, 15, 30, 60 menit (1 menit hanya untuk *candle* 1 menit); *time frame* *candle* 1 dan 5 menit;

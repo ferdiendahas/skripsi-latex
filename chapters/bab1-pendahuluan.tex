@@ -40,8 +40,11 @@ hitungan menit \cite{silber1984}. Definisi tersebut berasal dari pasar
 % CATATAN: swing trader tidak disebut karena horizon terpanjang 60 menit;
 % tambahkan hanya bila dosen meminta.
 Dalam penelitian ini, horizon prediksi merupakan jarak waktu prediksi, yaitu
-berapa menit ke depan harga diprediksi. Horizon prediksi divariasikan dari 1
-sampai 60 menit untuk mencari hasil prediksi yang paling baik. Adapun
+berapa menit ke depan harga diprediksi. Penelitian ini memakai horizon
+prediksi 5 menit.
+% CEK: alasan horizon 5 menit dari penelitian pendahuluan hanya boleh ditulis
+% bila dosen mengizinkan (ARAH BARU butir 10a).
+Adapun
 \textit{time frame} merupakan lama satu \textit{candle}, misalnya 1 menit atau
 5 menit.
 
@@ -62,12 +65,16 @@ besok sama dengan harga hari ini \cite{araichi2026}. Karena itu, prediksi
 model perlu dibandingkan dengan Naive, yaitu tebakan bahwa harga tidak
 berubah.
 
-% P4 -- [kartu B1, A1, F1]
+% P4 -- [kartu B1, B9, B12, E11, F23, A1, B14, F1, F13, F18]
 Salah satu kelompok model yang dipakai untuk prediksi harga kripto
 adalah model boosting. Model boosting seperti LightGBM dan AdaBoost memberi
 hasil yang baik untuk \textit{return} Bitcoin harian \cite{bouteska2024}.
-Penelitian ini memakai empat model boosting, yaitu XGBoost, LightGBM,
-CatBoost, dan AdaBoost. Akurasi model boosting bergantung pada
+Penelitian ini berfokus pada XGBoost. XGBoost sudah dipakai untuk prediksi
+harga Bitcoin \cite{araichi2026}, dan lebih akurat daripada regresi linear
+untuk prediksi \textit{return} kripto harian \cite{liu2023ribaf}.
+LightGBM, CatBoost, dan AdaBoost dipakai sebagai model pembanding.
+% CEK: susunan pembanding (lengkap atau minimal) menunggu dosen (butir 10c).
+Akurasi model boosting bergantung pada
 pengaturan \textit{hyperparameter}, yaitu pengaturan model yang ditetapkan
 sebelum pelatihan.
 % [kartu E11] hlm. PDF 14, 29 (data klasifikasi)
@@ -90,10 +97,11 @@ Padahal, Random Search ditemukan lebih efisien daripada Grid Search
 \cite{bergstra2013}. Pada perbandingan beberapa metode optimasi, TPE juga
 biasanya unggul pada model \textit{gradient boosting} \cite{motz2022}. Bukti
 tersebut berasal dari data gambar, data klasifikasi, dan data manufaktur,
-bukan dari harga kripto, sehingga masih perlu diuji.
+bukan dari harga kripto, sehingga masih perlu diuji. Karena itu, penelitian
+ini memakai TPE sebagai metode optimasi utama, dengan pengaturan
+\textit{default} dan metode optimasi lain sebagai pembanding.
 
-% P5 -- [kartu B3, B2, A1]
-% [kartu B9, B12, B3, B14, A1]
+% P5 -- [kartu B9, B12, B3, B14, A1]
 Celah penelitian muncul dari tiga hal. Pertama, penelitian yang memakai
 XGBoost untuk harga atau \textit{return} kripto umumnya memakai data harian
 \cite{araichi2026,liu2023ribaf}. Kedua, penelitian \textit{intraday} Bitcoin,
@@ -109,26 +117,30 @@ yang dioptimasi dan dibandingkan dengan Naive.
 
 % P5b -- hipotesis (dugaan, bukan hasil)
 Berdasarkan uraian tersebut, penelitian ini menduga bahwa optimasi
-\textit{hyperparameter} dapat membuat prediksi model boosting lebih akurat
+\textit{hyperparameter} dengan TPE dapat membuat prediksi XGBoost lebih akurat
 daripada pengaturan \textit{default}. Namun, karena pasar Bitcoin mendekati
 efisien dan Naive sulit dikalahkan, seperti diuraikan sebelumnya, keunggulan
 model terhadap Naive diduga tidak besar. Karena itu, akurasi setiap model
 perlu selalu dibandingkan dengan Naive pada data uji yang sama.
 
 % P6 -- sumber data dari context/konteks_collector_data_v3.2.md (Bagian 3, 6)
-Penelitian ini memakai data harga BTC/IDR dari \textit{Application Programming Interface} (API) publik Indodax dalam bentuk
-\textit{candle} dengan \textit{time frame} 1 menit. \textit{Candle} 5 menit
-dibentuk dari \textit{candle} 1 menit, karena Indodax tidak menyediakan
-\textit{time frame} 5 menit. Keempat model boosting dibangun pada beberapa
-horizon prediksi, yaitu 1, 5, 15, 30, dan 60 menit. Model tersebut kemudian dioptimasi dengan beberapa metode, yaitu
-Grid Search, Random Search, Tree-structured Parzen Estimator (TPE), Covariance Matrix Adaptation
-Evolution Strategy (CMA-ES), Genetic
-Algorithm, Gaussian Process, dan Particle Swarm Optimization (PSO). Metode
-tersebut dijalankan dengan pustaka Optuna, scikit-optimize, dan Nevergrad.
+Penelitian ini memakai data harga BTC/IDR dari \textit{Application Programming
+Interface} (API) publik Indodax. \textit{Candle} dengan \textit{time frame}
+5 menit dibentuk dari \textit{candle} 1 menit, karena Indodax tidak
+menyediakan \textit{time frame} 5 menit. Model XGBoost memprediksi harga
+5 menit ke depan, lalu dioptimasi dengan Tree-structured Parzen Estimator
+(TPE) yang dijalankan dengan pustaka Optuna. Hasilnya dibandingkan dengan
+Naive dan XGBoost dengan pengaturan \textit{default}. Pembanding lain meliputi
+XGBoost dengan enam metode optimasi lain, yaitu Grid Search, Random Search,
+Covariance Matrix Adaptation Evolution Strategy (CMA-ES), Genetic Algorithm,
+Gaussian Process, dan Particle Swarm Optimization (PSO), model LightGBM,
+CatBoost, dan AdaBoost dengan TPE, serta XGBoost dengan data latih yang lebih
+pendek.
+% CEK: kalimat pembanding lain dihapus bila dosen memilih pembanding minimal
+% (butir 10c).
 Performa model diukur dengan \textit{Mean Absolute Error} (MAE),
-\textit{Root Mean Square Error} (RMSE), dan MAPE, lalu dibandingkan dengan
-Naive. Data dibagi berurutan menurut waktu menjadi data latih
-dan data uji.
+\textit{Root Mean Square Error} (RMSE), dan MAPE. Data dibagi berurutan menurut
+waktu menjadi data latih dan data uji.
 Dari rancangan tersebut disusun rumusan masalah penelitian ini.
 
 \section{Rumusan Masalah}
@@ -136,37 +148,37 @@ Dari rancangan tersebut disusun rumusan masalah penelitian ini.
 Berdasarkan latar belakang tersebut, rumusan masalah penelitian ini adalah
 sebagai berikut:
 \begin{enumerate}
-  \item\label{rm:1} Bagaimana membangun model XGBoost, LightGBM, CatBoost,
-        dan AdaBoost untuk memprediksi harga BTC/IDR pada berbagai
-        horizon prediksi?
-  \item\label{rm:2} Bagaimana pengaruh optimasi \textit{hyperparameter}
-        terhadap akurasi keempat model tersebut?
-  \item\label{rm:3} Model mana yang memiliki performa terbaik berdasarkan
-        nilai MAE, RMSE, dan MAPE dibandingkan dengan Naive?
+  \item\label{rm:1} Bagaimana membangun model XGBoost dengan optimasi TPE
+        untuk memprediksi harga Bitcoin jangka pendek?
+  \item\label{rm:2} Bagaimana pengaruh optimasi TPE terhadap akurasi model
+        XGBoost dibandingkan dengan pengaturan \textit{default} dan metode
+        optimasi lain?
+  \item\label{rm:3} Bagaimana performa model XGBoost dibandingkan dengan Naive
+        dan model lain berdasarkan nilai MAE, RMSE, dan MAPE?
 \end{enumerate}
 
 \section{Tujuan Penelitian}
 Tujuan penelitian ini adalah sebagai berikut:
 \begin{enumerate}
-  \item\label{tujuan:1} Membangun model XGBoost, LightGBM, CatBoost, dan
-        AdaBoost untuk memprediksi harga BTC/IDR pada berbagai
-        horizon prediksi.
-  \item\label{tujuan:2} Menganalisis pengaruh optimasi
-        \textit{hyperparameter} terhadap akurasi keempat model.
-  \item\label{tujuan:3} Menentukan model dengan performa terbaik berdasarkan
-        nilai MAE, RMSE, dan MAPE dibandingkan dengan Naive.
+  \item\label{tujuan:1} Membangun model XGBoost dengan optimasi TPE untuk
+        memprediksi harga Bitcoin jangka pendek.
+  \item\label{tujuan:2} Menganalisis pengaruh optimasi TPE terhadap akurasi
+        model XGBoost dibandingkan dengan pengaturan \textit{default} dan
+        metode optimasi lain.
+  \item\label{tujuan:3} Membandingkan performa model XGBoost dengan Naive dan
+        model lain berdasarkan nilai MAE, RMSE, dan MAPE.
 \end{enumerate}
 
 \section{Manfaat Penelitian}
 Manfaat penelitian ini adalah sebagai berikut:
 \begin{enumerate}
   \item \textbf{Bagi keilmuan.} Penelitian ini menambah referensi
-        perbandingan model boosting dan metode optimasi
-        \textit{hyperparameter} untuk prediksi harga kripto pada data per
-        menit, dengan Naive sebagai pembanding.
+        penerapan XGBoost dengan optimasi TPE, beserta pembandingnya, untuk
+        prediksi harga kripto pada data per menit, dengan Naive sebagai
+        pembanding.
   \item \textbf{Bagi \textit{trader}.} Penelitian ini memberi gambaran
-        seberapa akurat prediksi harga BTC/IDR jangka pendek dengan model
-        boosting dibandingkan Naive. Gambaran tersebut belum memperhitungkan
+        seberapa akurat prediksi harga BTC/IDR jangka pendek dengan XGBoost
+        dibandingkan Naive. Gambaran tersebut belum memperhitungkan
         biaya transaksi, sehingga belum dapat langsung dijadikan strategi
         \textit{trading}.
   \item \textbf{Bagi peneliti selanjutnya.} Penelitian ini menyediakan
@@ -182,18 +194,16 @@ Batasan masalah penelitian ini adalah sebagai berikut:
   \item Objek penelitian berupa harga Bitcoin dalam rupiah (BTC/IDR). Data
         harga diambil dari satu sumber, yaitu API publik Indodax, sehingga
         hasil penelitian berlaku untuk data harga dari sumber tersebut.
-  \item Data berupa \textit{candle} dengan \textit{time frame} 1 menit dan
-        5 menit.
-        \textit{Candle} 5 menit dibentuk dari \textit{candle} 1 menit.
+  \item Data berupa \textit{candle} dengan \textit{time frame} 5 menit yang
+        dibentuk dari \textit{candle} 1 menit.
   \item Data dikumpulkan sejak 10 Oktober 2026 sampai 10 Februari 2027.
-  \item Model terbatas pada XGBoost, LightGBM, CatBoost, dan AdaBoost, dengan
-        Naive sebagai pembanding.
-  \item Metode optimasi \textit{hyperparameter} terbatas pada Grid Search,
-        Random Search, TPE, CMA-ES, Genetic Algorithm (NSGA-II), Gaussian
-        Process, dan Particle Swarm Optimization.
-  \item Horizon prediksi terbatas pada 1, 5, 15, 30, dan 60 menit, yang
-        pada penelitian ini disebut prediksi jangka pendek.
-        Horizon 1 menit hanya dipakai pada \textit{candle} 1 menit.
+  \item Model utama berupa XGBoost. Model pembanding berupa Naive, XGBoost
+        dengan pengaturan \textit{default}, LightGBM, CatBoost, dan AdaBoost.
+  \item Metode optimasi \textit{hyperparameter} utama berupa TPE. Metode
+        pembanding berupa Grid Search, Random Search, CMA-ES, Genetic
+        Algorithm (NSGA-II), Gaussian Process, dan Particle Swarm Optimization.
+  \item Horizon prediksi 5 menit, yang pada penelitian ini disebut prediksi
+        jangka pendek.
   \item Fitur hanya berasal dari data OHLCV dan waktu (\textit{timestamp})
         \textit{candle}.
         Penelitian ini tidak memakai data sentimen, berita, \textit{on-chain},
