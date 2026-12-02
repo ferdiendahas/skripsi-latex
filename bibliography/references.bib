@@ -1,8 +1,10 @@
 % references.bib -- referensi skripsi v3.0 (prediksi harga BTC/IDR dengan
 % boosting). Dibangun dari `context/kartu_paper_v3*.md`.
 %
-% Memuat 60 key; semuanya dikutip di Bab I-III (dicek 19 Nov 2026). Entri
-% v2.9 (HAR-RV) sudah dihapus seluruhnya pada 9 Nov 2026.
+% Memuat 71 key (2 Des 2026). Sejak arah baru (QMC, teknik tambahan, dan uji
+% DM/HLN/Holm dihapus), 8 key tidak lagi dikutip dan tidak tercetak:
+% li2018, sobol1967, roy2023qmc, scipysobol, harvey1997, holm1979, guyon2003,
+% zhang2005. Entri v2.9 (HAR-RV) sudah dihapus seluruhnya pada 9 Nov 2026.
 %
 % Semua DOI pada bagian aktif dibuka lewat api.crossref.org pada 4 Nov 2026
 % dan judul serta penulisnya cocok dengan kartu, kecuali yang ditandai % CEK.
@@ -772,4 +774,133 @@
   year         = {2014},
   url          = {https://robjhyndman.com/uwa/},
   urldate      = {2026-11-10}
+}
+
+% ---------------------------------------------------------------------------
+% Tambahan 2 Des 2026 (arah baru XGBoost + TPE), dari kartu_paper_v3.7
+% (B5/E11, F11--F20). DOI belum dibuka di doi.org/Crossref dari sesi ini;
+% bidang yang ditandai % CEK belum terverifikasi.
+% ---------------------------------------------------------------------------
+
+@article{bentejac2021,
+  author  = {Bent{\'e}jac, Candice and Cs{\"o}rg{\H{o}}, Anna and Mart{\'i}nez-Mu{\~n}oz, Gonzalo},
+  title   = {A Comparative Analysis of Gradient Boosting Algorithms},
+  journal = {Artificial Intelligence Review},
+  volume  = {54},
+  pages   = {1937--1967},
+  year    = {2021},
+  doi     = {10.1007/s10462-020-09896-5}
+}
+
+@inproceedings{kennedy1995,
+  author    = {Kennedy, James and Eberhart, Russell},
+  title     = {Particle Swarm Optimization},
+  booktitle = {Proceedings of ICNN'95 -- International Conference on Neural Networks},
+  volume    = {4},
+  pages     = {1942--1948},
+  publisher = {IEEE},
+  year      = {1995},
+  doi       = {10.1109/ICNN.1995.488968}
+}
+
+% Kartu F12 dibaca dari arXiv 1206.2944v2; halaman prosiding dari metadata NeurIPS.
+@inproceedings{snoek2012,
+  author    = {Snoek, Jasper and Larochelle, Hugo and Adams, Ryan P.},
+  title     = {Practical {Bayesian} Optimization of Machine Learning Algorithms},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {25},
+  pages     = {2951--2959},
+  year      = {2012}
+}
+
+% Kartu F13 dibaca dari arXiv 1209.5111v1; isi versi PMLR belum dicek. % CEK
+@inproceedings{bergstra2013,
+  author    = {Bergstra, James and Yamins, Daniel and Cox, David D.},
+  title     = {Making a Science of Model Search: Hyperparameter Optimization in
+               Hundreds of Dimensions for Vision Architectures},
+  booktitle = {Proceedings of the 30th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {28},
+  number    = {1},
+  pages     = {115--123},
+  year      = {2013}
+}
+
+@article{bergstra2015hyperopt,
+  author  = {Bergstra, James and Komer, Brent and Eliasmith, Chris and Yamins, Dan and Cox, David D.},
+  title   = {Hyperopt: A {Python} Library for Model Selection and Hyperparameter Optimization},
+  journal = {Computational Science \& Discovery},
+  volume  = {8},
+  pages   = {014008},
+  year    = {2015},
+  doi     = {10.1088/1749-4699/8/1/014008}
+}
+
+% Kartu F15 dibaca dari arXiv 2007.15745v3; volume dan halaman jurnal % CEK.
+@article{yang2020,
+  author  = {Yang, Li and Shami, Abdallah},
+  title   = {On Hyperparameter Optimization of Machine Learning Algorithms:
+             Theory and Practice},
+  journal = {Neurocomputing},
+  volume  = {415},
+  pages   = {295--316},
+  year    = {2020},
+  doi     = {10.1016/j.neucom.2020.07.061}
+}
+
+% Nomor issue (2) % CEK.
+@article{bischl2023,
+  author  = {Bischl, Bernd and Binder, Martin and Lang, Michel and Pielok, Tobias
+             and Richter, Jakob and Coors, Stefan and Thomas, Janek and
+             Ullmann, Theresa and Becker, Marc and Boulesteix, Anne-Laure and
+             Deng, Difan and Lindauer, Marius},
+  title   = {Hyperparameter Optimization: Foundations, Algorithms, Best
+             Practices, and Open Challenges},
+  journal = {WIREs Data Mining and Knowledge Discovery},
+  volume  = {13},
+  number  = {2},
+  pages   = {e1484},
+  year    = {2023},
+  doi     = {10.1002/widm.1484}
+}
+
+% Nomor artikel (53) % CEK. JMLR tidak memakai DOI.
+@article{probst2019,
+  author  = {Probst, Philipp and Boulesteix, Anne-Laure and Bischl, Bernd},
+  title   = {Tunability: Importance of Hyperparameters of Machine Learning Algorithms},
+  journal = {Journal of Machine Learning Research},
+  volume  = {20},
+  number  = {53},
+  pages   = {1--32},
+  year    = {2019}
+}
+
+@article{motz2022,
+  author  = {Motz, Maximilian and Krau{\ss}, Jonathan and Schmitt, Robert Heinrich},
+  title   = {Benchmarking of Hyperparameter Optimization Techniques for Machine
+             Learning Applications in Production},
+  journal = {Advances in Industrial and Manufacturing Engineering},
+  volume  = {5},
+  pages   = {100099},
+  year    = {2022},
+  doi     = {10.1016/j.aime.2022.100099}
+}
+
+% Versi yang terpasang perlu dicocokkan dengan `pip show scikit-optimize`. % CEK
+@misc{skopt2024,
+  author       = {Head, Tim and Kumar, Manoj and Nahrstaedt, Holger and Louppe, Gilles and Shcherbatyi, Iaroslav},
+  title        = {holgern/scikit-optimize (versi v0.10.2)},
+  howpublished = {Perangkat lunak, Zenodo},
+  year         = {2024},
+  doi          = {10.5281/zenodo.11478072}
+}
+
+% Versi yang terpasang perlu dicocokkan dengan `pip show nevergrad`. % CEK
+@misc{nevergrad2018,
+  author       = {Rapin, J. and Teytaud, O.},
+  title        = {Nevergrad -- A Gradient-Free Optimization Platform},
+  howpublished = {Repositori GitHub},
+  year         = {2018},
+  url          = {https://github.com/facebookresearch/nevergrad},
+  urldate      = {2026-12-02}
 }

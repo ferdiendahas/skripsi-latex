@@ -19,7 +19,7 @@ angka. Objek penelitiannya merupakan harga BTC/IDR, sedangkan datanya
 merupakan data primer berupa \textit{candle} yang dikumpulkan secara otomatis
 dari API publik Indodax. Pengumpulan data berjalan pada server virtual,
 sedangkan eksperimen dijalankan pada komputer pribadi. Hasil prediksi dianalisis
-dengan metrik galat dan uji Diebold-Mariano terhadap Naive. Rincian peralatan
+dengan metrik galat terhadap Naive. Rincian peralatan
 yang dipakai dimuat pada Subbab~\ref{sec:lingkungan}.
 
 \section{Tahapan Penelitian}
@@ -69,13 +69,13 @@ dipakai untuk memprediksi data uji, dan hasilnya dikonversi ke rupiah.
 Rinciannya dibahas pada Subbab~\ref{sec:model}.
 
 Langkah ketiga sampai keenam diulang untuk setiap konfigurasi, yaitu setiap
-kombinasi dataset, horizon prediksi, panjang data latih, model, metode
-optimasi, dan teknik tambahan pada Tahap pertama sampai keempat. Perulangan
+kombinasi dataset, horizon prediksi, model, metode optimasi, dan panjang data
+latih pada Tahap pertama sampai ketiga. Perulangan
 ini ditandai dengan simbol keputusan pada Gambar~\ref{fig:alur}. Rincian
-keempat tahap tersebut dibahas pada Subbab~\ref{sec:skenario}.
+ketiga tahap tersebut dibahas pada Subbab~\ref{sec:skenario}.
 
 Langkah ketujuh merupakan evaluasi. Prediksi model dibandingkan dengan prediksi
-Naive memakai beberapa metrik dan uji statistik. Rinciannya dibahas pada
+Naive memakai beberapa metrik. Rinciannya dibahas pada
 Subbab~\ref{sec:evaluasi}.
 
 \section{Studi Literatur}
@@ -303,8 +303,7 @@ benar-benar dapat diprediksi. Hal ini menjadi keterbatasan penelitian.
 Untuk memeriksa pengaruh tersebut, kombinasi dataset dan horizon terpilih pada
 Tahap pertama juga dijalankan dengan harga penutupan pada keempat model,
 memakai metode optimasi terpilih pada Tahap kedua. Hasilnya dilaporkan sebagai
-analisis pendukung, diuji dalam keluarga uji Holm tersendiri, yaitu kelompok
-uji yang dikoreksi bersama, dan tidak dipakai untuk memilih konfigurasi.
+analisis pendukung dan tidak dipakai untuk memilih konfigurasi.
 % Catatan: jangan pakai angka +0,25 dari Working untuk harga typical.
 
 \subsection{Penanganan Data Hilang}
@@ -420,7 +419,7 @@ Data dibagi berurutan menurut waktu, tanpa pengacakan, menjadi dua bagian.
 Bagian pertama merupakan data latih, yaitu sekitar 80\% data awal.
 Jumlahnya sedikit kurang dari 80\% karena baris di ujungnya dibuang, seperti
 dijelaskan di bawah. Seluruh
-pencarian \textit{hyperparameter} pada keempat tahap dan pemilihan konfigurasi
+pencarian \textit{hyperparameter} pada ketiga tahap dan pemilihan konfigurasi
 pada Tahap pertama dan kedua dilakukan di bagian ini. Bagian kedua merupakan
 data uji, yaitu 20\% data akhir. Data uji tidak dipakai untuk memilih apa pun
 dan baru dipakai setelah seluruh pilihan ditetapkan. Data uji hanya mencakup
@@ -437,8 +436,9 @@ Gambar~\ref{fig:bagi}.
 
 Pada Gambar~\ref{fig:bagi} bagian (a), data latih berada sebelum data uji, dan
 potongan yang diarsir di antara keduanya dibuang. Bagian
-(b) menunjukkan panjang data latih 100\%, 75\%, dan 50\% pada Tahap ketiga.
-Ketiganya memakai bagian data latih yang paling akhir dan data uji yang sama.
+(b) menunjukkan panjang data latih 80\%, 70\%, dan 60\% dari seluruh data
+pada Tahap ketiga. Ketiganya memakai bagian data latih yang paling akhir dan
+data uji yang sama.
 
 Baris latih yang targetnya berada di dalam data uji dibuang. Langkah
 tersebut disebut \textit{purging} dan sudah dijelaskan pada
@@ -460,9 +460,9 @@ bagian data merupakan
   \item[$\lfloor \cdot \rfloor$] pembulatan ke bawah.
 \end{keterangan}
 
-Pada Tahap ketiga, panjang data latih divariasikan menjadi 100\%, 75\%, dan
-50\% dari seluruh data latih, dengan memakai bagian yang paling akhir. Data
-ujinya tetap sama. Dengan cara itu, perbedaan hasil antarvariasi
+Pada Tahap ketiga, panjang data latih divariasikan menjadi 80\%, 70\%, dan
+60\% dari seluruh data, yaitu 100\%, 87,5\%, dan 75\% dari data latih, dengan
+memakai bagian yang paling akhir. Data ujinya tetap 20\% data akhir. Dengan cara itu, perbedaan hasil antarvariasi
 hanya berasal dari panjang riwayat latih, bukan dari perbedaan periode uji.
 
 \section{Pembangunan Model dan Optimasi \textit{Hyperparameter}}
@@ -471,8 +471,7 @@ Subbab ini menjelaskan cara keempat model dibangun dan dioptimasi. Pembahasan
 dimulai dari model yang dibandingkan, lalu ruang pencarian
 \textit{hyperparameter} dan metode optimasi yang dipakai untuk menjelajahinya.
 Setelah itu dijelaskan validasi \textit{walk-forward} yang dipakai untuk menilai
-setiap kandidat \textit{hyperparameter}. Bagian terakhir membahas teknik
-optimasi tambahan.
+setiap kandidat \textit{hyperparameter}.
 
 \subsection{Model yang Dibandingkan}
 Empat model boosting dibandingkan dalam penelitian ini, yaitu XGBoost dengan
@@ -495,8 +494,8 @@ penelitian ini berisi puluhan ribu sampai ratusan ribu \textit{candle}
 
 \subsection{Ruang Pencarian \textit{Hyperparameter}}
 Tabel~\ref{tab:ruang} dan Tabel~\ref{tab:ruang2} merinci ruang pencarian
-untuk metode Random Search, TPE, CMA-ES, Genetic Algorithm, dan Quasi-Monte
-Carlo. Keterangan ``log'' berarti nilainya diambil pada skala logaritmik.
+untuk semua metode optimasi kecuali Grid Search, termasuk metode yang
+dijalankan di luar Optuna. Keterangan ``log'' berarti nilainya diambil pada skala logaritmik.
 
 \begin{table}[htbp]
   \caption{Ruang Pencarian \textit{Hyperparameter} XGBoost dan LightGBM}
@@ -625,11 +624,15 @@ lain karena \textit{learning rate} \textit{default} AdaBoost bernilai 1,0
 \cite{sklearnadaboost}.
 
 \subsection{Metode Optimasi}
-Tujuh metode optimasi dibandingkan, yaitu satu pengaturan tanpa
-\textit{tuning} dan enam metode pencarian. Setiap metode optimasi terdiri atas
-metode pencarian beserta ruang pencarian dan jumlah \textit{trial}-nya. Seluruh metode
-pencarian dijalankan dengan pustaka Optuna. Teori setiap metode sudah dibahas
-pada Subbab~\ref{sec:optimasi}. Tabel~\ref{tab:optimasi} merangkum
+Tujuh metode optimasi dibandingkan, yaitu Grid Search, Random Search, TPE,
+CMA-ES, Genetic Algorithm, Gaussian Process, dan PSO. Lima metode pertama
+dijalankan dengan Optuna, Gaussian Process dengan scikit-optimize, dan PSO
+dengan Nevergrad. Selain itu, ada dua pembanding. Pengaturan
+\textit{default} dipakai sebagai pembanding tanpa optimasi. TPE dari Hyperopt
+dipakai untuk memeriksa apakah hasil TPE bergantung pada \textit{framework}
+yang menjalankannya, sehingga tidak dihitung sebagai metode tersendiri.
+Teori setiap metode dan \textit{framework} sudah dibahas pada
+Subbab~\ref{sec:optimasi}. Tabel~\ref{tab:optimasi} merangkum
 pengaturannya.
 
 \begin{table}[htbp]
@@ -639,50 +642,73 @@ pengaturannya.
   \begingroup
   \setstretch{1}\footnotesize
   \begin{tabular}{|>{\centering\arraybackslash}p{0.04\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.22\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.22\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.38\textwidth}|}
+                  |>{\raggedright\arraybackslash}p{0.2\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.28\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.34\textwidth}|}
     \hline
-    \textbf{No} & \textbf{Metode} & \textbf{Implementasi Optuna} & \textbf{Pengaturan} \\
+    \textbf{No} & \textbf{Metode} & \textbf{\textit{Framework} dan
+    implementasi} & \textbf{Pengaturan} \\
     \hline
-    1 & \textit{Default} & --- & tanpa \textit{tuning} \\
+    1 & Grid Search & Optuna, \texttt{GridSampler} & 27 kombinasi \\
     \hline
-    2 & Grid Search & \texttt{GridSampler} & 27 kombinasi \\
-    \hline
-    3 & Random Search & \texttt{RandomSampler} & 30 \textit{trial}, \textit{seed} 42 \\
-    \hline
-    4 & TPE & \texttt{TPESampler} & 30 \textit{trial}, 10 \textit{trial} awal acak,
+    2 & Random Search & Optuna, \texttt{RandomSampler} & 30 \textit{trial},
     \textit{seed} 42 \\
     \hline
-    5 & CMA-ES & \texttt{CmaEsSampler} & 30 \textit{trial}, 5 \textit{trial} awal
-    acak, \textit{seed} 42 \\
+    3 & TPE & Optuna, \texttt{TPESampler} & 30 \textit{trial}, 10
+    \textit{trial} awal acak, \textit{seed} 42 \\
     \hline
-    6 & Genetic Algorithm & \texttt{NSGAIISampler} & 30 \textit{trial}, populasi
-    10, \textit{seed} 42 \\
+    4 & CMA-ES & Optuna, \texttt{CmaEsSampler} & 30 \textit{trial}, 5
+    \textit{trial} awal acak, \textit{seed} 42 \\
     \hline
-    7 & Quasi-Monte Carlo & \texttt{QMCSampler} & 30 \textit{trial}, barisan Sobol
-    teracak, \textit{seed} 42 \\
+    5 & Genetic Algorithm & Optuna, \texttt{NSGAIISampler} & 30
+    \textit{trial}, populasi 10, \textit{seed} 42 \\
+    \hline
+    6 & Gaussian Process & scikit-optimize, \texttt{gp\_minimize} & 30
+    \textit{trial}, 10 \textit{trial} awal acak, \textit{seed} 42 \\
+    \hline
+    7 & PSO & Nevergrad, \texttt{ConfiguredPSO} & 30 \textit{trial}, 10
+    partikel, \textit{seed} 42 \\
+    \hline
+    -- & \textit{Default} & --- & tanpa \textit{tuning} \\
+    \hline
+    -- & TPE Hyperopt (pemeriksaan) & Hyperopt, \texttt{tpe.suggest} & 30
+    \textit{trial}, 10 \textit{trial} awal acak, \textit{seed} 42 \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:optimasi}, semua metode pencarian kecuali Grid Search memakai 30 \textit{trial} dan \textit{seed} 42. Ada tiga hal yang perlu diperhatikan dari pengaturan tersebut. Pertama, CMA-ES tidak dapat
+Berdasarkan Tabel~\ref{tab:optimasi}, semua metode kecuali Grid Search
+memakai 30 \textit{trial} dan \textit{seed} 42. Ada empat hal yang perlu
+diperhatikan dari pengaturan tersebut. Pertama, CMA-ES tidak dapat
 menangani parameter kategorikal, sehingga parameter \texttt{loss} pada
 AdaBoost dipilih secara acak oleh \textit{random sampler}. Kedua, NSGA-II
 dipakai untuk satu tujuan saja, yaitu nilai kesalahan pada
 data validasi, karena \texttt{NSGAIISampler} merupakan implementasi algoritme
 genetika yang tersedia pada Optuna \cite{optunadocs}.
-Ketiga, jumlah 30 \textit{trial} pada Quasi-Monte Carlo bukan merupakan
-pangkat dua, sehingga sebaran barisan Sobol tidak terjamin rata. Jumlah
-30 \textit{trial} tetap dipakai supaya jumlah \textit{trial}-nya sama dengan
-metode pencarian lain, dan hal ini menjadi keterbatasan penelitian.
+
+Ketiga, scikit-optimize, Nevergrad, dan Hyperopt memakai cara penulisan ruang
+pencarian yang berbeda dari Optuna. Supaya setara, ruang pencarian pada
+Tabel~\ref{tab:ruang} dan Tabel~\ref{tab:ruang2} dibaca dari definisi yang
+sama, lalu diterjemahkan ke format setiap \textit{framework}, termasuk skala
+logaritmik dan jenis bilangan bulat. Fungsi objektif pada
+Persamaan~\eqref{eq:objektif} dan pembagian \textit{fold}-nya juga sama.
+Selain jumlah \textit{trial} awal dan \textit{seed}, Gaussian Process memakai
+pengaturan bawaan \texttt{gp\_minimize}.
+% CEK: kernel dan fungsi akuisisi bawaan gp_minimize dari dokumentasi
+% scikit-optimize (brief cari paper v3, D1).
+
+Keempat, dengan 10 partikel dan 30 \textit{trial}, PSO hanya berjalan sekitar
+tiga iterasi. Akibatnya, partikel belum banyak bergerak menuju posisi terbaik.
+Jumlah \textit{trial} tetap 30 supaya sama dengan metode lain, dan hal ini
+menjadi keterbatasan penelitian. Konstanta PSO memakai nilai bawaan Nevergrad.
+% CEK: konstanta ConfiguredPSO dari dokumentasi Nevergrad (D1).
 
 Ruang pencarian dan jumlah \textit{trial} setiap metode optimasi tidak sama. Grid Search memakai
 tiga parameter dengan 27 kombinasi, metode lain memakai ruang pencarian yang
 lebih luas dengan 30 \textit{trial}, dan pengaturan \textit{default} tidak
 menjalankan pencarian. Karena itu, Tahap kedua membandingkan metode optimasi secara utuh, bukan hanya
-algoritme pencariannya. Jumlah \textit{trial} yang selesai dan yang dipangkas dicatat
+algoritme pencariannya. Jumlah \textit{trial} yang selesai dicatat
 untuk setiap \textit{run}.
 
 Selain itu, metode yang memakai unsur acak dijalankan dengan \textit{seed}
@@ -739,42 +765,6 @@ Konfigurasi dengan nilai $\mathrm{Skor}(\theta)$ terkecil dipilih sebagai
 konfigurasi terbaik. Setelah itu, model dilatih ulang pada seluruh data latih
 dengan konfigurasi tersebut, lalu dipakai untuk memprediksi data uji.
 
-\subsection{Teknik Optimasi Tambahan}
-Empat teknik tambahan diuji secara terpisah. Teorinya sudah dibahas pada
-Subbab~\ref{subsec:teknik}.
-
-Teknik pertama merupakan \textit{early stopping}, yang dipakai pada XGBoost,
-LightGBM, dan CatBoost. Jumlah pohon maksimum ditetapkan 2.000, dan pelatihan
-dihentikan bila tidak ada perbaikan selama 50 iterasi berturut-turut pada
-data validasi di setiap \textit{fold}. Jumlah pohon pada model akhir
-ditetapkan sebagai rata-rata jumlah pohon terbaik dari kelima \textit{fold}.
-Teknik ini tidak berlaku untuk AdaBoost. Karena data validasi yang sama dipakai
-untuk menghentikan pelatihan dan untuk memberi skor, MAE validasi teknik ini
-cenderung sedikit lebih baik daripada sebenarnya. Karena itu, perbandingan
-teknik ini memakai data uji, bukan MAE validasi.
-
-Teknik kedua merupakan seleksi 15 fitur teratas. Di setiap \textit{fold},
-model dengan pengaturan \textit{default} dilatih pada bagian latih
-\textit{fold} tersebut, lalu 15 fitur dengan nilai \textit{feature importance}
-tertinggi dipilih untuk menilai data validasinya. Dengan cara itu, label pada
-data validasi tidak ikut menentukan fitur. Setelah konfigurasi ditetapkan,
-seleksi diulang pada seluruh data latih untuk model akhir.
-
-Teknik ketiga merupakan penggantian fungsi \textit{loss} pelatihan menjadi
-\textit{loss} absolut. XGBoost memakai \texttt{reg:absoluteerror}, LightGBM
-memakai \texttt{l1}, dan CatBoost memakai \texttt{MAE}. AdaBoost tidak
-terpengaruh, karena model tersebut memiliki parameter \texttt{loss} sendiri.
-
-Teknik keempat merupakan \textit{median pruner}. Pemangkasan mulai bekerja
-setelah 5 \textit{trial} selesai dan setelah satu langkah pemanasan. Hasil
-sementara dilaporkan setiap kali satu \textit{fold} selesai dihitung.
-
-Tidak semua teknik berlaku untuk setiap model. \textit{Early stopping} dan
-penggantian \textit{loss} hanya berlaku untuk XGBoost, LightGBM, dan
-CatBoost, sedangkan seleksi fitur dan \textit{median pruner} berlaku untuk
-keempat model. Kombinasi yang tidak berlaku tidak dijalankan dan ditandai
-``tidak berlaku'' pada tabel hasil.
-
 \section{Evaluasi Model}
 \label{sec:evaluasi}
 Prediksi dievaluasi pada data uji dalam satuan rupiah. Harga prediksi diperoleh
@@ -811,60 +801,25 @@ satu \textit{candle} terakhir.
 Model terbaik pada rumusan masalah ketiga ditentukan dari nilai MAE vs Naive
 terkecil pada data uji. Perbandingan ini hanya memakai konfigurasi yang
 sudah ditetapkan, yaitu kombinasi dataset dan horizon dari Tahap pertama,
-metode optimasi dari Tahap kedua, seluruh data latih, dan
-tanpa teknik tambahan. Dengan begitu, setiap model hanya memiliki satu hasil,
+metode optimasi dari Tahap kedua, dan panjang data latih dari Tahap ketiga.
+Dengan begitu, setiap model hanya memiliki satu hasil,
 dan pemilihan model terbaik tidak dilakukan dengan mencari hasil terbaik dari
-banyak konfigurasi pada data uji. Hasil Tahap ketiga dan keempat tetap
-dilaporkan untuk menjawab rumusan masalah pertama dan kedua. RMSE dan MAPE dipakai sebagai pendukung untuk
-melihat apakah urutan model tetap sama. Sebuah model baru disebut lebih baik
-daripada Naive bila memenuhi aturan signifikansi di bawah.
+banyak konfigurasi pada data uji. Hasil konfigurasi lain dari ketiga tahap
+tetap dilaporkan untuk menjawab rumusan masalah pertama dan kedua. RMSE dan
+MAPE dipakai sebagai pendukung untuk melihat apakah urutan model tetap sama.
+Sebuah model disebut lebih akurat daripada Naive bila nilai MAE vs Naive-nya
+kurang dari nol.
 % CEK: usulan aturan model terbaik, konfirmasi ke dosen sebelum eksperimen
 % final.
 
-Selisih akurasi antara prediksi model dan prediksi Naive diuji dengan uji
-Diebold-Mariano dua sisi pada Persamaan~\eqref{eq:dmstat}. Uji utama memakai
-\textit{loss} absolut karena MAE merupakan metrik utama. Uji dengan
-\textit{loss} kuadrat dilaporkan sebagai pendukung. Varians rata-rata selisih
-\textit{loss} dihitung memakai autokovarians sampai lag $h_b - 1$ pada urutan waktu yang lengkap, sehingga pasangan \textit{candle} yang dipisahkan oleh \textit{candle} kosong
-tidak dihitung pada lag yang salah. Hasilnya lalu dikalikan faktor koreksi
-HLN pada Persamaan~\eqref{eq:hln}, dan nilai kritisnya diambil dari
-distribusi $t$ berderajat bebas $n - 1$.
-
-Koreksi Holm yang dibahas pada Subbab~\ref{sec:dm} diterapkan pada nilai $p$
-uji utama. Satu keluarga uji berisi seluruh perbandingan model terhadap Naive
-dalam satu tahap. Keempat teknik pada Tahap keempat digabung menjadi satu
-keluarga. Konfigurasi yang sama persis di dalam satu keluarga dihitung satu
-kali. Sebuah prediksi model disebut lebih baik secara
-signifikan daripada Naive bila nilai MAE vs Naive kurang dari nol, statistik
-DM \textit{loss} absolut kurang dari nol, dan nilai $p$ terkoreksi Holm kurang
-dari 0,05. Sebaliknya, prediksi disebut lebih buruk secara signifikan bila
-statistik DM \textit{loss} absolut lebih besar dari nol dan nilai $p$
-terkoreksi Holm kurang dari 0,05. Bila uji \textit{loss} kuadrat memberi arah
-yang berbeda, perbedaan itu dilaporkan, tetapi keputusan tetap mengikuti uji
-\textit{loss} absolut.
-
-Selain terhadap Naive, pengaruh setiap perlakuan diuji dengan membandingkan
-dua prediksi dari model yang sama pada data uji. Perbandingan tersebut
-memakai uji Diebold-Mariano \textit{loss} absolut yang sama, dan konfigurasi
-dasarnya menjadi pembanding. Ada tiga perbandingan sebagai berikut.
-\begin{enumerate}
-  \item Metode optimasi terpilih pada Tahap kedua dibandingkan dengan
-    pengaturan \textit{default} (4 uji). Bila metode terpilih merupakan
-    \textit{default}, uji ini tidak dijalankan.
-  \item Data latih 75\% dan 50\% pada Tahap ketiga dibandingkan dengan data
-    latih 100\% (8 uji).
-  \item Setiap teknik pada Tahap keempat dibandingkan dengan konfigurasi yang
-    sama tanpa teknik tersebut (14 uji).
-\end{enumerate}
-Setiap perbandingan membentuk satu keluarga Holm tersendiri. Perbandingan ini
-tidak memerlukan \textit{run} tambahan, karena konfigurasi dasarnya sudah
-dijalankan pada Tahap kedua. Selisih antarmetode optimasi lainnya dilaporkan
-secara deskriptif dari MAE validasi.
-
-Koreksi Holm tidak memperhitungkan korelasi antaruji. Uji dalam satu keluarga
-memakai data uji yang sama, sehingga hasilnya saling berkaitan. Akibatnya,
-koreksi ini dapat terlalu ketat, dan sebagian perbedaan yang sebenarnya ada
-mungkin tidak terdeteksi signifikan. Hal ini menjadi keterbatasan penelitian.
+Pengaruh optimasi dinilai dengan membandingkan MAE dan MAE vs Naive dari
+model yang sama, yaitu antara metode optimasi terpilih, metode lain, dan
+pengaturan \textit{default}. Penelitian ini tidak memakai uji signifikansi
+statistik. Akibatnya, selisih yang kecil antara model dan Naive, atau antara
+dua metode optimasi, belum tentu menunjukkan perbedaan akurasi yang nyata,
+karena dapat dipengaruhi kondisi pasar pada periode data uji. Hal ini menjadi
+keterbatasan penelitian, sehingga selisih yang kecil ditafsirkan dengan
+hati-hati.
 
 Penelitian ini tidak mengevaluasi biaya transaksi maupun keuntungan \textit{trading},
 sesuai batasan masalah pada Subbab~\ref{sec:batasan}.
@@ -873,7 +828,7 @@ sesuai batasan masalah pada Subbab~\ref{sec:batasan}.
 
 \section{Skenario Pengujian}
 \label{sec:skenario}
-Eksperimen dijalankan dalam empat tahap yang berurutan, seperti ditunjukkan pada Gambar~\ref{fig:tahap}.
+Eksperimen dijalankan dalam tiga tahap yang berurutan, seperti ditunjukkan pada Gambar~\ref{fig:tahap}.
 
 \begin{figure}[!htbp]
   \centering
@@ -905,10 +860,14 @@ Bila hasilnya seri, dipilih horizon yang lebih pendek, lalu dataset
 \textit{candle} 1 menit.
 
 Tahap kedua mencari metode optimasi. Dataset dan horizon yang dipakai merupakan
-hasil Tahap pertama. Kombinasinya merupakan 7 metode optimasi dikali 4 model.
+hasil Tahap pertama. Kombinasinya merupakan 7 metode optimasi ditambah
+pengaturan \textit{default} dan TPE Hyperopt, dikali 4 model, sehingga
+jumlahnya 36 \textit{run}.
 Metode yang dipilih merupakan metode dengan median MAE validasi vs Naive
 keempat model terkecil. Metode yang hasilnya
-belum lengkap untuk keempat model juga tidak ikut dipilih. Pengaturan
+belum lengkap untuk keempat model juga tidak ikut dipilih. TPE Hyperopt hanya
+dipakai sebagai pemeriksaan dan tidak ikut dipilih.
+% CEK: pastikan ringkas.py --tahap 2 tidak memilih hyperopt_tpe. Pengaturan
 \textit{default} juga boleh terpilih, sehingga kesimpulan bahwa
 \textit{tuning} tidak memperbaiki atau justru memperburuk performa tetap
 dimungkinkan. Selisih setiap metode terhadap \textit{default} dilaporkan per
@@ -916,12 +875,13 @@ model. Bila hasilnya seri, dipilih metode dengan waktu \textit{tuning}
 terpendek.
 
 Tahap ketiga menguji panjang data latih. Konfigurasi dari Tahap pertama dan
-kedua dijalankan pada 3 panjang data latih dikali 4 model. Tidak ada
-pemilihan pada tahap ini, dan seluruh hasilnya dilaporkan.
-
-Tahap keempat menguji teknik optimasi tambahan. Konfigurasi dari Tahap pertama
-dan kedua dijalankan dengan teknik yang berlaku pada setiap model. Tahap ini
-juga tidak memilih apa pun.
+kedua dijalankan pada 3 panjang data latih, yaitu 80\%, 70\%, dan 60\% dari
+seluruh data, dikali 4 model, sehingga jumlahnya 12 \textit{run}. Ketiganya
+memakai data uji yang sama. Data validasi ketiga panjang tersebut berbeda,
+sehingga MAE validasinya tidak dapat dibandingkan secara langsung.
+% CEK: aturan pemilihan panjang data latih menunggu jawaban dosen
+% (pertanyaan b). Pada penelitian pendahuluan, pemilihan memakai median
+% MAE vs Naive 4 model pada blok uji pendahuluan (ringkas.py --tahap 3).
 
 Pemilihan pada Tahap pertama dan kedua hanya memakai MAE validasi di data
 latih. Aturan pemilihan ditetapkan sebelum Tahap pertama dijalankan, dan
@@ -932,13 +892,12 @@ dipengaruhi oleh hasil pada data uji.
 % 5 menit). Aturan model terbaik ada di Subbab Evaluasi Model.
 
 Secara keseluruhan, rencana skenario memuat 36 \textit{run} pada Tahap
-pertama, 28 pada Tahap kedua, 12 pada Tahap ketiga, dan 14 pada
-Tahap keempat, ditambah 4 \textit{run} pembanding harga penutupan. Sebagian skenario memakai konfigurasi yang sama antartahap,
+pertama, 36 pada Tahap kedua, dan 12 pada Tahap ketiga, ditambah 4
+\textit{run} pembanding harga penutupan. Sebagian skenario memakai konfigurasi yang sama antartahap,
 misalnya TPE dengan seluruh data latih. Oleh sebab itu, laporan hasil memisahkan
-jumlah skenario dari jumlah konfigurasi unik. Kombinasi teknik yang tidak
-berlaku pada AdaBoost tidak dijalankan.
+jumlah skenario dari jumlah konfigurasi unik.
 
-Tabel~\ref{tab:petaRM} memetakan keempat tahap tersebut ke rumusan masalah
+Tabel~\ref{tab:petaRM} memetakan ketiga tahap tersebut ke rumusan masalah
 pada Subbab~\ref{sec:rumusan}.
 
 \begin{table}[htbp]
@@ -958,10 +917,9 @@ pada Subbab~\ref{sec:rumusan}.
     Cara membangun keempat model pada berbagai horizon prediksi, termasuk
     panjang data latih yang dipakai \\
     \hline
-    Kedua & Tahap kedua dan Tahap keempat &
-    Pengaruh metode optimasi dan teknik tambahan terhadap akurasi,
-    diuji terhadap pengaturan \textit{default} dan terhadap konfigurasi tanpa
-    teknik tambahan \\
+    Kedua & Tahap kedua &
+    Pengaruh metode optimasi terhadap akurasi, dibandingkan dengan pengaturan
+    \textit{default} \\
     \hline
     Ketiga & Evaluasi pada data uji &
     Perbandingan performa keempat model terhadap Naive \\
@@ -973,7 +931,7 @@ pada Subbab~\ref{sec:rumusan}.
 Berdasarkan Tabel~\ref{tab:petaRM}, rumusan masalah pertama dijawab dari
 Tahap pertama dan ketiga, yaitu cara membangun model pada berbagai horizon
 prediksi dan dengan panjang data latih yang berbeda. Rumusan
-masalah kedua dijawab dari Tahap kedua dan keempat. Rumusan masalah ketiga
+masalah kedua dijawab dari Tahap kedua. Rumusan masalah ketiga
 dijawab dari evaluasi keempat model terhadap Naive pada data uji.
 
 \section{Lingkungan Penelitian}
@@ -999,7 +957,8 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
     Pustaka model & scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
     catboost 1.2.10 \\
     \hline
-    Pustaka optimasi & optuna 5.0, cmaes 0.13 \\
+    Pustaka optimasi & optuna 5.0, cmaes 0.13, hyperopt, scikit-optimize,
+    nevergrad \\
     \hline
     Perangkat pemrosesan & Apple M5, 10 \textit{core}, RAM 16 GB,
     macOS 26.2 \\

@@ -9,7 +9,7 @@
 >
 > **Perubahan v3.9 (1 Desember 2026):** **penelitian pendahuluan** dijalankan dan hasilnya dicatat di Bagian 3a (XGBoost + TPE, candle 5 menit, h5, data latih 80%), sesuai arahan dosen 1 Des 2026. Kode `prediksi_btc` `b11ae90`: QMC dikeluarkan dari daftar, Tahap 3 jadi 80/70/60%, `ringkas.py --tahap 3`, dan 3 metode di luar Optuna (GP, PSO, TPE Hyperopt). Tahap 4 dan uji DM/HLN/Holm tidak dipakai lagi. Lampiran B masih memuat kode `9ada221`; perubahan sesudahnya ada di `CHANGELOG.md` repo `prediksi_btc`. **Menggantikan:** `hasil_eksperimen_v3.8.md` (arsip).
 >
-> **Catatan:** desain v4 di Bagian 3 sebagian sudah diganti oleh arah baru 1 Des 2026 (QMC, Tahap 4, dan uji DM/HLN/Holm tidak dipakai; Tahap 3 jadi 80/70/60%; skripsi fokus XGBoost + TPE). Acuan: `hasil_riset_v4.0.md` blok ARAH BARU.
+> **Catatan:** desain v4 di Bagian 3 sebagian sudah diganti oleh arah baru 1 Des 2026 (QMC, Tahap 4, dan uji DM/HLN/Holm tidak dipakai; Tahap 3 jadi 80/70/60%; skripsi fokus XGBoost + TPE). Acuan: `hasil_riset_v4.1.md` blok ARAH BARU.
 >
 > **Perubahan v3.8 (28 November 2026):** koreksi catatan v3.7. Folder hasil uji coba (`hasil_uji_audit/`, `hasil_uji_v2/`, `hasil_uji_petarm/`, `hasil_uji_poin11/`) **tetap disimpan di repo** `prediksi_btc` (keputusan Ferdi, 28 Nov 2026), begitu juga `hasil.zip` (keluaran lengkap uji coba P2). Folder itu hanya hasil uji coba, bukan hasil skripsi. **Menggantikan:** `hasil_eksperimen_v3.7.md` (arsip).
 >
@@ -185,7 +185,7 @@ p-value DM tetap dihitung kode (XGBoost 0,002), tetapi **tidak dilaporkan** kare
 
 **Syarat kejujuran evaluasi:** data uji eksperimen final (±pertengahan Jan – 10 Feb 2027) berada sesudah periode pendahuluan, jadi tidak dipakai saat memilih.
 
-**Menunggu dosen:** lihat `hasil_riset_v4.0.md` blok ARAH BARU butir 10, termasuk apakah *hyperparameter* di eksperimen final di-*tuning* ulang dengan TPE (usulan) atau memakai nilai di atas.
+**Menunggu dosen:** lihat `hasil_riset_v4.1.md` blok ARAH BARU butir 10, termasuk apakah *hyperparameter* di eksperimen final di-*tuning* ulang dengan TPE (usulan) atau memakai nilai di atas.
 
 ## 4. Hasil uji coba P1 dan P2
 

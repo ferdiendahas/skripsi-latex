@@ -1,6 +1,6 @@
 \chapter{Pendahuluan}
 % Bab I v3.0 -- prediksi harga BTC/IDR dengan model boosting.
-% Sumber klaim: context/kartu_paper_v3.6.md (kode kartu di komentar).
+% Sumber klaim: context/kartu_paper_v3.7.md (kode kartu di komentar).
 % Versi v2.9 diarsipkan di chapters/arsip-v2.9/bab1-pendahuluan.tex.
 
 \section{Latar Belakang}
@@ -79,7 +79,7 @@ harganya \cite{akyildirim2023}. Hasil seperti itu belum menjawab berapa
 harga yang akan terjadi. Kedua, penelitian yang paling dekat memprediksi nilai
 harga kripto per menit masih punya beberapa kekurangan \cite{rodrigues2025}.
 Penelitian tersebut tidak melakukan \textit{tuning} pada model boosting, tidak memakai pembanding
-naive, tidak memakai uji Diebold-Mariano, dan melakukan normalisasi sebelum data dibagi, sehingga informasi dari data uji ikut masuk ke data latih. Dari literatur yang dibaca, belum ada penelitian yang memprediksi harga Bitcoin dalam rupiah (BTC/IDR) dengan membandingkan
+naive, dan melakukan normalisasi sebelum data dibagi, sehingga informasi dari data uji ikut masuk ke data latih. Dari literatur yang dibaca, belum ada penelitian yang memprediksi harga Bitcoin dalam rupiah (BTC/IDR) dengan membandingkan
 keempat model boosting yang semuanya dioptimasi.
 
 % P5b -- hipotesis (dugaan, bukan hasil)
@@ -87,9 +87,8 @@ Berdasarkan uraian tersebut, penelitian ini menduga bahwa optimasi
 \textit{hyperparameter} dapat membuat prediksi model boosting lebih akurat
 daripada pengaturan \textit{default}. Namun, karena pasar Bitcoin mendekati
 efisien dan Naive sulit dikalahkan, seperti diuraikan sebelumnya, keunggulan
-model terhadap Naive diduga tidak besar. Karena itu,
-dugaan tersebut perlu diuji dengan uji statistik, bukan hanya dari selisih
-nilai metrik.
+model terhadap Naive diduga tidak besar. Karena itu, akurasi setiap model
+perlu selalu dibandingkan dengan Naive pada data uji yang sama.
 
 % P6 -- sumber data dari context/konteks_collector_data_v3.2.md (Bagian 3, 6)
 Penelitian ini memakai data harga BTC/IDR dari \textit{Application Programming Interface} (API) publik Indodax dalam bentuk
@@ -99,10 +98,11 @@ dibentuk dari \textit{candle} 1 menit, karena Indodax tidak menyediakan
 horizon prediksi, yaitu 1, 5, 15, 30, dan 60 menit. Model tersebut kemudian dioptimasi dengan beberapa metode, yaitu
 Grid Search, Random Search, Tree-structured Parzen Estimator (TPE), Covariance Matrix Adaptation
 Evolution Strategy (CMA-ES), Genetic
-Algorithm, dan Quasi-Monte Carlo. Performa model diukur dengan \textit{Mean Absolute Error} (MAE),
+Algorithm, Gaussian Process, dan Particle Swarm Optimization (PSO). Metode
+tersebut dijalankan dengan pustaka Optuna, scikit-optimize, dan Nevergrad.
+Performa model diukur dengan \textit{Mean Absolute Error} (MAE),
 \textit{Root Mean Square Error} (RMSE), dan MAPE, lalu dibandingkan dengan
-Naive. Perbedaan akurasi antara model dan Naive diuji dengan uji
-Diebold-Mariano. Data dibagi berurutan menurut waktu menjadi data latih
+Naive. Data dibagi berurutan menurut waktu menjadi data latih
 dan data uji.
 Dari rancangan tersebut disusun rumusan masalah penelitian ini.
 
@@ -164,10 +164,8 @@ Batasan masalah penelitian ini adalah sebagai berikut:
   \item Model terbatas pada XGBoost, LightGBM, CatBoost, dan AdaBoost, dengan
         Naive sebagai pembanding.
   \item Metode optimasi \textit{hyperparameter} terbatas pada Grid Search,
-        Random Search, TPE, CMA-ES, Genetic Algorithm (NSGA-II), dan
-        Quasi-Monte Carlo. Teknik tambahan yang diuji terbatas pada
-        \textit{early stopping}, seleksi 15 fitur teratas, \textit{loss}
-        absolut, dan \textit{median pruner}.
+        Random Search, TPE, CMA-ES, Genetic Algorithm (NSGA-II), Gaussian
+        Process, dan Particle Swarm Optimization.
   \item Horizon prediksi terbatas pada 1, 5, 15, 30, dan 60 menit, yang
         pada penelitian ini disebut prediksi jangka pendek.
         Horizon 1 menit hanya dipakai pada \textit{candle} 1 menit.

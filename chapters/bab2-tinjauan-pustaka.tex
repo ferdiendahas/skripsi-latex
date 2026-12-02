@@ -1,6 +1,6 @@
 \chapter{Tinjauan Pustaka}
 % Bab II v3.0 -- prediksi harga BTC/IDR dengan model boosting.
-% Sumber klaim: context/kartu_paper_v3.6.md (kode kartu ditulis di komentar).
+% Sumber klaim: context/kartu_paper_v3.7.md (kode kartu ditulis di komentar).
 % Versi v2.9 diarsipkan di chapters/arsip-v2.9/bab2-tinjauan-pustaka.tex.
 
 % Daftar keterangan simbol yang dipasang tepat di bawah setiap persamaan.
@@ -71,8 +71,7 @@ Model boosting pada penelitian acuan tersebut memakai pengaturan
 \textit{default}, yaitu pengaturan bawaan dari pustakanya, sedangkan model
 jaringan sarafnya dituning. Akibatnya, perbandingan keduanya belum setara,
 sehingga hasilnya belum dapat dipakai untuk menyimpulkan bahwa model boosting
-lebih buruk. Penelitian tersebut juga tidak memakai pembanding naive dan uji
-Diebold-Mariano. Selain itu, normalisasi dilakukan sebelum data dibagi,
+lebih buruk. Penelitian tersebut juga tidak memakai pembanding naive. Selain itu, normalisasi dilakukan sebelum data dibagi,
 sehingga informasi dari data uji ikut masuk ke data latih. Kekurangan tersebut
 menjadi celah yang diisi oleh penelitian ini.
 
@@ -122,14 +121,15 @@ terhadapnya, dirangkum pada Tabel~\ref{tab:terdahulu}.
     Diebold-Mariano \\
     \hline
     -- & \textbf{Penelitian ini} & Menit (1 dan 5) & Harga &
-    XGBoost, LightGBM, CatBoost, AdaBoost & Enam metode (ditambah \textit{default}) dan empat teknik &
-    Ya & Diebold-Mariano (HLN) dan koreksi Holm \\
+    XGBoost, LightGBM, CatBoost, AdaBoost & Tujuh metode (ditambah
+    \textit{default}) &
+    Ya & Tidak; selisih MAE terhadap Naive \\
     \hline
   \end{tabular}
   \endgroup
   {\footnotesize Keterangan: MDM = uji Diebold-Mariano termodifikasi;
   MCS = \textit{model confidence set}; SPA = \textit{superior predictive
-  ability}; HLN = koreksi Harvey-Leybourne-Newbold.\par}
+  ability}.\par}
 \end{table}
 
 Berdasarkan Tabel~\ref{tab:terdahulu}, sebagian besar penelitian terdahulu
@@ -350,6 +350,12 @@ waktu $t+h$ sama dengan observasi terakhir \cite{hyndman2006},
     waktu $t+h$,
   \item[$P_t$] harga pada waktu $t$.
 \end{keterangan}
+% [kartu B5] Tabel 1 hlm. 4 (NaiveDrift, NaiveSeasonal)
+Metode naive memiliki beberapa varian, misalnya naive musiman
+(\textit{seasonal naive}) dan naive dengan \textit{drift} \cite{puoti2024}.
+Penelitian ini memakai naive dasar pada Persamaan~\eqref{eq:naive}, yaitu
+tanpa pola musiman dan tanpa unsur tren. Selanjutnya, metode ini ditulis
+Naive.
 Perbandingan prediksi Naive dengan prediksi model pada horizon $h$ ditunjukkan pada Gambar~\ref{fig:horizon-naive}.
 
 \begin{figure}[!htbp]
@@ -369,8 +375,7 @@ harian secara univariat, model naive dilaporkan sulit dikalahkan oleh model
 \textit{machine learning} maupun \textit{deep learning} \cite{puoti2024}.
 Contoh klasiknya berasal dari pasar valuta asing. Prediksi tanpa perubahan
 ternyata memiliki rata-rata galat absolut yang lebih kecil daripada prediksi
-\textit{forward rate}, meskipun selisihnya tidak signifikan menurut uji
-Diebold-Mariano \cite{diebold1995}.
+\textit{forward rate} \cite{diebold1995}.
 
 \subsection{Fitur pada Data Deret Waktu}
 \label{subsec:teorifitur}
@@ -494,8 +499,24 @@ $g_i = \hat{y}_i - y_i$ dan $q_i = 1$. Turunan kedua ditulis $q_i$ supaya tidak
 tertukar dengan horizon $h$. Pemecahan dengan \textit{Gain}
 terbesar dipilih.
 
+% [kartu E5] hlm. PDF 3; [kartu F17] hlm. 14--15
+Selain suku regularisasi, XGBoost memakai dua cara lain untuk mencegah
+\textit{overfitting}, yaitu \textit{shrinkage} dan \textit{column subsampling}
+\cite{chen2016}. \textit{Shrinkage} memperkecil sumbangan setiap pohon baru
+dengan faktor \textit{learning rate}, sedangkan \textit{column subsampling}
+hanya memakai sebagian fitur ketika membangun pohon. Menurut Probst dkk.,
+\textit{learning rate} termasuk \textit{hyperparameter} XGBoost yang paling
+berpengaruh bila disetel \cite{probst2019}.
+
 Pada kompetisi Kaggle tahun 2015, 17 dari 29 solusi pemenang
 yang dipublikasikan memakai XGBoost \cite{chen2016}.
+% [kartu E11] hlm. PDF 14, 29
+Bentéjac dkk.\ membandingkan XGBoost, LightGBM, dan CatBoost pada 28 kumpulan
+data klasifikasi. XGBoost dan LightGBM dengan pengaturan \textit{default}
+memberi hasil paling lemah, dan secara signifikan lebih buruk daripada XGBoost
+dan CatBoost yang disetel \cite{bentejac2021}. Hasil ini menunjukkan bahwa
+optimasi \textit{hyperparameter} penting bagi XGBoost, walaupun buktinya
+berasal dari data klasifikasi, bukan data harga.
 
 \subsection{LightGBM}
 % [kartu E4]
@@ -649,18 +670,53 @@ Dengan demikian, parameter \texttt{loss} layak dimasukkan ke dalam ruang pencari
 pelatihan dimulai dan tidak dipelajari dari data. Contohnya meliputi jumlah
 pohon, kedalaman pohon, dan \textit{learning rate}. Nilai
 \textit{hyperparameter} yang baik dicari dengan mencoba beberapa kombinasi
-lalu menilainya memakai validasi pada data latih.
-Subbab ini membahas pustaka Optuna, metode-metode pencarian yang dipakai, dan
-teknik optimasi tambahan.
+lalu menilainya memakai validasi pada data latih. Cara memilih kombinasi yang
+dicoba disebut metode optimasi \textit{hyperparameter}.
+Subbab ini membahas \textit{framework} yang dipakai, lalu tujuh metode
+optimasi, yaitu Grid Search, Random Search, TPE, Gaussian Process, CMA-ES,
+algoritme genetika NSGA-II, dan Particle Swarm Optimization.
 
-\subsection{Optuna}
-% [kartu F3]
+\subsection{\textit{Framework} Optimasi}
+\label{subsec:framework}
+\textit{Framework} optimasi merupakan pustaka perangkat lunak yang menyediakan
+satu atau beberapa metode optimasi. Satu \textit{framework} dapat menyediakan
+beberapa metode, dan satu metode dapat tersedia di beberapa \textit{framework}.
+Penelitian ini memakai empat \textit{framework}, yaitu Optuna, Hyperopt,
+scikit-optimize, dan Nevergrad.
+
+% [kartu F3, F7, F16]
 Optuna merupakan pustaka untuk optimasi \textit{hyperparameter}
 \cite{akiba2019}. Ruang pencarian pada Optuna ditulis langsung di dalam
 program, sehingga mudah diatur. Optuna menyediakan beberapa metode pencarian,
 yang disebut \textit{sampler}, serta fitur \textit{pruning} untuk menghentikan
-percobaan yang hasilnya buruk. Satu kali percobaan satu konfigurasi
-\textit{hyperparameter} disebut \textit{trial}.
+percobaan yang hasilnya buruk. Metode yang tersedia antara lain Grid Search,
+Random Search, TPE, CMA-ES, dan NSGA-II \cite{optunadocs, bischl2023}. Satu
+kali percobaan satu konfigurasi \textit{hyperparameter} disebut \textit{trial}.
+
+% [kartu F14] hlm. 3, 5
+Hyperopt merupakan pustaka Python untuk pemilihan model dan optimasi
+\textit{hyperparameter} \cite{bergstra2015hyperopt}. Ruang pencarian pada
+Hyperopt ditulis sebagai distribusi peluang, dan pencarian dijalankan melalui
+fungsi \texttt{fmin}. Hyperopt menyediakan Random Search,
+\textit{simulated annealing}, dan TPE.
+
+% [kartu F19, F16 hlm. 27--28]
+Scikit-optimize merupakan pustaka untuk meminimalkan fungsi yang mahal
+dihitung dengan cara \textit{sequential model-based optimization}
+\cite{skopt2024}. Pustaka ini menjalankan Bayesian Optimization dengan model
+pengganti berupa Gaussian Process, \textit{random forest}, atau
+\textit{gradient boosted trees} \cite{bischl2023}.
+
+% [kartu F20, F15 hlm. 43]
+Nevergrad merupakan pustaka Python untuk optimasi tanpa gradien
+\cite{nevergrad2018}. Pustaka ini mendukung variabel kontinu, bilangan bulat,
+dan kategorikal. Nevergrad merupakan salah satu pustaka yang menyediakan
+Particle Swarm Optimization \cite{yang2020}.
+
+Keempat \textit{framework} tersebut memakai cara penulisan ruang pencarian
+yang berbeda. Karena itu, perbandingan metode optimasi hanya adil bila setiap
+metode diberi ruang pencarian, fungsi objektif, dan jumlah \textit{trial} yang
+sama. Cara penyamaan tersebut dibahas pada Bab III.
 
 \subsection{Grid Search dan Random Search}
 % [kartu F1]
@@ -691,9 +747,13 @@ nilai. Dengan jumlah \textit{trial} yang sama, Random Search mencoba lebih banya
 nilai yang berbeda untuk parameter yang penting.
 
 Bukti empiris tersebut berasal dari eksperimen pada jaringan saraf, bukan pada
-model boosting. Karena itu, keunggulan Random Search tetap perlu diuji pada penelitian ini.
+model boosting. Meskipun begitu, tinjauan Bischl dkk.\ juga menilai Random
+Search sebagai pembanding yang kuat. Tinjauan yang sama menyarankan Grid Search
+hanya untuk dua sampai tiga \textit{hyperparameter} \cite{bischl2023}.
+% [kartu F16] hlm. 7--8 (pembanding kuat), hlm. 24 (Grid 2--3 hyperparameter).
 
 \subsection{Bayesian Optimization dengan TPE}
+\label{subsec:tpe}
 % [kartu F2]
 Bayesian Optimization mencari \textit{hyperparameter} secara bertahap.
 Hasil \textit{trial} sebelumnya dipakai untuk memilih \textit{trial} berikutnya
@@ -719,8 +779,75 @@ konfigurasi yang rasionya paling kecil,
   \item[$\gamma_{\text{TPE}}$] kuantil yang memisahkan kedua kelompok.
 \end{keterangan}
 Pada penelitian yang sama, TPE juga lebih baik daripada Random
-Search pada tugas-tugas yang sulit. Bukti tersebut juga berasal dari eksperimen pada jaringan saraf, bukan pada model boosting.
+Search pada tugas-tugas yang sulit.
 
+% [kartu F13] bagian 5--6, hlm. arXiv 7--9
+Penelitian lanjutan menunjukkan bahwa TPE menemukan konfigurasi terbaik pada
+tiga kumpulan data gambar dalam waktu yang jauh lebih singkat daripada Random
+Search \cite{bergstra2013}. Kelemahannya, TPE versi awal mengoptimasi setiap
+\textit{hyperparameter} secara terpisah, sehingga hubungan antarparameter
+tidak diperhitungkan \cite{bergstra2013}.
+
+% [kartu F7]
+TPE pada Optuna memakai versi multivariat bila tujuannya hanya satu. Dengan
+versi ini, beberapa \textit{hyperparameter} dimodelkan bersama. Pencarian
+diawali 10 \textit{trial} acak sebelum TPE mulai memilih \textit{trial}
+berikutnya \cite{optunadocs}. TPE juga tersedia di Hyperopt melalui fungsi
+\texttt{tpe.suggest}, dengan jumlah \textit{trial} acak awal yang diatur oleh
+parameter \texttt{n\_startup\_jobs} \cite{bergstra2015hyperopt}.
+% [kartu F14] hlm. 6
+
+% [kartu F18] hlm. 7, 11
+Bukti dari Bergstra dkk.\ berasal dari jaringan saraf dan data gambar. Untuk
+model boosting, Motz dkk.\ membandingkan beberapa metode optimasi pada model
+yang mencakup XGBoost dan LightGBM. TPE menjadi metode terbaik pada sekitar
+30\% kasus. TPE juga biasanya lebih unggul pada kumpulan data kecil dan pada
+algoritme \textit{gradient boosting}. Sebaliknya, pengaturan \textit{default}
+memberi hasil yang paling jauh dari hasil terbaik \cite{motz2022}. Data pada
+penelitian tersebut berasal dari bidang manufaktur, bukan data harga.
+
+\subsection{Bayesian Optimization dengan Gaussian Process}
+\label{subsec:gp}
+% [kartu F12] hlm. arXiv 2--4
+Bayesian Optimization membutuhkan dua komponen, yaitu model pengganti untuk
+fungsi objektif dan fungsi akuisisi (\textit{acquisition function}) untuk
+memilih \textit{trial} berikutnya \cite{snoek2012}. Pada pendekatan ini, model
+penggantinya berupa Gaussian Process (GP). GP memberi perkiraan nilai objektif
+$\mu(\theta)$ beserta ketidakpastiannya $\sigma(\theta)$ untuk setiap
+konfigurasi yang belum dicoba.
+
+Salah satu fungsi akuisisi merupakan \textit{expected improvement} (EI), yaitu
+besar perbaikan yang diharapkan terhadap nilai objektif terbaik sejauh ini
+\cite{snoek2012},
+\begin{equation}
+  a_{\text{EI}}(\theta) = \sigma(\theta)\left[z(\theta)\,\Phi\bigl(z(\theta)\bigr)
+  + \phi\bigl(z(\theta)\bigr)\right],
+  \qquad
+  z(\theta) = \frac{f_{\text{terbaik}} - \mu(\theta)}{\sigma(\theta)} .
+  \label{eq:ei}
+\end{equation}
+\begin{keterangan}
+  \item[$\mu(\theta)$] perkiraan nilai objektif dari GP,
+  \item[$\sigma(\theta)$] ketidakpastian perkiraan tersebut,
+  \item[$f_{\text{terbaik}}$] nilai objektif terkecil dari \textit{trial}
+    sebelumnya,
+  \item[$\Phi$, $\phi$] fungsi distribusi kumulatif dan fungsi kepadatan
+    distribusi normal baku.
+\end{keterangan}
+Nilai EI besar bila perkiraan objektifnya kecil atau ketidakpastiannya besar.
+Fungsi akuisisi lain antara lain \textit{probability of improvement} dan
+\textit{confidence bound} \cite{snoek2012}. Snoek dkk.\ memakai fungsi kernel
+Matérn 5/2, karena kernel \textit{squared exponential} dinilai terlalu halus
+untuk masalah optimasi yang nyata.
+
+% [kartu F16] hlm. 9--10, 24
+Kinerja GP menurun bila jumlah \textit{hyperparameter} lebih dari sekitar
+sepuluh, dan biaya komputasinya naik secara kubik terhadap banyaknya
+\textit{trial} \cite{bischl2023}. Karena itu, GP disarankan untuk ruang
+pencarian dengan paling banyak sekitar sepuluh \textit{hyperparameter}.
+% CEK: kernel dan fungsi akuisisi bawaan gp_minimize dari dokumentasi
+% scikit-optimize (brief cari paper v3, D1). Jangan tulis bahwa penelitian ini
+% memakai EI sebelum dicek.
 
 \subsection{CMA-ES}
 % [kartu F4]
@@ -751,59 +878,37 @@ algoritme genetika biasa yang selalu menyimpan solusi terbaik. Pemakaian untuk
 satu tujuan ini merupakan pilihan penelitian ini, bukan anjuran dokumentasi
 Optuna \cite{optunadocs}.
 
-\subsection{Quasi-Monte Carlo dengan Barisan Sobol}
-% [kartu F8, F9, F10]
-Quasi-Monte Carlo (QMC) memilih titik \textit{trial} dengan barisan Sobol. Barisan
-Sobol dirancang agar titik-titiknya tersebar rata \cite{sobol1967}. Berbeda
-dengan bilangan acak, barisan ini tidak meninggalkan celah kosong atau titik
-yang menumpuk. Optuna memakai QMC dari pustaka SciPy \cite{roy2023qmc}.
+\subsection{Particle Swarm Optimization}
+\label{subsec:pso}
+% [kartu F11] hlm. 1944--1946
+Particle Swarm Optimization (PSO) merupakan metode optimasi yang berasal dari
+simulasi perilaku sosial suatu kelompok \cite{kennedy1995}. Setiap partikel
+mewakili satu konfigurasi. Setiap partikel mengingat posisi terbaiknya sendiri
+($p_{\text{best}}$) dan mengetahui posisi terbaik seluruh kelompok
+($g_{\text{best}}$). Pada versi aslinya, kecepatan partikel diperbarui dengan
+\begin{equation}
+  v \leftarrow v + 2\,r_1\,(p_{\text{best}} - x) + 2\,r_2\,(g_{\text{best}} - x) .
+  \label{eq:pso}
+\end{equation}
+\begin{keterangan}
+  \item[$x$] posisi partikel saat ini, yaitu satu konfigurasi,
+  \item[$v$] kecepatan partikel,
+  \item[$r_1$, $r_2$] bilangan acak,
+  \item[$p_{\text{best}}$] posisi terbaik partikel itu sejauh ini,
+  \item[$g_{\text{best}}$] posisi terbaik seluruh kelompok sejauh ini.
+\end{keterangan}
+Partikel lalu berpindah sesuai kecepatannya. Kennedy dan Eberhart mencatat
+bahwa versi tanpa kecepatan sebelumnya tidak efektif untuk menemukan optimum
+global \cite{kennedy1995}.
 
-Sebaran yang rata tersebut hanya terjamin bila jumlah \textit{trial} merupakan
-pangkat dua, misalnya 16, 32, atau 64 \cite{scipysobol}. Hal ini perlu
-diperhatikan ketika jumlah \textit{trial} ditetapkan.
-
-\subsection{Teknik Optimasi Tambahan}
-\label{subsec:teknik}
-Penelitian ini menguji empat teknik tambahan, yaitu \textit{early stopping},
-seleksi fitur, \textit{loss} absolut (L1), dan \textit{pruning}.
-
-% [kartu J1]
-Teknik pertama berupa \textit{early stopping}. Boosting yang dijalankan
-terlalu lama dapat mengalami \textit{overfitting}, sehingga pelatihan perlu
-dihentikan lebih awal \cite{zhang2005}. Hasil teori tersebut berlaku untuk
-data yang saling bebas, sedangkan data penelitian ini berupa deret waktu.
-Jumlah pohon terbaik dapat diperkirakan dengan memantau kesalahan pada data
-validasi \cite{hastie2009}. Pada penelitian ini, \textit{early stopping}
-memakai data validasi di dalam data latih, bukan data uji.
-
-Teknik kedua berupa seleksi fitur, yaitu melatih ulang model hanya dengan
-sebagian fitur yang dinilai paling penting. Kepentingan fitur pada model
-boosting dapat diukur dari sumbangan setiap fitur dalam menurunkan kesalahan
-pada pohon-pohonnya, dan biasanya hanya sedikit fitur yang berpengaruh besar
-\cite{hastie2009}. Seleksi fitur bertujuan memperbaiki performa prediksi,
-membuat model lebih cepat dan murah, serta memberi pemahaman yang lebih baik
-tentang data. Cara mengurutkan fitur menurut skornya lalu memakai sebagian
-fitur teratas disebut pemeringkatan fitur atau \textit{variable ranking}
-\cite{guyon2003}. Banyaknya fitur yang diambil pada penelitian ini merupakan
-pilihan desain dan dijelaskan pada Bab III.
-% [kartu J7] hlm. 1157 (tujuan), bagian 2.1 hlm. 1160 (ranking).
-
-% [kartu E1, I3]
-Teknik ketiga berupa penggantian fungsi \textit{loss} pelatihan menjadi
-\textit{loss} absolut. Varian \textit{gradient boosting} dengan
-\textit{loss} absolut sudah dirumuskan sebagai LAD\_TreeBoost
-\cite{friedman2001}. Pilihan tersebut selaras dengan MAE sebagai metrik utama,
-seperti dibahas pada Subbab~\ref{subsec:mae}.
-
-% [kartu F6, F7]
-Teknik keempat berupa \textit{pruning}, yaitu menghentikan \textit{trial} yang
-hasil sementaranya buruk, sehingga waktu komputasi dapat dipakai untuk
-\textit{trial} lain. Cara ini berasal dari prinsip \textit{successive halving},
-yaitu mencoba banyak konfigurasi dengan sedikit sumber daya, membuang yang
-terburuk, lalu mengulanginya \cite{li2018}. Penelitian ini memakai
-\textit{median pruner}. \textit{Trial} dihentikan bila hasil sementaranya lebih
-buruk daripada median \textit{trial} sebelumnya pada tahap yang sama
-\cite{optunadocs}.
+% [kartu F15] 5.2.4, hlm. arXiv 39
+Yang dan Shami merekomendasikan PSO untuk model berbasis pohon, termasuk
+XGBoost, karena PSO dapat dijalankan secara paralel \cite{yang2020}.
+Rekomendasi tersebut tidak diuji pada XGBoost di dalam paper itu, sehingga
+kinerja PSO tetap perlu diuji pada penelitian ini.
+% CEK: konstanta PSO yang dipakai Nevergrad (ConfiguredPSO) dari dokumentasi
+% Nevergrad (brief cari paper v3, D1). Rumus dengan inertia weight jangan
+% dikutip ke kennedy1995.
 
 
 \section{Validasi Deret Waktu dan Kebocoran Data}
@@ -914,12 +1019,13 @@ ukuran relatif terhadap Naive. Ukuran tersebut merupakan turunan dari
 Nilai negatif berarti prediksi model lebih akurat daripada Naive,
 sedangkan nilai positif berarti sebaliknya. Nama MAE vs Naive dibuat sendiri dalam penelitian ini, bukan istilah dari sumber rujukan.
 
-% [kartu I3, E1]
-MAE dipilih sebagai metrik utama juga karena kaitannya dengan \textit{loss}
-pelatihan. Prediksi yang meminimalkan \textit{loss} absolut merupakan median,
-sedangkan yang meminimalkan \textit{loss} kuadrat merupakan rata-rata
-\cite{gneiting2011}. Karena itu, pelatihan dengan \textit{loss} absolut sejalan
-dengan evaluasi memakai MAE.
+% [kartu I3] hlm. 746, 748
+MAE juga dipakai sebagai fungsi objektif saat optimasi \textit{hyperparameter}.
+Prediksi yang meminimalkan \textit{loss} absolut merupakan median, sedangkan
+yang meminimalkan \textit{loss} kuadrat merupakan rata-rata
+\cite{gneiting2011}. Ukuran galat sebaiknya ditetapkan sejak awal dan selaras
+dengan tugas prediksinya \cite{gneiting2011}. Karena itu, optimasi dan
+evaluasi pada penelitian ini sama-sama memakai MAE.
 
 \subsection{Root Mean Square Error}
 % [kartu I5, I1, I4]
@@ -980,97 +1086,6 @@ dipakai pada penelitian prediksi Bitcoin jangka pendek
 \cite{jaquart2021}.
 
 
-\section{Uji Diebold-Mariano}
-\label{sec:dm}
-% [kartu G2]
-Selisih akurasi antara dua prediksi belum tentu bermakna secara statistik. Uji
-Diebold-Mariano dipakai untuk menguji apakah dua prediksi berbeda akurasinya
-\cite{diebold1995}. Uji ini sudah dipakai pada penelitian prediksi Bitcoin
-jangka pendek \cite{jaquart2021}. Uji tersebut bekerja pada selisih \textit{loss}
-\begin{equation}
-  d_t = \mathcal{L}(e_{1t}) - \mathcal{L}(e_{2t}),
-  \qquad H_0 : E[d_t] = 0 .
-  \label{eq:dmstat}
-\end{equation}
-\begin{keterangan}
-  \item[$d_t$] selisih \textit{loss} kedua prediksi pada data uji ke-$t$,
-  \item[$e_{1t}$] galat prediksi pertama,
-  \item[$e_{2t}$] galat prediksi kedua,
-  \item[$\mathcal{L}(\cdot)$] fungsi \textit{loss}, misalnya nilai mutlak atau kuadrat,
-  \item[$H_0$] hipotesis nol, yaitu kedua prediksi sama akuratnya.
-\end{keterangan}
-Fungsi \textit{loss} pada uji tersebut tidak harus berbentuk kuadratik dan
-tidak harus simetris \cite{diebold1995}. Pada prediksi beberapa langkah ke depan, selisih \textit{loss}
-pada \textit{candle} yang berdekatan saling berkaitan. Karena itu, varians rata-rata $d_t$ dihitung
-memakai autokovarians sampai lag $h_b-1$, dengan $h_b$ menyatakan
-horizon dalam satuan \textit{candle} \cite{diebold1995}. Statistik ujinya
-merupakan
-\begin{equation}
-  \text{DM} = \frac{\bar{d}}
-    {\sqrt{\left(\hat{\phi}_0 + 2\sum_{l=1}^{h_b-1}\hat{\phi}_l\right)/n}},
-  \qquad
-  \hat{\phi}_l = \frac{1}{n}\sum_{t=l+1}^{n}(d_t - \bar{d})(d_{t-l} - \bar{d}) .
-  \label{eq:dm}
-\end{equation}
-\begin{keterangan}
-  \item[$\bar{d}$] rata-rata $d_t$ pada data uji,
-  \item[$\hat{\phi}_l$] autokovarians $d_t$ pada lag $l$,
-  \item[$n$] banyaknya data uji.
-\end{keterangan}
-Nilai DM negatif berarti prediksi pertama memiliki \textit{loss} lebih kecil.
-% [kartu G1]
-Pada sampel berukuran kecil, statistik uji tersebut cenderung menolak
-hipotesis nol terlalu sering. Koreksi Harvey-Leybourne-Newbold (HLN) yang dipakai berupa pengali
-\begin{equation}
-  \left[\frac{n + 1 - 2h_b + n^{-1}h_b(h_b-1)}{n}\right]^{1/2}
-  \label{eq:hln}
-\end{equation}
-\begin{keterangan}
-  \item[$n$] banyaknya data uji,
-  \item[$h_b$] horizon dalam satuan \textit{candle}, yaitu $h$ dibagi
-    \textit{time frame} \textit{candle} (1 atau 5 menit).
-\end{keterangan}
-Nilai kritisnya diambil dari distribusi $t$ berderajat bebas $n-1$
-\cite{harvey1997}.
-
-% [kartu G3]
-Penelitian ini menjalankan banyak uji sekaligus, karena setiap kombinasi
-model, \textit{time frame}, horizon, metode optimasi, dan panjang data latih
-diuji terhadap Naive.
-Semakin banyak uji dilakukan, semakin besar kemungkinan muncul hasil signifikan
-karena kebetulan. Koreksi Holm dipakai untuk mengendalikan kemungkinan tersebut
-\cite{holm1979}. Nilai $p$ dari $J$ uji diurutkan dari yang terkecil,
-$p_{(1)} \le p_{(2)} \le \dots \le p_{(J)}$. Hipotesis ke-$i$ ditolak bila
-\begin{equation}
-  p_{(i)} \le \frac{\alpha}{J - i + 1},
-    \label{eq:holm}
-\end{equation}
-\begin{keterangan}
-  \item[$p_{(i)}$] nilai $p$ terkecil ke-$i$,
-  \item[$J$] banyaknya uji dalam satu keluarga uji, yaitu kelompok uji yang dikoreksi bersama,
-  \item[$\alpha$] taraf signifikansi, yaitu 0,05.
-\end{keterangan}
-Pengujian dimulai dari $i = 1$ dan berhenti pada hipotesis pertama yang gagal
-ditolak. Seluruh hipotesis sesudahnya tidak ditolak \cite{holm1979}.
-Simbol $J$ dipakai karena simbol $n$ sudah dipakai untuk banyaknya data uji.
-Seluruh langkah uji pada subbab ini dirangkum pada Gambar~\ref{fig:alurdm}.
-
-\begin{figure}[!htbp]
-  \centering
-  \gambartikz{assets/tikz-v3/g2-diebold-mariano}
-  \caption{Alur Uji Diebold-Mariano, Koreksi HLN, dan Koreksi Holm}
-  \label{fig:alurdm}
-\end{figure}
-
-Berdasarkan Gambar~\ref{fig:alurdm}, uji dimulai dari galat dua prediksi
-yang dibandingkan. Galat tersebut diubah menjadi selisih \textit{loss} $d_t$
-pada Persamaan~\eqref{eq:dmstat}, lalu dihitung statistik DM pada
-Persamaan~\eqref{eq:dm}. Statistik tersebut
-dikoreksi dengan HLN pada Persamaan~\eqref{eq:hln} untuk mendapatkan nilai $p$.
-Nilai $p$ dari banyak uji kemudian dikoreksi bersama dengan koreksi Holm pada
-Persamaan~\eqref{eq:holm}.
-
-
 \section{Research Gap Penelitian}
 \label{sec:gap}
 Tabel~\ref{tab:gap} merangkum apa yang sudah dan belum dilakukan oleh
@@ -1091,8 +1106,8 @@ penelitian terdahulu yang paling dekat dengan penelitian ini.
     \hline
     Rodrigues \& Machado \cite{rodrigues2025} &
     Harga per menit, XGBoost dan LightGBM, horizon pendek &
-    \textit{Tuning} boosting, CatBoost dan AdaBoost, pembanding naive, uji
-    Diebold-Mariano, normalisasi setelah data dibagi \\
+    \textit{Tuning} boosting, CatBoost dan AdaBoost, pembanding naive,
+    normalisasi setelah data dibagi \\
     \hline
     Wei dkk. \cite{wei2023} &
     XGBoost dan LightGBM untuk Bitcoin, uji MDM, MCS, dan SPA &
@@ -1100,17 +1115,15 @@ penelitian terdahulu yang paling dekat dengan penelitian ini.
     \hline
     Bouteska dkk. \cite{bouteska2024} &
     AdaBoost dan LightGBM untuk Bitcoin, Grid Search &
-    Data \textit{intraday}, pembanding naive harga, uji Diebold-Mariano, XGBoost dan
-    CatBoost \\
+    Data \textit{intraday}, pembanding naive harga, XGBoost dan CatBoost \\
     \hline
     Akyildirim dkk. \cite{akyildirim2023} &
     Data \textit{intraday}, tiga rasio \textit{split} &
-    Target nilai harga, pasar spot, pembanding naive harga, uji
-    Diebold-Mariano \\
+    Target nilai harga, pasar spot, pembanding naive harga \\
     \hline
     Puoti dkk. \cite{puoti2024} &
     Pembanding naive untuk harga kripto &
-    Data \textit{intraday}, \textit{tuning}, uji Diebold-Mariano yang jelas \\
+    Data \textit{intraday}, \textit{tuning} \textit{hyperparameter} \\
     \hline
   \end{tabular}
   \endgroup
@@ -1120,9 +1133,9 @@ Berdasarkan Tabel~\ref{tab:gap}, belum ada penelitian yang dibaca yang sekaligus
 arah pergerakannya, pada data per menit dengan beberapa horizon. Kedua,
 membandingkan keempat model boosting, yaitu XGBoost, LightGBM, CatBoost, dan
 AdaBoost, yang seluruhnya disetel \textit{hyperparameter}-nya. Ketiga,
-membandingkan banyak metode optimasi \textit{hyperparameter} sekaligus beserta
-teknik tambahannya. Keempat, memakai metode naive pada harga sebagai pembanding
-sekaligus uji Diebold-Mariano untuk menilai perbedaan akurasinya. Kelima,
+membandingkan banyak metode optimasi \textit{hyperparameter} dari beberapa
+\textit{framework} sekaligus, termasuk terhadap pengaturan \textit{default}.
+Keempat, memakai metode naive pada harga sebagai pembanding. Kelima,
 memakai data harga BTC/IDR yang dikumpulkan langsung dari API publik
 Indodax.
 
@@ -1130,11 +1143,11 @@ Kontribusi penelitian ini dari sisi Informatika terletak pada rancangan
 eksperimennya, bukan pada teori keuangan. Rancangan tersebut membandingkan
 model dan metode optimasi secara setara, yaitu dengan jumlah \textit{trial}
 yang hampir sama, validasi \textit{walk-forward} di dalam data latih, serta penanganan
-kebocoran data. Hasilnya dinilai terhadap Naive dengan uji
-Diebold-Mariano, sehingga perbedaan akurasi tidak hanya dibaca dari selisih
-angka metrik. Uji yang sama juga dipakai untuk membandingkan antarkonfigurasi,
-misalnya hasil \textit{tuning} terhadap pengaturan \textit{default}, dengan
-koreksi Holm pada setiap keluarga uji.
+kebocoran data. Setiap metode optimasi diberi ruang pencarian dan fungsi
+objektif yang sama, walaupun berasal dari \textit{framework} yang berbeda.
+Hasilnya dinilai terhadap Naive dengan MAE vs Naive, sehingga besar perbaikan
+atau penurunan akurasi dapat dibaca langsung. Hasil \textit{tuning} juga
+dibandingkan dengan pengaturan \textit{default}.
 
 Seluruh uraian pada bab ini dirangkum dalam kerangka pemikiran pada
 Gambar~\ref{fig:kerangka}, mulai dari masalah sampai keluaran yang diharapkan.
@@ -1152,20 +1165,19 @@ seperti dibahas pada Subbab~\ref{sec:terdahulu} dan Subbab~\ref{subsec:naive}.
 
 Lajur kedua merupakan celah penelitian. Penelitian pada data per menit
 umumnya memprediksi arah harga, atau memakai model boosting dengan pengaturan
-\textit{default} tanpa pembanding naive dan tanpa uji Diebold-Mariano.
+\textit{default} tanpa pembanding naive.
 Rinciannya dimuat pada Tabel~\ref{tab:gap}.
 
 Lajur ketiga merupakan pendekatan yang dipakai untuk menjawab rumusan masalah
 pertama dan kedua. Keempat model boosting dibangun pada \textit{candle}
 BTC/IDR dengan \textit{time frame} 1 dan 5 menit dan beberapa horizon
-prediksi. Model tersebut lalu dioptimasi dengan beberapa metode optimasi,
-diberi empat teknik tambahan, dan diuji dengan panjang data latih yang
-berbeda.
+prediksi. Model tersebut lalu dioptimasi dengan tujuh metode optimasi dari
+empat \textit{framework}, dan diuji dengan panjang data latih yang berbeda.
 
 Lajur keempat merupakan evaluasi yang dipakai untuk menjawab rumusan masalah
 ketiga. Prediksi setiap model diukur dengan MAE, RMSE, MAPE, dan akurasi arah.
-Selisihnya terhadap Naive diuji dengan uji Diebold-Mariano yang dikoreksi
-dengan HLN dan Holm.
+Selisihnya terhadap Naive dinyatakan dengan MAE vs Naive pada
+Persamaan~\eqref{eq:maenaive}.
 
 Lajur kelima merupakan keluaran yang diharapkan, yaitu jawaban atas ketiga
 rumusan masalah. Keluaran tersebut berupa cara membangun keempat model,
