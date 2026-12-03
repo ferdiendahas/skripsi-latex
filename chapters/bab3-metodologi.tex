@@ -694,15 +694,15 @@ sama, lalu diterjemahkan ke format setiap \textit{framework}, termasuk skala
 logaritmik dan jenis bilangan bulat. Fungsi objektif pada
 Persamaan~\eqref{eq:objektif} dan pembagian \textit{fold}-nya juga sama.
 Selain jumlah \textit{trial} awal dan \textit{seed}, Gaussian Process memakai
-pengaturan bawaan \texttt{gp\_minimize}.
-% CEK: kernel dan fungsi akuisisi bawaan gp_minimize dari dokumentasi
-% scikit-optimize (brief cari paper v3, D1).
+pengaturan bawaan \texttt{gp\_minimize}, yaitu kernel Matérn dan fungsi
+akuisisi \texttt{gp\_hedge} seperti dibahas pada Subbab~\ref{subsec:gp}.
 
 Keempat, dengan 10 partikel dan 30 \textit{trial}, PSO hanya berjalan sekitar
 tiga iterasi. Akibatnya, partikel belum banyak bergerak menuju posisi terbaik.
 Jumlah \textit{trial} tetap 30 supaya sama dengan metode lain, dan hal ini
-menjadi keterbatasan penelitian. Konstanta PSO memakai nilai bawaan Nevergrad.
-% CEK: konstanta ConfiguredPSO dari dokumentasi Nevergrad (D1).
+menjadi keterbatasan penelitian. Konstanta PSO memakai nilai bawaan Nevergrad
+yang dibahas pada Subbab~\ref{subsec:pso}, kecuali jumlah partikel yang
+ditetapkan 10, bukan nilai bawaan 40.
 
 Ruang pencarian dan jumlah \textit{trial} setiap metode optimasi tidak sama. Grid Search memakai
 tiga parameter dengan 27 kombinasi, metode lain memakai ruang pencarian yang

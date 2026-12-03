@@ -845,9 +845,15 @@ Kinerja GP menurun bila jumlah \textit{hyperparameter} lebih dari sekitar
 sepuluh, dan biaya komputasinya naik secara kubik terhadap banyaknya
 \textit{trial} \cite{bischl2023}. Karena itu, GP disarankan untuk ruang
 pencarian dengan paling banyak sekitar sepuluh \textit{hyperparameter}.
-% CEK: kernel dan fungsi akuisisi bawaan gp_minimize dari dokumentasi
-% scikit-optimize (brief cari paper v3, D1). Jangan tulis bahwa penelitian ini
-% memakai EI sebelum dicek.
+
+% [kartu F21] hlm. PDF 1--3
+Pada scikit-optimize, metode ini dijalankan melalui fungsi
+\texttt{gp\_minimize}. Secara bawaan, fungsi tersebut memakai GP dengan kernel
+Matérn dan mengawali pencarian dengan 10 titik acak. Fungsi akuisisi
+bawaannya merupakan \texttt{gp\_hedge}, yaitu memilih salah satu dari EI,
+\textit{probability of improvement}, dan \textit{lower confidence bound} pada
+setiap langkah, dengan peluang yang mengikuti hasil langkah sebelumnya
+\cite{skoptgpminimize}.
 
 \subsection{CMA-ES}
 % [kartu F4]
@@ -906,9 +912,14 @@ Yang dan Shami merekomendasikan PSO untuk model berbasis pohon, termasuk
 XGBoost, karena PSO dapat dijalankan secara paralel \cite{yang2020}.
 Rekomendasi tersebut tidak diuji pada XGBoost di dalam paper itu, sehingga
 kinerja PSO tetap perlu diuji pada penelitian ini.
-% CEK: konstanta PSO yang dipakai Nevergrad (ConfiguredPSO) dari dokumentasi
-% Nevergrad (brief cari paper v3, D1). Rumus dengan inertia weight jangan
-% dikutip ke kennedy1995.
+
+% [kartu F22] hlm. PDF 10, 23. Rumus dengan inersia tidak ditulis karena
+% sumbernya (Zambrano-Bigiarini dkk., 2013) belum dibaca.
+Pada Nevergrad, PSO dijalankan melalui \texttt{ConfiguredPSO}. Implementasinya
+sebagian mengikuti \textit{Standard} PSO 2011, dan setiap partikel memiliki
+inersia. Nilai bawaannya berupa bobot inersia sekitar 0,721, serta koefisien
+tarikan ke $p_{\text{best}}$ dan ke $g_{\text{best}}$ masing-masing sekitar
+1,193 \cite{nevergradoptimizers}.
 
 
 \section{Validasi Deret Waktu dan Kebocoran Data}
