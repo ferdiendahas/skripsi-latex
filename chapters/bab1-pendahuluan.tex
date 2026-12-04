@@ -1,5 +1,5 @@
 \chapter{Pendahuluan}
-% Bab I v5.2 (3 Des 2026) -- v5.1 disusun ulang mengikuti Panduan Format dan
+% Bab I v5.3 (4 Des 2026; tanpa notasi matematika) -- v5.1 disusun ulang mengikuti Panduan Format dan
 % Penulisan Skripsi S1 Informatika UPNVJT. Menggantikan patch panduan v1
 % (Bab I v5.0) yang tidak pernah diterapkan.
 % Urutan subbab: Latar Belakang -> Rumusan Masalah -> Tujuan -> Manfaat ->
@@ -56,10 +56,11 @@ naive bahkan lebih akurat daripada XGBoost \cite{puoti2024}. Temuan tersebut
 menunjukkan bahwa model yang rumit belum tentu lebih baik daripada tebakan
 yang paling sederhana. Oleh karena itu, setiap model prediksi perlu
 dibandingkan dengan \textit{naive forecast}. \textit{Naive forecast}
-merupakan prediksi yang menganggap harga $h$ menit ke depan sama dengan
-harga terakhir, yaitu $\hat{P}_{t+h} = P_t$ \cite{hyndman2006}. Pada
-penelitian ini, harga $P_t$ merupakan harga \textit{typical} pada
-\textit{candle} terakhir. Dengan pembanding ini, sebuah model baru dinilai
+merupakan prediksi yang menganggap harga beberapa menit ke depan sama dengan
+harga terakhir yang sudah diketahui \cite{hyndman2006}. Pada penelitian ini,
+harga terakhir tersebut merupakan harga \textit{typical}, yaitu rata-rata harga
+tertinggi, terendah, dan penutupan pada \textit{candle} terakhir. Dengan
+pembanding ini, sebuah model baru dinilai
 berguna bila kesalahan prediksinya lebih kecil daripada
 \textit{naive forecast}.
 
