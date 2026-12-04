@@ -1,0 +1,49 @@
+% G2-8 Purging: baris latih yang labelnya tumpang tindih dengan data uji.
+% Sumber: lopezdeprado2018 bab 7 (kartu J4): label Y_i dibentuk dari
+% rentang [t_{i,0}, t_{i,1}]; baris latih yang labelnya tumpang tindih
+% dengan label data uji dibuang (purging, hlm. 105). Di sini rentang label
+% = [t, t+h]. Ilustrasi bersimbol umum. Caption Bab II:
+% "... \cite{lopezdeprado2018}".
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+    panah/.style={-{Stealth[length=2mm]}},
+    label/.style={line width=2.2mm},
+    buang/.style={draw,pattern=north east lines,minimum height=2.2mm}]
+
+  % blok data uji
+  \fill[black!15] (78,-2) rectangle (118,46);
+  \node[anchor=north] at (98,45) {data uji};
+  \node[anchor=north] at (39,45) {data latih};
+  \draw[thick] (78,-2) -- (78,46);
+  \node[anchor=north] at (78,-2.5) {$t_u$};
+
+  % baris latih: titik fitur t, garis label sampai t+h (panjang h = 24 mm)
+  % aman: t + h < t_u
+  \foreach \t/\y in {14/32, 26/27, 38/22, 50/17}{
+    \fill (\t,\y) circle (0.9mm);
+    \draw[thick] (\t,\y) -- ++(24,0);
+    \draw (\t+24,\y-1.5) -- (\t+24,\y+1.5);
+  }
+  % dibuang: t + h >= t_u
+  \foreach \t/\y in {58/12, 66/7}{
+    \fill (\t,\y) circle (0.9mm);
+    \node[buang,anchor=west,minimum width=24mm,inner sep=0pt] at (\t,\y) {};
+    \draw (\t+24,\y-1.5) -- (\t+24,\y+1.5);
+  }
+
+  % sumbu waktu
+  \draw[panah] (0,-2) -- (124,-2) node[anchor=north east] {waktu};
+
+  % keterangan h
+  \draw[|-|] (14,36.5) -- (38,36.5);
+  \node[anchor=south,font=\scriptsize] at (26,36.5) {$h$};
+
+  % legenda
+  \fill (2,-15) circle (0.9mm);
+  \draw[thick] (2,-15) -- (14,-15);
+  \draw (14,-16.5) -- (14,-13.5);
+  \node[anchor=west,font=\scriptsize] at (16,-15)
+    {label baris latih, dari $t$ sampai $t+h$};
+  \node[buang,minimum width=12mm,inner sep=0pt,anchor=west] at (70,-15) {};
+  \node[anchor=west,font=\scriptsize] at (83,-15)
+    {dibuang (\textit{purging})};
+\end{tikzpicture}

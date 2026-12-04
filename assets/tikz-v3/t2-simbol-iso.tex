@@ -1,0 +1,46 @@
+% T2 Simbol diagram alir menurut ISO 5807:1985 yang dipakai di Bab III.
+% Dipanggil di dalam lingkungan table: \input{assets/tikz-v3/t2-simbol-iso}.
+% Caption Bab II: "Simbol Diagram Alir ISO 5807:1985 \cite{iso5807}".
+% Gaya simbol sama dengan diagram alir Bab III (g3-alur-penelitian,
+% g3-alur-tpe).
+\begingroup
+\setstretch{1}\footnotesize
+\newcommand{\simbolgbr}[1]{\raisebox{-0.45\height}{\tikz{#1}}}
+\newcommand{\simbolterdefinisi}{\raisebox{-0.45\height}{\tikz{
+  \draw (0,0) rectangle (14mm,6mm);
+  \draw (1.5mm,0) -- (1.5mm,6mm); \draw (12.5mm,0) -- (12.5mm,6mm);}}}
+\newcommand{\simboldokumen}{\raisebox{-0.45\height}{\tikz{
+  \draw (0,1mm) -- (0,6.5mm) -- (14mm,6.5mm) -- (14mm,1mm)
+        .. controls (10.5mm,-1mm) and (8mm,-0.5mm) .. (7mm,1mm)
+        .. controls (6mm,2.5mm) and (3.5mm,3mm) .. (0,1mm);}}}
+\newcommand{\simbolgaris}{\raisebox{0.5ex}{\tikz\draw[-{Stealth[length=2mm]}]
+  (0,0) -- (14mm,0);}}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.05\textwidth}%
+                |>{\centering\arraybackslash}p{0.17\textwidth}%
+                |>{\raggedright\arraybackslash}p{0.22\textwidth}%
+                |>{\raggedright\arraybackslash}p{0.42\textwidth}|}
+  \hline
+  \textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Fungsi} \\
+  \hline
+  1 & \simbolgbr{\draw[rounded corners=3mm] (0,0) rectangle (14mm,6mm);} & Terminal (\textit{terminator}) &
+      Menandai awal atau akhir alur. \\ \hline
+  2 & \simbolgbr{\draw (0,0) rectangle (14mm,6mm);} & Proses (\textit{process}) &
+      Menyatakan satu langkah pengolahan. \\ \hline
+  3 & \simbolterdefinisi & Proses terdefinisi (\textit{predefined process}) &
+      Menyatakan proses yang langkah rincinya digambar di diagram lain. \\ \hline
+  4 & \simbolgbr{\draw (0,3.5mm) -- (7mm,7mm) -- (14mm,3.5mm) -- (7mm,0) -- cycle;} & Keputusan (\textit{decision}) &
+      Memilih satu dari beberapa jalur berdasarkan suatu syarat. \\ \hline
+  5 & \simbolgbr{\draw (0,0) -- (12mm,0) -- (14mm,6mm) -- (2mm,6mm) -- cycle;} & Data (\textit{data}) &
+      Menyatakan data masukan atau keluaran tanpa menyebut medianya. \\ \hline
+  6 & \simbolgbr{\draw (0,1.2mm) -- (0,6.8mm); \draw (10mm,1.2mm) -- (10mm,6.8mm); \draw (5mm,6.8mm) ellipse (5mm and 1.2mm); \draw (0,1.2mm) arc[start angle=180,end angle=360,x radius=5mm,y radius=1.2mm];} & Penyimpanan akses langsung (\textit{direct access storage}) &
+      Menyatakan data yang disimpan di media yang dapat dibaca langsung,
+      misalnya basis data. \\ \hline
+  7 & \simboldokumen & Dokumen (\textit{document}) &
+      Menyatakan data yang dapat dibaca manusia, misalnya laporan hasil. \\ \hline
+  8 & \simbolgbr{\draw (0,0) circle (2.5mm);} & Penghubung (\textit{connector}) &
+      Menghubungkan alur yang terputus ke bagian lain diagram. \\ \hline
+  9 & \simbolgaris & Garis alir (\textit{flow line}) &
+      Menunjukkan arah urutan langkah. \\ \hline
+\end{tabular}
+\endgroup

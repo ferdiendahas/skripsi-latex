@@ -1,5 +1,6 @@
-% G2-1 Horizon prediksi dan pembanding Naive.
-% Sumber: diolah penulis.
+% G2-2 Horizon prediksi dan naive forecast.
+% Sumber: naive forecast = nilai terakhir (hyndman2014fpp 1.4, hlm. 12;
+% hyndman2006 hlm. 683). Caption Bab II: "... \cite{hyndman2014fpp}".
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
     panah/.style={-{Stealth[length=2mm]}}]
 
@@ -13,17 +14,17 @@
   \fill (34,-20) circle (0.9mm);
   \node[anchor=south east] at (33,-20) {$P_t$};
 
-  % --- cabang 1: Naive (garis datar) ---
+  % --- cabang 1: naive forecast (garis datar) ---
   \draw[thick] (34,-20) -- (82,-20);
   \fill (82,-20) circle (0.9mm);
   \node[anchor=west,align=left,text width=44mm] at (86,-20)
-    {\textbf{Naive}\\$\hat{P}_{t+h} = P_t$};
+    {\textbf{\textit{naive forecast}}\\$\hat{P}_{t+h} = P_t$};
 
   % --- cabang 2: model (return diprediksi) ---
   \draw[thick,dotted] (34,-20) .. controls (54,-24) and (66,-34) .. (82,-38);
   \fill (82,-38) circle (0.9mm);
   \node[anchor=west,align=left,text width=44mm] at (86,-38)
-    {\textbf{model boosting}\\$\hat{P}_{t+h} = P_t\exp(\hat{r}_{t,h})$};
+    {\textbf{model}\\$\hat{P}_{t+h} = P_t\exp(\hat{r}_{t,h})$};
 
   % --- rentang horizon ---
   \draw[panah] (34,-9) -- (82,-9);
@@ -42,7 +43,7 @@
 
   % --- legenda, satu baris ---
   \draw[thick] (2,13) -- (14,13);
-  \node[anchor=west] at (16,13) {prediksi Naive};
+  \node[anchor=west] at (16,13) {\textit{naive forecast}};
   \draw[thick,dotted] (58,13) -- (70,13);
   \node[anchor=west] at (72,13) {prediksi model};
 \end{tikzpicture}

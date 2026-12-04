@@ -1,0 +1,59 @@
+% G3-6 Diagram alir optimasi XGBoost dengan TPE untuk satu kombinasi
+% time frame dan horizon (rincian proses terdefinisi nomor 7 pada
+% g3-alur-penelitian). Simbol ISO 5807:1985. Sumber: diolah penulis dari kode
+% prediksi_btc (config.py: N_TRIALS = 30, N_FOLDS = 5; btcpred/optim.py:
+% TPESampler(seed, n_startup_trials=10); objektif = rata-rata MAE harga
+% pada 5 fold walk-forward). Gambar Bab III, tanpa sitasi.
+% CEK: butir 10e (tuning ulang di eksperimen final) menunggu dosen.
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
+    terminal/.style={draw,rectangle,rounded corners=3mm,minimum width=24mm,
+      minimum height=6.5mm,align=center},
+    proses/.style={draw,rectangle,text width=60mm,align=center,inner sep=2pt,
+      minimum height=9mm},
+    data/.style={draw,trapezium,trapezium left angle=72,trapezium right angle=108,
+      trapezium stretches body,text width=50mm,align=center,inner sep=1.5pt,
+      minimum height=6.5mm},
+    putusan/.style={draw,diamond,aspect=3.2,align=center,inner sep=0pt,
+      text width=30mm,font=\scriptsize},
+    ket/.style={font=\scriptsize},
+    catatan/.style={font=\scriptsize,align=left,text width=40mm,anchor=west},
+    panah/.style={-{Stealth[length=2mm]}}]
+
+  \node[terminal] (mulai) at (40,0) {Mulai};
+  \node[data,below=4mm of mulai] (masuk)
+    {data latih satu kombinasi\\\textit{time frame} dan horizon};
+  \node[proses,below=4mm of masuk] (ruang)
+    {a. Tetapkan ruang pencarian \textit{hyperparameter}};
+  \node[proses,below=4mm of ruang] (usul)
+    {b. TPE mengusulkan satu konfigurasi};
+  \node[proses,below=4mm of usul] (latih)
+    {c. Latih dan validasi XGBoost\\{\scriptsize \textit{walk-forward} 5 \textit{fold},
+     \textit{purging}}};
+  \node[proses,below=4mm of latih] (mae)
+    {d. Hitung rata-rata MAE validasi};
+  \node[proses,below=4mm of mae] (catat)
+    {e. Catat hasil \textit{trial} dan perbarui $\ell(x)$ dan $g(x)$};
+  \node[putusan,below=4mm of catat] (cek) {30 \textit{trial}\\sudah selesai?};
+  \node[proses,below=5mm of cek] (terbaik)
+    {f. Ambil konfigurasi dengan MAE validasi terkecil};
+  \node[proses,below=4mm of terbaik] (ulang)
+    {g. Latih ulang XGBoost pada seluruh data latih};
+  \node[data,below=4mm of ulang] (keluar)
+    {model terlatih dan MAE validasi};
+  \node[terminal,below=4mm of keluar] (selesai) {Selesai};
+
+  \foreach \a/\b in {mulai/masuk,masuk/ruang,ruang/usul,usul/latih,latih/mae,
+                     mae/catat,catat/cek,terbaik/ulang,ulang/keluar,keluar/selesai}{
+    \draw[panah] (\a) -- (\b);
+  }
+  \draw[panah] (cek.south) -- node[ket,anchor=west] {ya} (terbaik.north);
+  \draw[panah] (cek.west) -- node[ket,anchor=south,pos=0.5] {tidak}
+    ++(-8,0) |- (usul.west);
+
+  % catatan di kanan
+  \node[catatan] at ([xshift=4mm]usul.east)
+    {10 \textit{trial} pertama diambil acak, berikutnya dipandu
+     $\ell(x)$ dan $g(x)$};
+  \node[catatan] at ([xshift=4mm]latih.east)
+    {data validasi selalu sesudah data latih pada setiap \textit{fold}};
+\end{tikzpicture}

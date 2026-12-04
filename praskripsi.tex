@@ -9,6 +9,12 @@
 % Gambar dan tabel tidak pernah muncul sebelum paragraf yang merujuknya.
 \usepackage{flafter}
 \pgfplotsset{compat=1.18}
+% Library TikZ untuk gambar Bab II-III (arsir purging dan kurung kurawal).
+% Dimuat di preambul supaya gambar Bab II juga bisa memakainya.
+\usetikzlibrary{patterns,decorations.pathreplacing}
+% Teks bertingkat di dalam node TikZ memakai spasi 1,1, bukan spasi naskah.
+\tikzset{every picture/.append style={every node/.append style={%
+  execute at begin node=\setstretch{1.1}}}}
 
 % Tata letak float. Nilai bawaan LaTeX memaksa tabel atau gambar besar pindah
 % ke halaman tersendiri, sehingga muncul celah kosong di halaman sebelumnya.

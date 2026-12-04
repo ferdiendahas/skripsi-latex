@@ -1,0 +1,61 @@
+% G2-6 Cara kerja Tree-structured Parzen Estimator (TPE).
+% Sumber: bergstra2011 bagian 4 (kartu F2): loss teramati dibagi pada
+% kuantil gamma (y*); l(x) = densitas konfigurasi dengan loss < y*,
+% g(x) = densitas sisanya; kandidat berikutnya dipilih yang rasio
+% g(x)/l(x)-nya kecil. Titik dan kurva ilustratif (koordinat tetap), tanpa
+% angka pada sumbu. Caption Bab II: "... \cite{bergstra2011}".
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+    baik/.style={fill=black,circle,inner sep=0pt,minimum size=1.8mm},
+    lain/.style={draw=black,fill=white,circle,inner sep=0pt,minimum size=1.8mm},
+    panah/.style={-{Stealth[length=2mm]}}]
+
+  % ===================== panel (a) riwayat trial =====================
+  \begin{scope}
+    \draw[panah] (0,0) -- (54,0) node[anchor=west,font=\scriptsize] {$x$};
+    \draw[panah] (0,0) -- (0,42) node[anchor=south,font=\scriptsize]
+      {\textit{loss} validasi $y$};
+    % garis ambang y*
+    \draw[dashed] (0,14) -- (52,14);
+    \node[anchor=south east,font=\scriptsize] at (52,14)
+      {$y^{*}$ (kuantil $\gamma$)};
+    % kelompok baik (loss < y*)
+    \foreach \x/\y in {28/9, 33/6, 36/11, 31/12}{\node[baik] at (\x,\y) {};}
+    % kelompok lain
+    \foreach \x/\y in {5/30, 10/22, 15/35, 20/18, 42/26, 47/33, 24/27, 45/20}
+      {\node[lain] at (\x,\y) {};}
+    \node[anchor=north,align=center] at (27,-7)
+      {(a) riwayat \textit{trial} dibagi pada $y^{*}$};
+  \end{scope}
+
+  % ===================== panel (b) dua densitas =====================
+  \begin{scope}[xshift=66mm]
+    \draw[panah] (0,0) -- (54,0) node[anchor=west,font=\scriptsize] {$x$};
+    \draw[panah] (0,0) -- (0,42) node[anchor=south,font=\scriptsize]
+      {densitas};
+    % l(x): dari trial baik, sempit
+    \draw[thick,domain=0:52,samples=80,smooth]
+      plot (\x,{30*exp(-((\x-32)/5.5)^2)});
+    % g(x): dari trial lain, lebar
+    \draw[thick,dashed,domain=0:52,samples=80,smooth]
+      plot (\x,{13*exp(-((\x-24)/15)^2)});
+    \node[anchor=west,font=\scriptsize] at (37,26) {$\ell(x)$};
+    \node[anchor=south,font=\scriptsize] at (12,10) {$g(x)$};
+    % kandidat berikutnya
+    \draw[densely dotted] (33,0) -- (33,30);
+    \fill (33,0) circle (0.9mm);
+    \node[anchor=north,font=\scriptsize] at (33,-1)
+      {$x$ berikutnya};
+    \node[anchor=north,align=center] at (27,-7)
+      {(b) $x$ dengan $g(x)/\ell(x)$ terkecil dicoba};
+  \end{scope}
+
+  % legenda
+  \node[baik] at (2,-20) {};
+  \node[anchor=west,font=\scriptsize] at (4,-20) {\textit{trial} dengan $y < y^{*}$};
+  \node[lain] at (34,-20) {};
+  \node[anchor=west,font=\scriptsize] at (36,-20) {\textit{trial} lain};
+  \draw[thick] (58,-20) -- (66,-20);
+  \node[anchor=west,font=\scriptsize] at (67,-20) {$\ell(x)$};
+  \draw[thick,dashed] (80,-20) -- (88,-20);
+  \node[anchor=west,font=\scriptsize] at (89,-20) {$g(x)$};
+\end{tikzpicture}

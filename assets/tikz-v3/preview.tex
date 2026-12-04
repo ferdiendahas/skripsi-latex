@@ -8,6 +8,9 @@
 % Keduanya perlu dipindahkan ke .cls sebelum gambar dimasukkan ke chapters/.
 \usetikzlibrary{patterns}                  % arsir untuk purging dan jeda
 \usetikzlibrary{decorations.pathreplacing} % kurung kurawal jendela fitur
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\tikzset{every picture/.append style={every node/.append style={%
+  execute at begin node=\setstretch{1.1}}}}
 
 \begin{document}
 \pagestyle{empty}
@@ -19,18 +22,26 @@
   \end{center}
   \clearpage}
 
-\pratinjau{G2-1 \quad \texttt{g2-horizon-naive}}{g2-horizon-naive}
-\pratinjau{G2-2 \quad \texttt{g2-gradient-boosting}}{g2-gradient-boosting}
-\pratinjau{G2-3 \quad \texttt{g2-leafwise-levelwise}}{g2-leafwise-levelwise}
-\pratinjau{G2-4 \quad \texttt{g2-pohon-simetris}}{g2-pohon-simetris}
-\pratinjau{G2-5 \quad \texttt{g2-adaboost-r2}}{g2-adaboost-r2}
-\pratinjau{G2-6 \quad \texttt{g2-grid-random}}{g2-grid-random}
-\pratinjau{G2-7 \quad \texttt{g2-kerangka-pemikiran}}{g2-kerangka-pemikiran}
+\pratinjau{G2-1 \quad \texttt{g2-data-indodax}}{g2-data-indodax}
+\pratinjau{G2-2 \quad \texttt{g2-horizon-naive}}{g2-horizon-naive}
+\pratinjau{G2-3 \quad \texttt{g2-gradient-boosting}}{g2-gradient-boosting}
+\pratinjau{G2-4 \quad \texttt{g2-xgboost-pohon}}{g2-xgboost-pohon}
+\pratinjau{G2-5 \quad \texttt{g2-grid-random}}{g2-grid-random}
+\pratinjau{G2-6 \quad \texttt{g2-tpe}}{g2-tpe}
+\pratinjau{G2-7 \quad \texttt{g2-validasi-asal}}{g2-validasi-asal}
+\pratinjau{G2-8 \quad \texttt{g2-purging}}{g2-purging}
+\pratinjau{G2-9 \quad \texttt{g2-galat}}{g2-galat}
+\pratinjau{G2-10 \quad \texttt{g2-kerangka-pemikiran}}{g2-kerangka-pemikiran}
 \pratinjau{G3-1 \quad \texttt{g3-alur-penelitian}}{g3-alur-penelitian}
 \pratinjau{G3-2 \quad \texttt{g3-pengumpulan-data}}{g3-pengumpulan-data}
 \pratinjau{G3-3 \quad \texttt{g3-fitur-target}}{g3-fitur-target}
 \pratinjau{G3-4 \quad \texttt{g3-split-purging}}{g3-split-purging}
 \pratinjau{G3-5 \quad \texttt{g3-walk-forward}}{g3-walk-forward}
-\pratinjau{G3-6 \quad \texttt{g3-tahapan-eksperimen}}{g3-tahapan-eksperimen}
+\pratinjau{G3-6 \quad \texttt{g3-alur-tpe}}{g3-alur-tpe}
+\pratinjau{G3-7 \quad \texttt{g3-skenario}}{g3-skenario}
+% Tabel simbol ISO 5807:1985 (Bab II).
+\begin{center}\input{t2-simbol-iso}\end{center}\clearpage
+% Tidak dipakai lagi sejak brief sinkron Bab II-III v1 (4 Des 2026):
+% g2-leafwise-levelwise, g2-pohon-simetris, g2-adaboost-r2, g3-tahapan-eksperimen.
 
 \end{document}

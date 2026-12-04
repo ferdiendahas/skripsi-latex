@@ -1,0 +1,58 @@
+% G2-1 Struktur data candle dari API publik Indodax.
+% Sumber: field OHLC History dari dokumentasi resmi indodaxapi (kartu H3):
+% endpoint /tradingview/history_v2, field Time, Open, High, Low, Close,
+% Volume; tf dalam menit. Anatomi candle digambar dengan simbol umum.
+% Caption Bab II: "... \cite{indodaxapi}".
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+    every node/.append style={execute at begin node=\setstretch{1.1}},
+    kotak/.style={draw,rectangle,align=left,inner sep=3pt,minimum height=41mm},
+    judul/.style={font=\footnotesize\bfseries,anchor=south},
+    panah/.style={-{Stealth[length=2mm]}},
+    ket/.style={font=\scriptsize,anchor=west}]
+
+  % ================= (a) sumber data =================
+  \node[judul] at (17,41) {(a) Sumber data};
+  \node[kotak,text width=31mm,anchor=north west]
+    (api) at (0,40)
+    {\textbf{API publik}\\\textbf{Indodax}\\[2pt]
+     \textit{endpoint}\\
+     \texttt{/tradingview/}\\\texttt{history\_v2}\\[2pt]
+     parameter\\
+     pasangan BTC/IDR\\
+     \textit{time frame} \texttt{tf}\\
+     rentang waktu};
+
+  % ================= (b) respons =================
+  \node[judul] at (59.5,41) {(b) Respons (JSON)};
+  \node[kotak,text width=33mm,anchor=north west,
+        font=\scriptsize\ttfamily]
+    (json) at (42,40)
+    {[\,\{\\
+     \ \ "Time":\ \ \ \textrm{\textit{waktu}},\\
+     \ \ "Open":\ \ \ \textrm{$O$},\\
+     \ \ "High":\ \ \ \textrm{$H$},\\
+     \ \ "Low":\ \ \ \ \textrm{$L$},\\
+     \ \ "Close":\ \ \textrm{$C$},\\
+     \ \ "Volume":\ \textrm{$V$}\\
+     \},\ \ldots\,]};
+  \draw[panah] (api.east) -- (json.west);
+
+  % ================= (c) satu candle =================
+  \node[judul] at (104,41) {(c) Satu \textit{candle}};
+  \draw[panah] (json.east) -- (88,19.5);
+  \node[anchor=north,font=\scriptsize,align=center,text width=15mm]
+    at (82.5,18) {satu objek\\= satu \textit{candle}};
+
+  % candle naik (C > O), badan putih
+  \draw (96,4) -- (96,34);                      % sumbu L..H
+  \draw[fill=white] (92,11) rectangle (100,28);  % badan O..C
+  \draw[densely dotted] (96,34) -- (105,34) node[ket] {$H$ (tertinggi)};
+  \draw[densely dotted] (100,28) -- (105,28) node[ket] {$C$ (penutupan)};
+  \draw[densely dotted] (100,11) -- (105,11) node[ket] {$O$ (pembukaan)};
+  \draw[densely dotted] (96,4)  -- (105,4)  node[ket] {$L$ (terendah)};
+
+  % lebar candle = time frame
+  \draw[|-|] (90,-2) -- (102,-2);
+  \node[anchor=north,font=\scriptsize,align=center] at (96,-3)
+    {satu \textit{time frame}\\($V$ = volume selama\\\textit{time frame})};
+\end{tikzpicture}

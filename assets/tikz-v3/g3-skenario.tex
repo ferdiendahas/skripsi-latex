@@ -1,0 +1,77 @@
+% G3-7 Skenario pengujian: penelitian pendahuluan -> eksperimen final pada
+% sembilan kombinasi -> pembanding pada kombinasi terpilih.
+% Menggantikan g3-tahapan-eksperimen (desain empat model setara).
+% Sumber: diolah penulis dari konteks_skripsi_v3.9 ARAH BARU butir 2-4, 9
+% dan keputusan horizon 9 kombinasi (3 Des 2026). Gambar Bab III, tanpa
+% sitasi. Hasil penelitian pendahuluan sengaja tidak ditulis (butir 10a).
+% CEK: isi kotak pembanding mengikuti usulan lengkap; dipangkas bila dosen
+% memilih pembanding minimal (butir 10c).
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
+    blok/.style={draw,rectangle,align=left,inner sep=3pt,text width=94mm,
+      anchor=north west},
+    sel/.style={draw,rectangle,minimum width=15mm,minimum height=6.5mm,
+      align=center,inner sep=0pt,font=\scriptsize},
+    kepala/.style={sel,fill=black!10,font=\scriptsize\bfseries},
+    ket/.style={font=\scriptsize\itshape,align=center,text width=16mm},
+    panah/.style={-{Stealth[length=2mm]}}]
+
+  % ================= (a) penelitian pendahuluan =================
+  \node[blok] (pend) at (0,0)
+    {\textbf{(a) Penelitian pendahuluan}
+       {\scriptsize(data 10 Okt -- 9 Nov 2026)}\\[2pt]
+     {\scriptsize
+     Tahap 1\quad pilih \textit{time frame} dan horizon
+       (sembilan kombinasi, empat model)\\
+     Tahap 2\quad pilih metode optimasi (sembilan pengaturan, empat model)\\
+     Tahap 3\quad pilih panjang data latih (80\%, 70\%, dan 60\%)\\[1pt]
+     \textbf{keluaran}\quad model dan metode optimasi yang menjadi fokus}};
+
+  % ================= (b) eksperimen final =================
+  \node[font=\footnotesize,anchor=north west] at (1,31)
+    {\textbf{(b) Eksperimen final}
+     {\scriptsize(XGBoost dengan TPE; data 10 Okt 2026 -- 10 Feb 2027)}};
+  \node[kepala,minimum width=19mm] at (14.5,40) {\textit{time frame}};
+  \foreach \h/\x in {1/31.5,5/46.5,15/61.5,30/76.5,60/91.5}{
+    \node[kepala] at (\x,40) {$h = \h$};
+  }
+  \node[kepala,minimum width=19mm] at (14.5,46.5) {1 menit};
+  \foreach \x in {31.5,46.5,61.5,76.5,91.5}{\node[sel] at (\x,46.5) {TPE};}
+  \node[kepala,minimum width=19mm] at (14.5,53) {5 menit};
+  \node[sel,fill=black!5] at (31.5,53) {--};
+  \foreach \x in {46.5,61.5,76.5,91.5}{\node[sel] at (\x,53) {TPE};}
+  \node[font=\scriptsize,anchor=north west,align=left,text width=94mm] at (1,57.5)
+    {$h$ = horizon prediksi (menit). Horizon 1 menit hanya untuk
+     \textit{candle} 1 menit, sehingga terdapat sembilan kombinasi.};
+  \draw (0,30) rectangle (100,66);
+
+  % pilih kombinasi
+  \node[blok,align=center,font=\scriptsize] (pilih) at (0,71)
+    {kombinasi terpilih = kombinasi dengan MAE validasi paling kecil terhadap
+     \textit{naive forecast}};
+
+  % ================= (c) pembanding =================
+  \node[blok] (banding) at (0,84)
+    {\textbf{(c) Pembanding pada kombinasi terpilih}\\[2pt]
+     {\scriptsize
+     $\bullet$ \textit{naive forecast}\\
+     $\bullet$ XGBoost dengan pengaturan \textit{default}\\
+     $\bullet$ XGBoost dengan Grid Search, Random Search, CMA-ES, GA, GP,
+       dan PSO\\
+     $\bullet$ LightGBM, CatBoost, dan AdaBoost dengan TPE\\
+     $\bullet$ XGBoost dengan data latih 70\% dan 60\%}};
+
+  \node[blok,align=center,font=\scriptsize] (eval) at (0,115)
+    {evaluasi MAE, RMSE, dan MAPE pada data uji yang sama};
+
+  % garis alir antarblok
+  \draw[panah] (50,0 |- pend.south) -- (50,30);
+  \draw[panah] (50,66) -- (50,0 |- pilih.north);
+  \draw[panah] (50,0 |- pilih.south) -- (50,0 |- banding.north);
+  \draw[panah] (50,0 |- banding.south) -- (50,0 |- eval.north);
+
+  % ================= label rumusan masalah =================
+  \draw[decorate,decoration={brace,amplitude=2mm}] (103,30) -- (103,78)
+    node[ket,midway,anchor=west,xshift=2.5mm] {rumusan masalah kedua};
+  \draw[decorate,decoration={brace,amplitude=2mm}] (103,84) -- (103,121)
+    node[ket,midway,anchor=west,xshift=2.5mm] {rumusan masalah ketiga};
+\end{tikzpicture}
