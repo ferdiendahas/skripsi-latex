@@ -49,7 +49,7 @@ disebut \textit{time frame}.
 Namun, memprediksi harga Bitcoin dalam jangka pendek bukan hal yang mudah.
 Pasar Bitcoin ditemukan mendekati pasar efisien bentuk lemah, yaitu kondisi
 ketika harga tidak dapat diprediksi dari riwayat harganya sendiri
-\cite{yi2023}. Hal ini juga terlihat pada data per menit. Pada horizon 1
+\cite{yi2023}. Pada data per menit, peluang prediksi juga kecil. Pada horizon 1
 sampai 60 menit, akurasi menebak arah harga dengan \textit{gradient boosting}
 hanya sekitar 51 sampai 56 persen \cite{jaquart2021}. Pada data harian, model
 naive bahkan lebih akurat daripada XGBoost \cite{puoti2024}. Temuan tersebut
@@ -72,15 +72,15 @@ diterapkan pada data Bitcoin 5 menit \cite{chen2020} dan memberi hasil
 terbaik ketika menggabungkan prediksi Bitcoin harian \cite{wei2023}.
 Meskipun begitu, akurasi XGBoost bergantung pada pengaturan
 \textit{hyperparameter}, yaitu pengaturan model yang ditetapkan sebelum
-pelatihan. Pada 28 kumpulan data, XGBoost dengan pengaturan \textit{default}
+pelatihan. Pada 28 kumpulan data klasifikasi, XGBoost dengan pengaturan \textit{default}
 memberi hasil lebih buruk daripada XGBoost yang dioptimasi
 \cite{bentejac2021}. Karena itu, \textit{hyperparameter} XGBoost perlu dicari
 dengan metode optimasi. Salah satu metode tersebut merupakan Tree-structured
 Parzen Estimator (TPE). TPE memakai hasil \textit{trial} sebelumnya untuk
 memilih konfigurasi berikutnya yang lebih mungkin menghasilkan kesalahan
-kecil \cite{bergstra2011}, dan biasanya unggul pada model
-\textit{gradient boosting} \cite{motz2022}. Namun, bukti keunggulan tersebut
-belum berasal dari data harga kripto.
+kecil \cite{bergstra2011}, dan ditemukan kuat pada model
+\textit{gradient boosting} \cite{motz2022}. Namun, bukti tersebut belum
+berasal dari data harga kripto.
 
 % Tahap 3 -- tiga penelitian terdahulu [kartu A1, B9, B12]
 Pemakaian XGBoost pada data kripto juga dapat dilihat dari beberapa
@@ -104,7 +104,10 @@ BTC/IDR per menit dengan XGBoost yang dioptimasi dengan TPE dan dibandingkan
 dengan \textit{naive forecast}. Penelitian pertama dipakai sebagai acuan
 utama karena paling mirip dengan penelitian ini, yaitu memakai data kripto
 per menit dan memprediksi nilai harga. Kelemahan penelitian tersebut
-diperbaiki pada penelitian ini.
+diperbaiki dengan tiga cara, yaitu mengoptimasi \textit{hyperparameter}
+XGBoost, memakai \textit{naive forecast} sebagai pembanding, dan membagi data
+berurutan waktu sebelum model dilatih sehingga data uji tidak ikut dipakai
+saat pelatihan.
 
 % Tahap 4 -- hipotesis
 Berdasarkan uraian tersebut, penelitian ini menduga bahwa optimasi TPE dapat
