@@ -67,10 +67,11 @@ Repo LaTeX praskripsi (proposal) Informatika UPN "Veteran" Jawa Timur, kelas `up
 ## Fakta kunci (ringkas)
 - Judul: "Prediksi Harga Bitcoin Jangka Pendek dengan Model XGBoost dan Optimasi Tree-structured Parzen Estimator" (`metadata.tex`, diganti Ferdi 2 Des 2026 sesudah penelitian pendahuluan; sebelumnya "... dengan Model Boosting dan Optimasi Hyperparameter"); tetap dikonfirmasi ke dosen. Dosen pembimbing 1: Dr. Rizky Parlika, S.Kom., M.Kom.; pembimbing 2: Angga Lisdiyanto, S.Kom., M.Kom.
 - **Bab I mengikuti Panduan Format & Penulisan Skripsi S1 Informatika UPNVJT (3 Des 2026):** urutan 1.1 Latar Belakang → 1.2 Rumusan Masalah → 1.3 Tujuan → 1.4 Manfaat → 1.5 Batasan; latar belakang ≤ 3 halaman dan Rumusan Masalah mulai paling lambat di awal halaman ke-4 Bab I; alur latar belakang 5 tahap (konteks → masalah dan urgensi → tiga penelitian terdahulu dalam 1–2 paragraf → hipotesis → penutup); rumusan masalah 3 butir kronologis (data → penerapan metode → evaluasi), tanpa "Seberapa besar selisih …" dan tanpa kode RQ; tujuan sejajar; batasan per butir dan bukan tameng.
-- **Rumusan masalah** (Bab I v5.1, 3 Des 2026; fokus XGBoost + TPE diputuskan Ferdi):
-  1. Bagaimana mengumpulkan dan mengolah data harga BTC/IDR per menit dari API publik Indodax menjadi *candle*, fitur, dan target untuk prediksi harga jangka pendek?
-  2. Bagaimana menerapkan model XGBoost dengan optimasi TPE untuk memprediksi harga BTC/IDR pada sembilan kombinasi *time frame* dan horizon prediksi?
-  3. Bagaimana kinerja model XGBoost dengan optimasi TPE dibandingkan dengan *naive forecast*, XGBoost dengan pengaturan *default*, XGBoost dengan metode optimasi lain, dan model boosting lain berdasarkan nilai MAE, RMSE, dan MAPE?
+- **Rumusan masalah** (Bab I v5.4, 5 Des 2026; keputusan Ferdi, butir pertama sengaja tidak tentang data, menyimpang dari panduan yang meminta butir pertama tentang data, perlu dikonfirmasi ke pembimbing):
+  1. Bagaimana menerapkan model XGBoost dengan optimasi TPE untuk memprediksi harga BTC/IDR jangka pendek?
+  2. Pada *time frame* dan horizon prediksi berapa model XGBoost dengan optimasi TPE memberi prediksi paling baik?
+  3. Bagaimana kinerja model XGBoost dengan optimasi TPE dibandingkan dengan *naive forecast* dan model pembanding lain berdasarkan nilai MAE, RMSE, dan MAPE?
+- Penelitian pendahuluan tidak disebut di Bab I (keputusan Ferdi 5 Des 2026); dibahas di Bab III.
   Bab I tidak menyebut hasil penelitian pendahuluan (menunggu dosen, butir 10a). Bab II–III masih memuat alur empat model dan tiga tahap; perombakan menunggu brief Bab III.
 - **Data:** API publik Indodax; *collector* Python dijalankan cron tiap 1 menit di VPS (UTC) dan disimpan di SQLite. *Candle* 1 menit dari `tradingview/history_v2` (`tf=1`). **Indodax tidak menyediakan candle 5 menit**, jadi *candle* 5 menit dibentuk dari agregasi *candle* 1 menit. Snapshot ticker ikut disimpan, tetapi tidak dipakai dalam eksperimen.
 - **Desain lama (naskah `ddafadf`; sebagian sudah diganti, lihat ARAH BARU):**

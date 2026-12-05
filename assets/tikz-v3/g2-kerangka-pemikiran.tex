@@ -1,6 +1,6 @@
 % G2-10 Kerangka pemikiran (4 lajur sesuai panduan: masalah -> pendekatan
 % (rumusan masalah 1-2) -> evaluasi (rumusan masalah 3) -> hasil yang
-% diharapkan). Sumber: diolah penulis dari Bab I v5.2; kerangka pemikiran
+% diharapkan). Sumber: diolah penulis dari Bab I v5.4 (rumusan masalah opsi 1); kerangka pemikiran
 % merupakan sintesis penulis, sehingga caption tidak memakai sitasi.
 % Narasi per lajur wajib ditulis di bawah gambar (panduan Bab II).
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\scriptsize,
@@ -29,13 +29,12 @@
   \node[rm] at (25,18.5) {rumusan masalah pertama};
   \node[rm] at (77,18.5) {rumusan masalah kedua};
   \node[isi,text width=44mm,minimum height=15mm] (p1) at (50,33)
-    {pengumpulan data harga per menit dari API publik Indodax
-     $\rightarrow$ \textit{candle} 1 dan 5 menit
-     $\rightarrow$ fitur dan target};
-  \node[isi,text width=44mm,minimum height=15mm] (p2) at (101,33)
-    {XGBoost dengan optimasi TPE pada sembilan kombinasi
-     \textit{time frame} dan horizon; validasi \textit{walk-forward}
+    {penerapan XGBoost dengan optimasi TPE pada data \textit{candle}
+     1 dan 5 menit dari API publik Indodax; validasi \textit{walk-forward}
      dan \textit{purging}};
+  \node[isi,text width=44mm,minimum height=15mm] (p2) at (101,33)
+    {pemilihan \textit{time frame} dan horizon terbaik dari sembilan
+     kombinasi, berdasarkan MAE validasi terhadap \textit{naive forecast}};
   \draw[panah] (p1.east) -- (p2.west);
 
   % ===================== lajur 3: evaluasi (y = 62) =====================
@@ -43,8 +42,7 @@
   \draw[bingkai] (23,49) rectangle (128,75);
   \node[rm] at (25,49.5) {rumusan masalah ketiga};
   \node[isi,text width=29mm,minimum height=15mm] (e1) at (41,64)
-    {pemilihan kombinasi dari MAE validasi terhadap
-     \textit{naive forecast}};
+    {XGBoost dengan TPE pada kombinasi terpilih};
   \node[isi,text width=29mm,minimum height=15mm] (e2) at (75.5,64)
     {perbandingan dengan \textit{naive forecast}, \textit{default},
      metode optimasi lain, dan model boosting lain};

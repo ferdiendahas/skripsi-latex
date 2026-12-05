@@ -1,5 +1,6 @@
 \chapter{Pendahuluan}
-% Bab I v5.3 (4 Des 2026; tanpa notasi matematika) -- v5.1 disusun ulang mengikuti Panduan Format dan
+% Bab I v5.4 (5 Des 2026; rumusan masalah opsi 1: penerapan -> time frame
+% dan horizon terbaik -> evaluasi; kalimat penelitian pendahuluan dihapus) -- v5.1 disusun ulang mengikuti Panduan Format dan
 % Penulisan Skripsi S1 Informatika UPNVJT. Menggantikan patch panduan v1
 % (Bab I v5.0) yang tidak pernah diterapkan.
 % Urutan subbab: Latar Belakang -> Rumusan Masalah -> Tujuan -> Manfaat ->
@@ -124,12 +125,7 @@ dengan XGBoost yang dioptimasi dengan TPE melalui pustaka Optuna. Data yang
 dipakai merupakan data harga yang dikumpulkan sendiri setiap menit dari
 \textit{Application Programming Interface} (API) publik Indodax sejak
 10 Oktober 2026 sampai 10 Februari 2027. Data tersebut kemudian diolah
-menjadi \textit{candle} 1 menit dan 5 menit. Pemilihan XGBoost dan TPE
-sebagai fokus didasarkan pada penelitian pendahuluan dengan data 10 Oktober
-sampai 9 November 2026.
-% CEK: hasil penelitian pendahuluan (angka dan peringkat) tidak ditulis di
-% Bab I sampai dosen mengizinkan (butir 10a).
-Selanjutnya, model diterapkan pada sembilan kombinasi \textit{time frame}
+menjadi \textit{candle} 1 menit dan 5 menit. Selanjutnya, model diterapkan pada sembilan kombinasi \textit{time frame}
 dan horizon, yaitu horizon 1, 5, 15, 30, dan 60 menit pada \textit{candle}
 1 menit serta horizon 5, 15, 30, dan 60 menit pada \textit{candle} 5 menit.
 Dari kesembilan kombinasi tersebut, dipilih kombinasi yang paling unggul
@@ -148,31 +144,26 @@ Error} (MAPE) pada data uji yang sama.
 Berdasarkan latar belakang tersebut, rumusan masalah penelitian ini adalah
 sebagai berikut:
 \begin{enumerate}
-  \item\label{rm:1} Bagaimana mengumpulkan dan mengolah data harga BTC/IDR
-        per menit dari API publik Indodax menjadi \textit{candle}, fitur,
-        dan target untuk prediksi harga jangka pendek?
-  \item\label{rm:2} Bagaimana menerapkan model XGBoost dengan optimasi TPE
-        untuk memprediksi harga BTC/IDR pada sembilan kombinasi
-        \textit{time frame} dan horizon prediksi?
+  \item\label{rm:1} Bagaimana menerapkan model XGBoost dengan optimasi TPE
+        untuk memprediksi harga BTC/IDR jangka pendek?
+  \item\label{rm:2} Pada \textit{time frame} dan horizon prediksi berapa
+        model XGBoost dengan optimasi TPE memberi prediksi paling baik?
   \item\label{rm:3} Bagaimana kinerja model XGBoost dengan optimasi TPE
-        dibandingkan dengan \textit{naive forecast}, XGBoost dengan
-        pengaturan \textit{default}, XGBoost dengan metode optimasi lain,
-        dan model boosting lain berdasarkan nilai MAE, RMSE, dan MAPE?
+        dibandingkan dengan \textit{naive forecast} dan model pembanding
+        lain berdasarkan nilai MAE, RMSE, dan MAPE?
 \end{enumerate}
 
 \section{Tujuan Penelitian}
 Tujuan penelitian ini adalah sebagai berikut:
 \begin{enumerate}
-  \item\label{tujuan:1} Mengumpulkan dan mengolah data harga BTC/IDR per
-        menit dari API publik Indodax menjadi \textit{candle}, fitur, dan
-        target untuk prediksi harga jangka pendek.
-  \item\label{tujuan:2} Menerapkan model XGBoost dengan optimasi TPE untuk
-        memprediksi harga BTC/IDR pada sembilan kombinasi
-        \textit{time frame} dan horizon prediksi.
+  \item\label{tujuan:1} Menerapkan model XGBoost dengan optimasi TPE untuk
+        memprediksi harga BTC/IDR jangka pendek.
+  \item\label{tujuan:2} Menentukan \textit{time frame} dan horizon prediksi
+        yang membuat model XGBoost dengan optimasi TPE memberi prediksi
+        paling baik.
   \item\label{tujuan:3} Mengevaluasi kinerja model XGBoost dengan optimasi
-        TPE dibandingkan dengan \textit{naive forecast}, XGBoost dengan
-        pengaturan \textit{default}, XGBoost dengan metode optimasi lain,
-        dan model boosting lain berdasarkan nilai MAE, RMSE, dan MAPE.
+        TPE dibandingkan dengan \textit{naive forecast} dan model pembanding
+        lain berdasarkan nilai MAE, RMSE, dan MAPE.
 \end{enumerate}
 
 \section{Manfaat Penelitian}
