@@ -1,7 +1,9 @@
 \chapter*{Daftar Notasi}
 \phantomsection
 \addcontentsline{toc}{chapter}{DAFTAR NOTASI}
-% Notasi v3.0, urut menurut kemunculan pertama di Bab II.
+% Notasi v4.0 (4 Des 2026), urut menurut kemunculan pertama di Bab II.
+% Simbol AdaBoost.R2, akurasi arah (c_t), dan uji DM/Holm masih dirujuk Bab III;
+% dihapus bersama patch narasi Bab III.
 \begingroup
 \setstretch{1.2}
 \begin{longtable}{@{}p{3cm}@{}p{0.6cm}@{}p{\dimexpr\textwidth-3.6cm\relax}@{}}
@@ -11,7 +13,10 @@
   $h$ & : & Horizon prediksi, dalam menit \\
   $\hat{P}_{t+h}$ & : & Harga hasil prediksi model pada waktu $t+h$ \\
   $\hat{r}_{t,h}$ & : & \textit{Return} logaritmik hasil prediksi \\
-  $\hat{P}_{t+h}^{\text{Naive}}$ & : & Harga prediksi Naive pada waktu $t+h$ \\
+  $\hat{P}_{t+h}^{\text{naive}}$ & : & Harga prediksi \textit{naive forecast} pada waktu $t+h$ \\
+  $P^{O}_t$, $P^{H}_t$ & : & Harga pembukaan dan harga tertinggi pada \textit{candle} ke-$t$ \\
+  $P^{L}_t$, $P^{C}_t$ & : & Harga terendah dan harga penutupan pada \textit{candle} ke-$t$ \\
+  $V_t$ & : & Volume pada \textit{candle} ke-$t$ \\
   $x$ & : & Vektor fitur masukan model \\
   $F_m(x)$ & : & Model \textit{gradient boosting} gabungan setelah $m$ pohon \\
   $F_0$ & : & Model awal sebelum pohon pertama ditambahkan \\
@@ -20,6 +25,8 @@
   $\nu$ & : & \textit{Learning rate} \\
   $m$ & : & Indeks pohon atau iterasi boosting \\
   $M$ & : & Jumlah pohon maksimum \\
+  $\mathcal{J}$ & : & Fungsi objektif XGBoost \\
+  $l$ & : & Fungsi \textit{loss} pada XGBoost \\
   $\Omega(f)$ & : & Suku regularisasi XGBoost untuk pohon $f$ \\
   $T$ & : & Jumlah daun pada satu pohon \\
   $\mathbf{w}$ & : & Vektor bobot daun pada XGBoost \\
@@ -29,6 +36,9 @@
   $q_i$ & : & Turunan kedua \textit{loss} contoh ke-$i$ pada XGBoost \\
   $G$ & : & Jumlah $g_i$ seluruh contoh pada satu daun \\
   $Q$ & : & Jumlah $q_i$ seluruh contoh pada satu daun \\
+  $G_L$, $Q_L$ & : & Jumlah $g_i$ dan $q_i$ pada calon daun kiri \\
+  $G_R$, $Q_R$ & : & Jumlah $g_i$ dan $q_i$ pada calon daun kanan \\
+  $x_a$, $b$ & : & Fitur ke-$a$ dan nilai batas pada satu pemecahan \\
   $w^{*}$ & : & Bobot optimal satu daun pada XGBoost \\
   \textit{Gain} & : & Penurunan \textit{loss} dari satu pemecahan pada
     XGBoost \\
@@ -45,7 +55,10 @@
     kuantil $\gamma_{\text{TPE}}$ \\
   $g(\theta)$ & : & Kerapatan konfigurasi dengan \textit{loss} sisanya \\
   $\gamma_{\text{TPE}}$ & : & Kuantil pemisah pada TPE \\
+  $y$ & : & Nilai \textit{loss} validasi satu konfigurasi pada TPE \\
+  $y^{*}$ & : & Batas \textit{loss} pada TPE, yaitu kuantil $\gamma_{\text{TPE}}$ \\
   $e_t$ & : & Galat prediksi pada data uji ke-$t$ \\
+  $t_u$ & : & Waktu awal data uji \\
   $n$ & : & Banyaknya data uji \\
   $c_t$ & : & Penanda arah, bernilai 1 bila arah tertebak benar dan 0 bila
     tidak \\
@@ -58,15 +71,9 @@
   $h_b$ & : & Horizon dalam satuan \textit{candle} \\
   $J$ & : & Banyaknya uji dalam satu keluarga pada koreksi Holm \\
   $\alpha$ & : & Taraf signifikansi, yaitu 0,05 \\
-  $P^{O}_t$ & : & Harga pembukaan pada \textit{candle} ke-$t$ \\
-  $P^{H}_t$ & : & Harga tertinggi pada \textit{candle} ke-$t$ \\
-  $P^{L}_t$ & : & Harga terendah pada \textit{candle} ke-$t$ \\
-  $P^{C}_t$ & : & Harga penutupan pada \textit{candle} ke-$t$ \\
-  $V_t$ & : & Volume pada \textit{candle} ke-$t$ \\
   $\tau$ & : & Indeks \textit{candle} 5 menit hasil agregasi \\
   $j$ & : & Indeks menit di dalam satu \textit{candle} 5 menit \\
   $\Delta$ & : & \textit{Time frame} \textit{candle}, yaitu 1 atau 5 menit \\
-  $t_u$ & : & Waktu awal data uji \\
   $N$ & : & Jumlah baris data setelah fitur dan target dibentuk \\
   $K$ & : & Jumlah \textit{fold} pada validasi \textit{walk-forward} \\
   $k$ & : & Nomor \textit{fold} \\

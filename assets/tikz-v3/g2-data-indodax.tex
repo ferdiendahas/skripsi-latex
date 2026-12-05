@@ -29,10 +29,10 @@
     (json) at (42,40)
     {[\,\{\\
      \ \ "Time":\ \ \ \textrm{\textit{waktu}},\\
-     \ \ "Open":\ \ \ \textrm{$O$},\\
-     \ \ "High":\ \ \ \textrm{$H$},\\
-     \ \ "Low":\ \ \ \ \textrm{$L$},\\
-     \ \ "Close":\ \ \textrm{$C$},\\
+     \ \ "Open":\ \ \ \textrm{$P^{O}$},\\
+     \ \ "High":\ \ \ \textrm{$P^{H}$},\\
+     \ \ "Low":\ \ \ \ \textrm{$P^{L}$},\\
+     \ \ "Close":\ \ \textrm{$P^{C}$},\\
      \ \ "Volume":\ \textrm{$V$}\\
      \},\ \ldots\,]};
   \draw[panah] (api.east) -- (json.west);
@@ -46,10 +46,10 @@
   % candle naik (C > O), badan putih
   \draw (96,4) -- (96,34);                      % sumbu L..H
   \draw[fill=white] (92,11) rectangle (100,28);  % badan O..C
-  \draw[densely dotted] (96,34) -- (105,34) node[ket] {$H$ (tertinggi)};
-  \draw[densely dotted] (100,28) -- (105,28) node[ket] {$C$ (penutupan)};
-  \draw[densely dotted] (100,11) -- (105,11) node[ket] {$O$ (pembukaan)};
-  \draw[densely dotted] (96,4)  -- (105,4)  node[ket] {$L$ (terendah)};
+  \draw[densely dotted] (96,34) -- (105,34) node[ket] {$P^{H}$ (tertinggi)};
+  \draw[densely dotted] (100,28) -- (105,28) node[ket] {$P^{C}$ (penutupan)};
+  \draw[densely dotted] (100,11) -- (105,11) node[ket] {$P^{O}$ (pembukaan)};
+  \draw[densely dotted] (96,4)  -- (105,4)  node[ket] {$P^{L}$ (terendah)};
 
   % lebar candle = time frame
   \draw[|-|] (90,-2) -- (102,-2);

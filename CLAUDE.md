@@ -26,7 +26,7 @@ Repo LaTeX praskripsi (proposal) Informatika UPN "Veteran" Jawa Timur, kelas `up
 - Pertahankan semua `% CEK:` yang sudah ada kecuali brief menyuruh menghapus.
 - Bahasa sederhana khas mahasiswa S1. Satu kalimat berisi satu gagasan. Tidak melebih-lebihkan klaim ("menunjukkan" atau "menemukan", bukan "membuktikan").
 - Definisi memakai "merupakan". Tidak memakai titik dua di tengah kalimat.
-- Sitasi IEEE via biblatex (`\cite{key}`), **tanpa nama penulis** di narasi. Hindari mengulang sitasi yang sama.
+- Sitasi IEEE via biblatex (`\cite{key}`), **tanpa nama penulis** di narasi, kecuali di subbab Penelitian Terdahulu (Bab II 2.1): nama penulis ditulis sebelum sitasi, misalnya "Penelitian Rodrigues dan Machado [x]" (keputusan Ferdi 5 Des 2026). Hindari mengulang sitasi yang sama.
 - Istilah asing `\textit{}` pada kemunculan pertama per bab, termasuk *trader*, *scalper*, *time frame*, *candle*, *hyperparameter*. Nama model dan metode (XGBoost, LightGBM, Grid Search, TPE) ditulis tegak.
 - Singkatan ditulis kepanjangannya saat pertama kali muncul di setiap bab.
 - ***naive forecast*** (miring) = pembanding di penelitian ini, yaitu $\hat{P}_{t+h}=P_t$ (keputusan Ferdi 3 Des 2026; sebelumnya "Naive"). "model naive" = model naive di penelitian orang lain. Bab II–III masih memakai "Naive" sampai brief Bab III/II.

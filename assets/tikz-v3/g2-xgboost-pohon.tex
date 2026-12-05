@@ -1,6 +1,8 @@
 % G2-4 Bobot daun dan skor pemecahan pada XGBoost.
 % Sumber: chen2016 bagian 2.2 (kartu E5): g_i dan h_i (gradien orde satu dan
-% dua), bobot optimal daun w*_j = -G_j/(H_j + lambda) (pers. 5), skor
+% dua), bobot optimal daun w*_j = -G_j/(H_j + lambda);
+% di skripsi turunan kedua ditulis q_i dan jumlahnya Q (bukan h_i dan H) agar
+% tidak tertukar dengan horizon h dan harga tertinggi P^H (pers. 5), skor
 % pemecahan (pers. 7). Simbol umum, tanpa angka contoh.
 % Caption Bab II: "... \cite{chen2016}".
 % CEK: cocokkan dengan Gambar 2 (structure score calculation) di chen2016.
@@ -15,23 +17,23 @@
   \node[kotak,text width=40mm,anchor=north west] (grad) at (0,46)
     {\textbf{(1) Gradien setiap baris $i$}\\[3pt]
      dari prediksi model sebelumnya\\$\hat{y}_i^{(m-1)}$\\[2pt]
-     $g_i = \partial \ell / \partial \hat{y}_i^{(m-1)}$\\[2pt]
-     $h_i = \partial^2 \ell / \partial (\hat{y}_i^{(m-1)})^2$};
+     $g_i = \partial l / \partial \hat{y}_i^{(m-1)}$\\[2pt]
+     $q_i = \partial^2 l / \partial (\hat{y}_i^{(m-1)})^2$};
 
   % ================= langkah 2: pohon =================
   \node[font=\footnotesize\bfseries] at (90,48) {(2) Pemecahan satu simpul};
   \node[simpul] (akar) at (92,38)
-    {himpunan baris $I$\\$x_k < s$\,?};
+    {himpunan baris $I$\\$x_a < b$\,?};
   \node[daun,anchor=north] (kiri) at (68,22)
     {daun kiri $I_L$\\[2pt]
      $G_L = \sum_{i\in I_L} g_i$\\
-     $H_L = \sum_{i\in I_L} h_i$\\[2pt]
-     $w_L^{*} = -\dfrac{G_L}{H_L+\lambda}$};
+     $Q_L = \sum_{i\in I_L} q_i$\\[2pt]
+     $w_L^{*} = -\dfrac{G_L}{Q_L+\lambda}$};
   \node[daun,anchor=north] (kanan) at (112,22)
     {daun kanan $I_R$\\[2pt]
      $G_R = \sum_{i\in I_R} g_i$\\
-     $H_R = \sum_{i\in I_R} h_i$\\[2pt]
-     $w_R^{*} = -\dfrac{G_R}{H_R+\lambda}$};
+     $Q_R = \sum_{i\in I_R} q_i$\\[2pt]
+     $w_R^{*} = -\dfrac{G_R}{Q_R+\lambda}$};
   \draw[panah] (akar.south) -- node[anchor=east,font=\scriptsize] {ya}
     (kiri.north);
   \draw[panah] (akar.south) -- node[anchor=west,font=\scriptsize] {tidak}
@@ -43,8 +45,8 @@
   \node[kotak,text width=122mm,anchor=north] (gain) at (65,-12)
     {\textbf{(3) Skor pemecahan}\\[3pt]
      $\mathrm{Gain} = \dfrac{1}{2}\left[
-       \dfrac{G_L^2}{H_L+\lambda} + \dfrac{G_R^2}{H_R+\lambda}
-       - \dfrac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma$\\[3pt]
+       \dfrac{G_L^2}{Q_L+\lambda} + \dfrac{G_R^2}{Q_R+\lambda}
+       - \dfrac{(G_L+G_R)^2}{Q_L+Q_R+\lambda}\right] - \gamma$\\[3pt]
      \mbox{pemecahan dengan Gain terbesar dipilih}\\
      \mbox{$\lambda$ dan $\gamma$ merupakan parameter regularisasi}};
   \draw[panah] (kiri.south) -- (kiri.south |- gain.north);

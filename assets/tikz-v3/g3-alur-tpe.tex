@@ -32,7 +32,7 @@
   \node[proses,below=4mm of latih] (mae)
     {d. Hitung rata-rata MAE validasi};
   \node[proses,below=4mm of mae] (catat)
-    {e. Catat hasil \textit{trial} dan perbarui $\ell(x)$ dan $g(x)$};
+    {e. Catat hasil \textit{trial} dan perbarui $\ell(\theta)$ dan $g(\theta)$};
   \node[putusan,below=4mm of catat] (cek) {30 \textit{trial}\\sudah selesai?};
   \node[proses,below=5mm of cek] (terbaik)
     {f. Ambil konfigurasi dengan MAE validasi terkecil};
@@ -53,7 +53,7 @@
   % catatan di kanan
   \node[catatan] at ([xshift=4mm]usul.east)
     {10 \textit{trial} pertama diambil acak, berikutnya dipandu
-     $\ell(x)$ dan $g(x)$};
+     $\ell(\theta)$ dan $g(\theta)$};
   \node[catatan] at ([xshift=4mm]latih.east)
     {data validasi selalu sesudah data latih pada setiap \textit{fold}};
 \end{tikzpicture}

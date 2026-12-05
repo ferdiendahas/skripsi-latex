@@ -1,5 +1,12 @@
 \chapter{Tinjauan Pustaka}
-% Bab II v3.0 -- prediksi harga BTC/IDR dengan model boosting.
+% Bab II v4.0 (4 Des 2026) -- fokus XGBoost + TPE, mengikuti panduan Bab II
+% (hanya teori; penelitian terdahulu paragraf lalu tabel, acuan paling panjang;
+% urutan mengikuti alur penelitian; rumus bernomor dan gambar bersitasi;
+% tabel simbol ISO 5807; kerangka pemikiran 4 lajur dengan narasi) dan brief
+% sinkron Bab II-III v1. Pembanding ditulis "naive forecast".
+% v4.1 (5 Des 2026): narasi kerangka pemikiran mengikuti rumusan masalah
+% Bab I v5.4 (penerapan -> time frame dan horizon terbaik -> evaluasi).
+% v4.2 (5 Des 2026): nama penulis sebelum sitasi di subbab 2.1.
 % Sumber klaim: context/kartu_paper_v3.8.md (kode kartu ditulis di komentar).
 % Versi v2.9 diarsipkan di chapters/arsip-v2.9/bab2-tinjauan-pustaka.tex.
 
@@ -23,60 +30,98 @@
 
 \section{Penelitian Terdahulu}
 \label{sec:terdahulu}
+% Panduan: setiap penelitian dijelaskan singkat dalam paragraf, lalu
+% dirangkum dalam tabel; jurnal acuan utama ditulis paling panjang.
+% Tabel hanya memuat terbitan 2022--2026.
+% Nama penulis ditulis sebelum sitasi hanya di subbab ini (keputusan Ferdi
+% 5 Des 2026); di bagian lain cukup nomor sitasi. [kartu A1, B9, B12, B5, A2, B1, B3, B8]
 Penelitian tentang prediksi harga kripto dengan \textit{machine learning}
-sudah cukup banyak. Namun, penelitian-penelitian tersebut berbeda dalam
-beberapa hal, yaitu jenis data, target yang diprediksi, ada tidaknya
-\textit{tuning hyperparameter}, serta pembanding dan uji statistik yang
-dipakai. Karena perbedaan itu, hasil antarpenelitian sulit dibandingkan secara
-langsung. Penelitian tersebut dapat dibagi menjadi tiga kelompok menurut
-jenis data dan target yang diprediksi.
+sudah cukup banyak. Penelitian tersebut berbeda dalam jenis data, target yang
+diprediksi, cara mengatur \textit{hyperparameter}, dan pembanding yang dipakai.
+Subbab ini membahas delapan penelitian yang paling dekat dengan penelitian ini,
+dimulai dari penelitian yang menjadi acuan utama.
 
-% [kartu A2, B1, B5, B8]
-Kelompok pertama memakai data harian. Hasil penelitian menunjukkan bahwa XGBoost paling baik dalam
-menggabungkan beberapa prediksi harian Bitcoin \cite{wei2023}. Penelitian
-tersebut juga memeriksa apakah hasil baiknya hanya muncul karena kebetulan,
-yaitu dengan \textit{model confidence set} dan uji \textit{superior predictive
-ability}. LightGBM dan AdaBoost dilaporkan memberi hasil yang baik untuk
-memprediksi \textit{return} Bitcoin harian \cite{bouteska2024}. Namun, pembanding
+% [kartu A1] Rodrigues & Machado (2025) -- acuan utama, paling panjang.
+Penelitian Rodrigues dan Machado \cite{rodrigues2025} membandingkan beberapa model
+\textit{machine learning} untuk memprediksi harga sepuluh mata uang kripto
+dengan data per menit. Data harga pembukaan, tertinggi, terendah, penutupan,
+dan volume (OHLCV) diambil dari YFinance selama 30 hari, yaitu 12 Mei sampai
+11 Juni 2024, dan eksperimen utamanya memakai Bitcoin. Horizon utamanya
+60 menit, yaitu data 60 menit terakhir dipakai untuk memprediksi harga
+60 menit berikutnya. Model yang dibandingkan meliputi SARIMA, regresi linear,
+\textit{Random Forest}, XGBoost, LightGBM, \textit{Long Short-Term Memory}
+(LSTM), dan \textit{Gated Recurrent Unit} (GRU). Kinerjanya diukur dengan
+\textit{Mean Absolute Error} (MAE), \textit{Root Mean Square Error} (RMSE),
+\textit{Mean Absolute Percentage Error} (MAPE), dan beberapa ukuran lain.
+Model terbaiknya merupakan GRU, dengan MAE 60,20, RMSE 77,17, dan MAPE
+0,09\%. Regresi linear berada di urutan kedua, sedangkan XGBoost dan LightGBM
+memberi hasil yang jauh lebih buruk. Kinerja GRU tetap stabil sampai horizon
+240 menit, tetapi memburuk tajam pada horizon 1.440 menit.
+
+Penelitian acuan tersebut juga memiliki beberapa kelemahan. Pertama, model
+boosting memakai pengaturan \textit{default}, yaitu pengaturan bawaan dari
+pustakanya, sedangkan model jaringan sarafnya dioptimasi. Karena itu,
+perbandingan keduanya belum setara, dan hasilnya belum dapat dipakai untuk
+menyimpulkan bahwa model boosting memang lebih buruk. Kedua, penelitian
+tersebut tidak memakai pembanding naive. Ketiga, normalisasi dilakukan pada
+seluruh data sebelum data dibagi, sehingga informasi dari data uji ikut masuk
+ke data latih. Keempat, data yang dipakai hanya 30 hari. Penelitian tersebut
+dipakai sebagai acuan utama karena paling mirip dengan penelitian ini, yaitu
+memakai data kripto per menit dan memprediksi nilai harga.
+
+% [kartu B9]
+Penelitian Araichi dan Saket \cite{araichi2026} memprediksi harga penutupan Bitcoin satu hari ke
+depan dengan data harian dari Januari 2015 sampai Mei 2024. Model yang dipakai
+merupakan \textit{Random Forest}, XGBoost, dan LSTM. \textit{Hyperparameter}
+XGBoost dicari dengan Random Search dalam tiga tahap, dan penilaiannya memakai
+validasi yang menjaga urutan waktu. Hasilnya, \textit{random walk}, yaitu
+tebakan bahwa harga besok sama dengan harga hari ini, justru mengalahkan semua
+model. RMSE \textit{random walk} sebesar 1.021,6, sedangkan XGBoost terbaik
+sebesar 2.549,3.
+
+% [kartu B12]
+Penelitian Liu dkk.\ \cite{liu2023ribaf} memprediksi \textit{return} harian 3.703 mata
+uang kripto dari April 2013 sampai November 2021. XGBoost yang
+\textit{hyperparameter}-nya dipilih dengan validasi silang dibandingkan dengan
+regresi linear. XGBoost memberi $R^2$ data uji yang lebih tinggi, dan
+\textit{return} satu hari sebelumnya menjadi fitur yang paling berpengaruh.
+Penelitian tersebut tidak memakai pembanding naive.
+
+% [kartu B5]
+Penelitian Puoti dkk.\ \cite{puoti2024} memprediksi harga harian lima mata uang kripto
+dengan berbagai model statistik, \textit{machine learning}, dan
+\textit{deep learning}. Hasilnya, model naive secara konsisten mengungguli
+model \textit{machine learning} dan \textit{deep learning}. Untuk Bitcoin pada
+horizon satu hari, MAPE model naive sebesar 1,296\%, sedangkan XGBoost sebesar
+1,902\%.
+
+% [kartu A2]
+Penelitian Wei dkk.\ \cite{wei2023} memakai XGBoost dan LightGBM untuk menggabungkan
+prediksi dari banyak model linear pada data Bitcoin harian. XGBoost menjadi
+penggabung terbaik. Penelitian tersebut juga memeriksa apakah keunggulan itu
+hanya muncul karena kebetulan, tetapi tidak memakai pembanding naive pada harga.
+
+% [kartu B1]
+Penelitian Bouteska dkk.\ \cite{bouteska2024} membandingkan LightGBM, AdaBoost, dan beberapa
+model \textit{deep learning} untuk \textit{return} harian empat mata uang
+kripto. \textit{Hyperparameter} dicari dengan Grid Search. LightGBM dan
+AdaBoost memberi hasil terbaik untuk Bitcoin. Namun, pembanding
 \textit{random walk} pada penelitian tersebut dihitung pada \textit{return},
-bukan pada harga. Model yang menyesuaikan diri dengan kondisi pasar juga sudah
-dipakai untuk memprediksi harga Bitcoin harian \cite{oprea2026}. Pada data harga
-kripto harian, model naive dilaporkan sulit dikalahkan \cite{puoti2024}.
-Karena semuanya memakai data harian, hasilnya belum tentu berlaku pada data
-per menit.
+bukan pada harga.
 
-% [kartu B2, B3]
-Kelompok kedua memakai data per menit, tetapi memprediksi arah harga, bukan
-nilai harganya. Harga Bitcoin jangka pendek ditemukan sulit ditebak, tetapi
-hasil tebakannya masih sedikit di atas tebakan acak. Keuntungan sebelum biaya
-transaksi juga dapat berubah menjadi kerugian setelah biaya dihitung
-\cite{jaquart2021}. Pada data \textit{futures} Bitcoin, XGBoost dipakai untuk
-menebak arah harga tengah (\textit{mid-price}) dengan tiga rasio pembagian
-data \cite{akyildirim2023}. Karena targetnya berupa arah, hasil kedua
-penelitian ini tidak dapat langsung dibandingkan dengan penelitian yang
-memprediksi nilai harga.
+% [kartu B3]
+Penelitian Akyildirim dkk.\ \cite{akyildirim2023} memakai data \textit{futures} Bitcoin
+dengan \textit{time frame} 5 sampai 60 menit. Targetnya berupa arah perubahan
+harga tengah (\textit{mid-price}), bukan nilai harga. XGBoost mencapai akurasi
+arah sekitar 55\% pada data uji.
 
-% [kartu A1]
-Kelompok ketiga memprediksi nilai harga pada data per menit. Penelitian yang
-paling dekat dengan penelitian ini, sekaligus menjadi acuan utama,
-membandingkan beberapa model \textit{machine learning} untuk memprediksi harga
-sepuluh aset kripto per menit selama 30 hari, dengan eksperimen utama pada
-Bitcoin \cite{rodrigues2025}. Data OHLCV pada penelitian tersebut diambil dari
-YFinance, dan horizon utamanya 60 menit. Model yang dibandingkan meliputi
-SARIMA, regresi linear, Random Forest, XGBoost, LightGBM, LSTM, dan GRU,
-dengan metrik antara lain MAE, RMSE, dan MAPE. Model terbaiknya, yaitu GRU, tetap stabil
-sampai horizon 240 menit, tetapi memburuk tajam pada horizon 1.440 menit.
+% [kartu B8]
+Penelitian Oprea dan B\^{a}ra \cite{oprea2026} memprediksi harga Bitcoin harian dengan model
+yang menyesuaikan diri terhadap kondisi pasar, lalu menggabungkan hasilnya
+dengan XGBoost. Model tersebut lebih akurat daripada model yang tidak membedakan
+kondisi pasar, tetapi pembandingnya tidak mencakup metode naive.
 
-Model boosting pada penelitian acuan tersebut memakai pengaturan
-\textit{default}, yaitu pengaturan bawaan dari pustakanya, sedangkan model
-jaringan sarafnya dituning. Akibatnya, perbandingan keduanya belum setara,
-sehingga hasilnya belum dapat dipakai untuk menyimpulkan bahwa model boosting
-lebih buruk. Penelitian tersebut juga tidak memakai pembanding naive. Selain itu, normalisasi dilakukan sebelum data dibagi,
-sehingga informasi dari data uji ikut masuk ke data latih. Kekurangan tersebut
-menjadi celah yang diisi oleh penelitian ini.
-
-Ketiga kelompok penelitian tersebut, beserta posisi penelitian ini
-terhadapnya, dirangkum pada Tabel~\ref{tab:terdahulu}.
+Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
 
 \begin{table}[htbp]
   \caption{Ringkasan Penelitian Terdahulu}
@@ -85,180 +130,138 @@ terhadapnya, dirangkum pada Tabel~\ref{tab:terdahulu}.
   \begingroup
   \setstretch{1}\footnotesize
   \setlength{\tabcolsep}{3pt}\hyphenpenalty=50\exhyphenpenalty=50
-  \begin{tabular}{|>{\centering\arraybackslash}p{0.03\textwidth}%
+  \begin{tabular}{|>{\centering\arraybackslash}p{0.04\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.16\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.15\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.08\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.16\textwidth}%
                   |>{\raggedright\arraybackslash}p{0.13\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.14\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.11\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.13\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.11\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.09\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.11\textwidth}|}
+                  |>{\raggedright\arraybackslash}p{0.14\textwidth}|}
     \hline
     \textbf{No} & \textbf{Peneliti} & \textbf{Data} & \textbf{Target} &
-    \textbf{Model boosting} & \textbf{\textit{Tuning}} &
-    \textbf{Naive harga} & \textbf{Uji signifikansi} \\
+    \textbf{Model} & \textbf{\textit{Tuning}} & \textbf{Pembanding naive} \\
     \hline
-    1 & Rodrigues \& Machado \cite{rodrigues2025} & Menit, 30 hari & Harga &
-    XGBoost, LightGBM & \textit{Default} & Tidak & Wilcoxon \\
+    1 & Rodrigues dan Machado (2025) \cite{rodrigues2025} &
+    Per menit, 30 hari, 10 kripto & Harga &
+    GRU, LSTM, XGBoost, LightGBM, dan lainnya &
+    \textit{Default} untuk boosting & Tidak \\
     \hline
-    2 & Wei dkk. \cite{wei2023} & Harian & Return & XGBoost, LightGBM &
-    Tidak dicatat & Tidak & MDM, MCS, SPA \\
+    2 & Araichi dan Saket (2026) \cite{araichi2026} &
+    Harian, Bitcoin & Harga & XGBoost, \textit{Random Forest}, LSTM &
+    Random Search & Ya (\textit{random walk}) \\
     \hline
-    3 & Bouteska dkk. \cite{bouteska2024} & Harian & Return &
-    AdaBoost, LightGBM & Grid Search & Tidak & Friedman \\
+    3 & Liu dkk. (2023) \cite{liu2023ribaf} &
+    Harian, 3.703 kripto & \textit{Return} & XGBoost, regresi linear &
+    Validasi silang & Tidak \\
     \hline
-    4 & Jaquart dkk. \cite{jaquart2021} & Menit, 1--60 menit & Arah &
-    XGBoost & Grid Search & Tidak & Diebold-Mariano \\
+    4 & Puoti dkk. (2024) \cite{puoti2024} &
+    Harian, 5 kripto & Harga & XGBoost, \textit{Random Forest}, LSTM,
+    dan lainnya & Tidak disebut & Ya \\
     \hline
-    5 & Akyildirim dkk. \cite{akyildirim2023} & 5--60 menit, \textit{futures} &
-    Arah & XGBoost & Tidak dicatat & Tidak & Uji $t$ \\
+    5 & Wei dkk. (2023) \cite{wei2023} &
+    Harian, Bitcoin & \textit{Return} & XGBoost, LightGBM (penggabung) &
+    Tidak dicatat & Tidak \\
     \hline
-    6 & Puoti dkk. \cite{puoti2024} & Harian & Harga & XGBoost & Tidak disebut &
-    Ya & Tidak jelas \\
+    6 & Bouteska dkk. (2024) \cite{bouteska2024} &
+    Harian, 4 kripto & \textit{Return} & LightGBM, AdaBoost & Grid Search &
+    Tidak (dihitung pada \textit{return}) \\
     \hline
-    7 & Oprea \& B\^{a}ra \cite{oprea2026} & Harian & Harga &
-    XGBoost (\textit{meta-learner}) & Tidak dicatat & Tidak &
-    Diebold-Mariano \\
+    7 & Akyildirim dkk. (2023) \cite{akyildirim2023} &
+    5--60 menit, \textit{futures} & Arah & XGBoost dan lainnya &
+    Tidak dicatat & Tidak \\
     \hline
-    -- & \textbf{Penelitian ini} & Menit (1 dan 5) & Harga &
-    XGBoost, LightGBM, CatBoost, AdaBoost & Tujuh metode (ditambah
-    \textit{default}) &
-    Ya & Tidak; selisih MAE terhadap Naive \\
+    8 & Oprea dan B\^{a}ra (2026) \cite{oprea2026} &
+    Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat &
+    Tidak \\
+    \hline
+    -- & \textbf{Penelitian ini} &
+    Per menit (\textit{candle} 1 dan 5 menit), BTC/IDR & Harga &
+    XGBoost, dengan model boosting lain sebagai pembanding &
+    \textit{Tree-structured Parzen Estimator} (TPE), dengan metode lain
+    sebagai pembanding &
+    Ya (\textit{naive forecast}) \\
     \hline
   \end{tabular}
   \endgroup
-  {\footnotesize Keterangan: MDM = uji Diebold-Mariano termodifikasi;
-  MCS = \textit{model confidence set}; SPA = \textit{superior predictive
-  ability}.\par}
 \end{table}
 
 Berdasarkan Tabel~\ref{tab:terdahulu}, sebagian besar penelitian terdahulu
-memakai data harian. Hanya satu penelitian yang memakai pembanding naive
-harga, dan belum ada penelitian yang memakai keempat model boosting
-sekaligus.
+memakai data harian. Penelitian yang memakai data per menit memprediksi arah
+harga atau memakai model boosting dengan pengaturan \textit{default}. Hanya dua
+penelitian yang memakai pembanding naive pada harga, dan keduanya memakai data
+harian.
 
 
-\section{Bitcoin}
+\section{Bitcoin dan Data Harga BTC/IDR}
+\label{sec:bitcoin}
 % [kartu D1]
 Bitcoin merupakan sistem uang elektronik \textit{peer-to-peer} yang
 memungkinkan pembayaran daring dikirim langsung tanpa melalui lembaga
 keuangan. Transaksi dicatat berurutan dalam rantai blok yang diamankan dengan
 \textit{proof-of-work}, dan rantai terpanjang menjadi bukti urutan transaksi
-\cite{nakamoto2008}.
-Bitcoin diperdagangkan setiap hari tanpa jam buka dan jam tutup.
+\cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
+sebagai aset, termasuk dalam mata uang rupiah (BTC/IDR). Perdagangan Bitcoin
+berlangsung setiap hari tanpa jam buka dan jam tutup.
 % CEK: butuh sumber (perdagangan 24 jam). Kartu H3 tidak memuatnya.
-Harga Bitcoin dalam rupiah (BTC/IDR) tersedia melalui API publik Indodax
-\cite{indodaxapi}.
 
-% [kartu D4]
+% [kartu D4, D3, D2]
 Harga Bitcoin sulit ditebak. Menurut teori pasar efisien bentuk lemah, harga
-tidak dapat diprediksi dari riwayat harganya sendiri. Pasar Bitcoin ditemukan
-mendekati kondisi tersebut \cite{yi2023}. Artinya, riwayat harga hanya sedikit
-membantu model dalam menebak harga.
+tidak dapat diprediksi dari riwayat harganya sendiri, dan pasar Bitcoin
+ditemukan mendekati kondisi tersebut \cite{yi2023}. Tingkat efisiensi itu
+juga berubah dari waktu ke waktu, antara lain karena pengaruh likuiditas dan
+tekanan keuangan \cite{mokni2024}. Pada era terbaru, volatilitas Bitcoin
+menurun, likuiditasnya meningkat, dan pergerakan harganya mendekati
+\textit{random walk} \cite{do2026}. Data penelitian tersebut digabung dari dua
+bursa dengan mata uang yang berbeda, sehingga hasilnya perlu dibaca dengan
+hati-hati. Dari temuan tersebut, hasil prediksi pada satu periode belum tentu
+sama dengan hasil pada periode lain.
 
-% [kartu D3, D2]
-Kondisi pasar Bitcoin juga tidak selalu sama. Tingkat efisiensinya berubah
-dari waktu ke waktu, antara lain karena pengaruh likuiditas dan tekanan
-keuangan \cite{mokni2024}. Dalam jangka panjang, pasar Bitcoin berkembang
-melalui beberapa era. Pada era terbaru, volatilitasnya menurun, likuiditasnya
-meningkat, dan pergerakan harganya mendekati \textit{random walk}
-\cite{do2026}. Data penelitian tersebut digabung dari dua bursa dengan mata
-uang yang berbeda, sehingga hasilnya perlu dibaca dengan hati-hati.
+\subsection{Sumber Data Harga BTC/IDR}
+\label{subsec:sumberdata}
+% [kartu H3] Public REST API: base endpoint, batas 180 request/menit, OHLC
+% History /tradingview/history_v2 (tf 1, 15, 30, 60, 240 menit, 1D, 3D, 1W),
+% field Time, Open, High, Low, Close, Volume; price_increments btc_idr 1000.
+% CEK: satuan Time (detik atau milidetik) dicocokkan dengan collector.
+% CEK: nama parameter permintaan (pasangan, rentang waktu) tidak tercatat di
+% kartu H3; yang tercatat hanya tf. Cocokkan dengan dokumentasi dan collector.
+Harga BTC/IDR pada penelitian ini diambil dari \textit{Application Programming
+Interface} (API) publik Indodax. API tersebut dapat dipakai tanpa kunci akses,
+membatasi permintaan sampai 180 kali per menit, dan mengembalikan data dalam
+bentuk \textit{JavaScript Object Notation} (JSON) \cite{indodaxapi}. Salah
+satu layanannya merupakan riwayat \textit{candle}, yang diminta melalui
+\textit{endpoint} \texttt{/tradingview/history\_v2} dengan parameter pasangan
+aset, \textit{time frame}, dan rentang waktu. \textit{Time frame} yang
+tersedia antara lain 1, 15, 30, 60, dan 240 menit, serta harian dan mingguan.
+Harga BTC/IDR pada Indodax bergerak dalam kelipatan Rp1.000.
 
-Ada dua hal yang dapat diambil dari temuan tersebut. Pertama, hasil prediksi
-pada satu periode belum tentu sama dengan hasil pada periode lain. Kedua,
-karena harga Bitcoin mendekati \textit{random walk}, tebakan bahwa harga tidak
-berubah merupakan pembanding yang kuat. Karena itu, penelitian ini memakai
-Naive sebagai pembanding utama.
+Setiap objek dalam respons riwayat tersebut mewakili satu \textit{candle}.
+\textit{Candle} merupakan ringkasan pergerakan harga selama satu
+\textit{time frame}. Satu \textit{candle} memuat waktu awal, harga pembukaan
+$P^{O}_t$, harga tertinggi $P^{H}_t$, harga terendah $P^{L}_t$, harga penutupan
+$P^{C}_t$, dan volume perdagangan $V_t$. Struktur data dari API sampai
+menjadi satu \textit{candle} ditunjukkan pada Gambar~\ref{fig:data-indodax}.
 
+\begin{figure}[!htbp]
+  \centering
+  \gambartikz{assets/tikz-v3/g2-data-indodax}
+  \caption[Struktur Data \textit{Candle} dari API Publik Indodax]{Struktur
+    Data \textit{Candle} dari API Publik Indodax \cite{indodaxapi}}
+  \label{fig:data-indodax}
+\end{figure}
 
-\section{Horizon Waktu dan Tipe \textit{Trader}}
-Pasar keuangan tidak terdiri atas satu jenis pelaku saja. Perbedaan horizon
-waktu antarpelaku pasar menjadi dasar pemilihan horizon prediksi pada
-penelitian ini.
+Gambar~\ref{fig:data-indodax} terdiri atas tiga bagian. Bagian (a)
+menunjukkan permintaan ke API dengan parameter pasangan aset, \textit{time
+frame}, dan rentang waktu. Bagian (b) menunjukkan respons berupa daftar objek
+JSON, dan setiap objek memuat enam nilai. Bagian (c) menunjukkan arti keempat
+harga pada satu \textit{candle}. Badan \textit{candle} dibatasi oleh harga
+pembukaan dan penutupan, sedangkan garis tipis di atas dan di bawahnya
+menunjukkan harga tertinggi dan terendah. Lebar satu \textit{candle} sama
+dengan satu \textit{time frame}.
 
-% [kartu C1]
-Pasar dapat dipandang terdiri atas beberapa komponen dengan horizon waktu
-yang berbeda \cite{muller1997}. Komponen pertama memiliki horizon 7 sampai
-80 menit dan dikaitkan dengan \textit{dealer intraday} jangka pendek serta
-\textit{market maker}. Komponen kelima memiliki horizon 1 sampai 3,5 hari dan
-dikaitkan dengan \textit{trader} jangka menengah. Pembagian tersebut masih
-bersifat sementara, dan datanya berasal dari pasar valuta asing, bukan pasar
-kripto.
-
-% [kartu C2, C5]
-Strategi dengan horizon dan frekuensi transaksi yang berbeda menghasilkan
-profil risiko yang berbeda pula \cite{dacorogna1995}. Pada pasar kripto,
-perilaku harga juga berbeda antara horizon pendek dan horizon panjang
-\cite{kakinaka2022}. Namun, horizon pendek pada penelitian tersebut berarti di
-bawah sekitar 10 hari, bukan hitungan menit.
-
-% [kartu C6]
-Pengguna Bitcoin juga dapat dikelompokkan menjadi beberapa tipe menurut lama
-memegang posisi dan frekuensi transaksinya. Kelompok yang dikaitkan dengan
-perdagangan teknikal memegang posisi tidak lebih dari lima hari, sedangkan
-kelompok yang dikaitkan dengan perdagangan fundamental memegang posisi sekitar
-22 hari \cite{liu2023}. Data penelitian tersebut berupa data transaksi
-\textit{on-chain} tingkat alamat, bukan data order di bursa terpusat.
-
-% [kartu C3]
-Horizon perdagangan yang sangat pendek erat kaitannya dengan spekulasi. Biaya
-transaksi menggerus keuntungan trader jangka pendek, dan kurang dari satu
-persen \textit{day trader} yang konsisten memperoleh keuntungan setelah biaya
-\cite{barberdt}. Data penelitian tersebut berasal dari pasar saham Taiwan,
-sehingga besarannya belum tentu berlaku pada pasar kripto.
-
-Literatur yang diperiksa belum memuat pemetaan langsung dari horizon menit
-tertentu ke tipe \textit{trader} tertentu pada pasar kripto. Penelitian ini
-berfokus pada kebutuhan \textit{trader} jangka pendek, seperti
-\textit{scalper}. Fokus tersebut didasarkan pada teori pasar heterogen
-\cite{muller1997,dacorogna1995}, bukan pada temuan empiris.
-% [kartu C7] hlm. 937 (definisi), hlm. 948 (lama posisi).
-\textit{Scalper} merupakan pelaku pasar yang berperan seperti
-\textit{marketmaker}, yaitu memasang harga beli dan harga jual yang dapat
-diambil oleh order pasar, tanpa kewajiban menyediakan likuiditas
-\cite{silber1984}. Posisi \textit{scalper} dipegang sangat singkat. Pada data
-penelitian tersebut, rata-rata posisi dipegang kurang dari 2 menit. Data itu
-berasal dari pasar \textit{futures}, sehingga angkanya belum tentu berlaku
-pada pasar kripto. Karena itu, penelitian ini memakai istilah
-\textit{scalper} hanya sebagai contoh \textit{trader} jangka pendek, bukan
-sebagai batas horizon prediksi yang diuji.
-% CATATAN: swing trader tidak disebut karena horizon terpanjang 60 menit;
-% tambahkan hanya bila dosen meminta.
-
-Dalam penelitian ini, horizon prediksi merupakan jarak waktu prediksi,
-yaitu berapa menit ke depan harga diprediksi. Horizon prediksi divariasikan
-pada 1, 5, 15, 30, dan 60 menit untuk mencari hasil prediksi yang paling
-baik.
-
-
-\section{\textit{Forecasting} dan \textit{Time Series}}
-Subbab ini membahas dasar peramalan pada data deret waktu yang dipakai dalam
-penelitian ini. Pembahasan dimulai dari bentuk data deret waktu dan
-\textit{candle}, lalu \textit{return} logaritmik sebagai target prediksi.
-Setelah itu dibahas horizon prediksi dan metode Naive sebagai pembanding.
-Bagian terakhir membahas fitur yang dapat dibentuk dari data deret waktu.
-
-\subsection{Data Deret Waktu dan \textit{Candle}}
-Deret waktu merupakan rangkaian pengamatan yang dicatat berurutan menurut
-waktu. Peramalan merupakan upaya menduga nilai pengamatan pada waktu yang belum
-terjadi dengan memakai informasi yang tersedia sampai saat ini
-\cite{hyndman2014fpp}.
-
-Harga aset kripto umumnya disajikan dalam bentuk \textit{candle}, yaitu
-ringkasan pergerakan harga pada satu selang waktu. Satu \textit{candle}
-memuat lima nilai, yaitu harga pembukaan (\textit{open}), harga tertinggi
-(\textit{high}), harga terendah (\textit{low}), harga penutupan
-(\textit{close}), dan volume perdagangan. Kelima nilai tersebut biasa disingkat
-OHLCV \cite{indodaxapi}. Lama satu \textit{candle} disebut \textit{time frame},
-misalnya 1 menit atau 5 menit.
-Data OHLCV per menit sudah dipakai untuk memprediksi harga kripto jangka pendek
-\cite{rodrigues2025}.
-
-Data \textit{candle} dari API publik Indodax berbentuk tabel. Setiap baris
-mewakili satu \textit{candle}, dan kolomnya terdiri atas waktu awal
-\textit{candle} serta kelima nilai OHLCV. Cuplikan data asli \textit{candle}
-1 menit BTC/IDR yang dikumpulkan pada penelitian ini disajikan pada Tabel~\ref{tab:cuplikan}.
+Data \textit{candle} tersebut dapat disusun menjadi tabel, dengan satu baris
+untuk setiap \textit{candle}. Cuplikan data asli \textit{candle} 1 menit
+BTC/IDR yang dikumpulkan pada penelitian ini disajikan pada
+Tabel~\ref{tab:cuplikan}.
 
 \begin{table}[htbp]
   \caption[Cuplikan Data \textit{Candle} 1 Menit BTC/IDR]{Cuplikan Data
@@ -290,21 +293,54 @@ mewakili satu \textit{candle}, dan kolomnya terdiri atas waktu awal
   \endgroup
 \end{table}
 
-Pada tabel tersebut, setiap \textit{candle} dicatat
-per menit menurut waktu awalnya. Volume perdagangan dalam satu menit dapat
-sangat kecil, bahkan bernilai nol seperti pada \textit{candle} 00.05. Pada
-\textit{candle} tanpa transaksi tersebut, nilai \textit{open}, \textit{high},
-\textit{low}, dan \textit{close} sama dengan harga penutupan menit
+Pada Tabel~\ref{tab:cuplikan}, setiap \textit{candle} dicatat per menit
+menurut waktu awalnya. Volume perdagangan dalam satu menit dapat sangat kecil,
+bahkan bernilai nol seperti pada \textit{candle} 00.05. Pada \textit{candle}
+tanpa transaksi tersebut, keempat harganya sama dengan harga penutupan menit
 sebelumnya. Penanganan \textit{candle} seperti ini dibahas pada Bab~III.
+
+
+\section{Prediksi Deret Waktu}
+\label{sec:deretwaktu}
+Subbab ini membahas dasar prediksi pada data deret waktu. Pembahasan dimulai
+dari deret waktu dan horizon prediksi, lalu \textit{return} logaritmik sebagai
+target, \textit{naive forecast} sebagai pembanding, dan fitur yang dapat
+dibentuk dari data deret waktu.
+
+\subsection{Deret Waktu dan Horizon Prediksi}
+\label{subsec:horizon}
+% [kartu J2] 1.3 hlm. 8
+Deret waktu merupakan rangkaian pengamatan yang dicatat berurutan dengan jarak
+waktu yang sama. Prediksi merupakan perkiraan kelanjutan deret tersebut
+berdasarkan data yang sudah tersedia \cite{hyndman2014fpp}. Pada data harga,
+jarak waktu antarpengamatan sama dengan \textit{time frame}. Horizon prediksi
+$h$ merupakan berapa menit ke depan harga diprediksi.
+
+% [kartu C1, C6, C7]
+Pilihan horizon berkaitan dengan siapa yang memakai prediksi. Pelaku pasar
+berbeda menurut horizon waktunya, mulai dari \textit{dealer} yang bertransaksi
+dalam hitungan menit sampai \textit{trader} yang memegang posisi selama
+beberapa hari \cite{muller1997}. Pengelompokan seperti ini juga terlihat pada
+pengguna Bitcoin, yang dapat dibedakan menurut lama memegang posisi dan
+frekuensi transaksinya \cite{liu2023}. Salah satu pelaku pasar jangka sangat
+pendek merupakan \textit{scalper}, yang pada pasar \textit{futures} memegang
+posisinya rata-rata kurang dari 2 menit \cite{silber1984}. Ketiga sumber
+tersebut tidak berasal dari pasar kripto per menit, sehingga pemetaan horizon
+menit ke tipe \textit{trader} pada penelitian ini merupakan asumsi. Penelitian
+ini memakai horizon 1 sampai 60 menit untuk kebutuhan \textit{trader} jangka
+pendek.
+% CATATAN: swing trader tidak disebut karena horizon terpanjang 60 menit.
 
 \subsection{Return Logaritmik}
 \label{subsec:return}
+% [kartu J3] 9.2.2 pers. 9.11 hlm. 307 (ekstrapolasi = turunan [PR])
 Penelitian ini tidak memprediksi harga secara langsung, melainkan memprediksi
 \textit{return} logaritmik pada horizon $h$. Pilihan tersebut diambil karena
 prediksi pohon regresi pada setiap daerah merupakan rata-rata target data latih
 di daerah tersebut \cite{hastie2009}. Akibatnya, model berbasis pohon tidak
-dapat memprediksi nilai di luar rentang target data latihnya.
-\textit{Return} logaritmik pada horizon $h$ merupakan
+dapat memprediksi nilai di luar rentang target data latihnya, padahal harga
+dapat bergerak ke luar rentang tersebut. \textit{Return} logaritmik pada
+horizon $h$ merupakan
 \begin{equation}
   r_{t,h} = \ln\!\left(\frac{P_{t+h}}{P_t}\right).
   \label{eq:return}
@@ -315,7 +351,11 @@ dapat memprediksi nilai di luar rentang target data latihnya.
   \item[$P_{t+h}$] harga pada waktu $t+h$,
   \item[$h$] horizon prediksi dalam satuan menit.
 \end{keterangan}
-Hasil prediksi \textit{return} dikembalikan ke satuan rupiah dengan
+% [kartu J5] pers. 1.6 hlm. 4; jumlah multi-periode hlm. 5 (Tsay ed. 1).
+\textit{Return} logaritmik disebut juga \textit{continuously compounded
+return}. \textit{Return} logaritmik untuk beberapa periode sama dengan jumlah
+\textit{return} logaritmik setiap periodenya \cite{tsay2002}. Hasil prediksi
+\textit{return} dikembalikan ke satuan rupiah dengan
 \begin{equation}
   \hat{P}_{t+h} = P_t \exp\!\left(\hat{r}_{t,h}\right).
   \label{eq:konversi}
@@ -325,88 +365,72 @@ Hasil prediksi \textit{return} dikembalikan ke satuan rupiah dengan
   \item[$\hat{r}_{t,h}$] \textit{return} logaritmik hasil prediksi,
   \item[$P_t$] harga pada waktu $t$, yaitu harga terakhir yang diketahui.
 \end{keterangan}
-Selisih nilai logaritma menyatakan perubahan relatif terhadap nilai
-sebelumnya \cite{hyndman2014fpp}.
-% [kartu J5] pers. 1.6 hlm. 4; jumlah multi-periode hlm. 5 (Tsay ed. 1).
-\textit{Return} logaritmik merupakan logaritma natural dari rasio dua harga,
-dan disebut juga \textit{continuously compounded return}. \textit{Return}
-logaritmik untuk beberapa periode sama dengan jumlah \textit{return}
-logaritmik setiap periodenya \cite{tsay2002}.
-\textit{Return} logaritmik sudah dipakai sebagai target pada peramalan
-aset kripto \cite{bouteska2024}.
 
-\subsection{Horizon Prediksi dan Metode Naive}
+\subsection{\textit{Naive Forecast}}
 \label{subsec:naive}
-Horizon prediksi $h$ menyatakan seberapa jauh ke depan prediksi dibuat. Metode
-naive
-merupakan metode peramalan paling sederhana, yaitu menebak bahwa harga pada
-waktu $t+h$ sama dengan observasi terakhir \cite{hyndman2006},
+% [kartu I5] hlm. 683; [kartu J2] 1.4 hlm. 12; [kartu B5]
+\textit{Naive forecast} merupakan metode prediksi paling sederhana, yaitu
+menganggap harga pada waktu $t+h$ sama dengan pengamatan terakhir
+\cite{hyndman2006},
 \begin{equation}
-  \hat{P}_{t+h}^{\text{Naive}} = P_t .
+  \hat{P}_{t+h}^{\text{naive}} = P_t .
   \label{eq:naive}
 \end{equation}
 \begin{keterangan}
-  \item[$\hat{P}_{t+h}^{\text{Naive}}$] harga prediksi Naive pada
-    waktu $t+h$,
+  \item[$\hat{P}_{t+h}^{\text{naive}}$] harga prediksi \textit{naive
+    forecast} pada waktu $t+h$,
   \item[$P_t$] harga pada waktu $t$.
 \end{keterangan}
-% [kartu B5] Tabel 1 hlm. 4 (NaiveDrift, NaiveSeasonal)
-Metode naive memiliki beberapa varian, misalnya naive musiman
-(\textit{seasonal naive}) dan naive dengan \textit{drift} \cite{puoti2024}.
-Penelitian ini memakai naive dasar pada Persamaan~\eqref{eq:naive}, yaitu
-tanpa pola musiman dan tanpa unsur tren. Selanjutnya, metode ini ditulis
-Naive.
-Perbandingan prediksi Naive dengan prediksi model pada horizon $h$ ditunjukkan pada Gambar~\ref{fig:horizon-naive}.
+Metode ini sejalan dengan hipotesis pasar efisien \cite{hyndman2014fpp}.
+Bila perubahan harga tidak dapat ditebak, harga terakhir menjadi tebakan yang
+wajar. \textit{Naive forecast} memiliki beberapa varian, misalnya naive
+musiman (\textit{seasonal naive}) dan naive dengan \textit{drift}
+\cite{puoti2024}. Penelitian ini memakai bentuk dasar pada
+Persamaan~\eqref{eq:naive}, yaitu tanpa pola musiman dan tanpa unsur tren.
+Perbedaan \textit{naive forecast} dengan prediksi model pada horizon $h$
+ditunjukkan pada Gambar~\ref{fig:horizon-naive}.
 
 \begin{figure}[!htbp]
   \centering
   \gambartikz{assets/tikz-v3/g2-horizon-naive}
-  \caption{Horizon Prediksi dan Pembanding Naive}
+  \caption[Horizon Prediksi dan \textit{Naive Forecast}]{Horizon Prediksi dan
+    \textit{Naive Forecast} \cite{hyndman2014fpp}}
   \label{fig:horizon-naive}
 \end{figure}
-Pada gambar tersebut, data hanya tersedia sampai waktu $t$.
-Naive memakai harga terakhir $P_t$ sebagai prediksi untuk waktu $t+h$,
-sedangkan model boosting memprediksi \textit{return} $\hat{r}_{t,h}$ lalu
-mengubahnya menjadi harga prediksi.
 
-% [kartu B5, G2]
-Metode naive bukan pembanding yang lemah. Pada peramalan harga kripto
-harian secara univariat, model naive dilaporkan sulit dikalahkan oleh model
+Pada Gambar~\ref{fig:horizon-naive}, data hanya tersedia sampai waktu $t$.
+\textit{Naive forecast} memakai harga terakhir $P_t$ sebagai prediksi untuk
+waktu $t+h$, sehingga garisnya datar. Model memprediksi \textit{return}
+$\hat{r}_{t,h}$ terlebih dahulu, lalu mengubahnya menjadi harga dengan
+Persamaan~\eqref{eq:konversi}. Jarak antara $t$ dan $t+h$ merupakan horizon
+prediksi. \textit{Naive forecast} bukan pembanding yang lemah. Pada data
+harga kripto harian, model naive dilaporkan sulit dikalahkan oleh model
 \textit{machine learning} maupun \textit{deep learning} \cite{puoti2024}.
-Contoh klasiknya berasal dari pasar valuta asing. Prediksi tanpa perubahan
-ternyata memiliki rata-rata galat absolut yang lebih kecil daripada prediksi
-\textit{forward rate} \cite{diebold1995}.
 
 \subsection{Fitur pada Data Deret Waktu}
 \label{subsec:teorifitur}
+% [kartu J2] 10.5 hlm. 112, 10.6 hlm. 113; [kartu J6] bagian 2.1
 Model boosting tidak membaca urutan waktu secara langsung. Karena itu,
 informasi dari masa lalu perlu diubah menjadi fitur pada setiap baris data.
-Fitur \textit{lag} merupakan nilai suatu variabel pada beberapa periode sebelumnya \cite{hyndman2014fpp}. Fitur statistik bergulir merupakan ringkasan, misalnya rata-rata
-atau simpangan baku, dari nilai di dalam jendela waktu yang bergeser
-mengikuti waktu. Rata-rata dan simpangan baku bergulir sudah dipakai sebagai
-fitur model boosting pada peramalan deret waktu \cite{nasios2022}. Kedua jenis fitur tersebut hanya memakai data sampai waktu
-$t$, sehingga tidak memuat informasi dari masa depan.
-% [kartu J6] bagian 2.1; rolling sum tidak disebut paper.
+Fitur \textit{lag} merupakan nilai suatu variabel pada beberapa periode
+sebelumnya \cite{hyndman2014fpp}. Fitur statistik bergulir merupakan ringkasan,
+misalnya rata-rata atau simpangan baku, dari nilai di dalam jendela waktu yang
+bergeser mengikuti waktu. Rata-rata dan simpangan baku bergulir sudah dipakai
+sebagai fitur model boosting pada prediksi deret waktu \cite{nasios2022}.
+Kedua jenis fitur tersebut hanya memakai data sampai waktu $t$, sehingga tidak
+memuat informasi dari masa depan. Fitur waktu yang berulang, seperti jam
+dalam sehari, dapat diubah dengan fungsi sinus dan kosinus
+\cite{hyndman2014fpp}. Dengan cara itu, jam 23 dan jam 0 bernilai berdekatan,
+padahal angkanya berjauhan.
 
-Fitur waktu yang berulang, seperti jam dalam sehari, dapat dikodekan dengan
-fungsi sinus dan kosinus \cite{hyndman2014fpp}. Dengan cara itu, jam 23 dan
-jam 0 bernilai berdekatan, padahal angkanya berjauhan.
 
-
-\section{Model Boosting}
-\textit{Boosting} merupakan pendekatan yang menggabungkan banyak model
-sederhana, umumnya pohon keputusan, yang dilatih secara bertahap. Penelitian
-ini memakai dua keluarga \textit{boosting}. Keluarga pertama merupakan
-\textit{gradient boosting} \cite{friedman2001}, yang diwakili oleh XGBoost,
-LightGBM, dan CatBoost. Keluarga kedua merupakan \textit{adaptive boosting}
-\cite{freund1997}, yang diwakili oleh AdaBoost. Subbab ini membahas
-\textit{gradient boosting} terlebih dahulu, lalu keempat model satu per satu.
-
+\section{\textit{Gradient Boosting}}
+\label{sec:boosting}
 % [kartu E1]
 \textit{Gradient boosting} merupakan metode yang membangun model secara
-bertahap \cite{friedman2001}. Setiap pohon baru dilatih untuk memperbaiki
-kesalahan model sebelumnya. Hasil semua pohon kemudian digabung menjadi satu
-model. Pembaruan model pada pohon ke-$m$ dapat ditulis sebagai
+bertahap \cite{friedman2001}. Setiap pohon keputusan baru dilatih untuk
+memperbaiki kesalahan model sebelumnya, lalu hasil semua pohon digabung
+menjadi satu model. Pembaruan model pada pohon ke-$m$ dapat ditulis sebagai
 \begin{equation}
   F_m(x) = F_{m-1}(x) + \nu \cdot \rho_m f_m(x), \qquad 0 < \nu \le 1 .
   \label{eq:boosting}
@@ -421,9 +445,9 @@ model. Pembaruan model pada pohon ke-$m$ dapat ditulis sebagai
 \end{keterangan}
 Nilai $\nu$ dan jumlah pohon $M$ berfungsi untuk mencegah model terlalu
 menyesuaikan diri dengan data latih \cite{friedman2001}. Nilai $\nu$ yang
-kecil membuat setiap pohon hanya memberi sumbangan kecil. Model jadi
-membutuhkan lebih banyak pohon, tetapi hasilnya lebih baik daripada sekadar
-membatasi jumlah pohon. Proses penambahan pohon tersebut ditunjukkan pada Gambar~\ref{fig:gradient-boosting}.
+kecil membuat setiap pohon hanya memberi sumbangan kecil, sehingga model
+membutuhkan lebih banyak pohon. Proses penambahan pohon tersebut ditunjukkan
+pada Gambar~\ref{fig:gradient-boosting}.
 
 \begin{figure}[!htbp]
   \centering
@@ -432,25 +456,48 @@ membatasi jumlah pohon. Proses penambahan pohon tersebut ditunjukkan pada Gambar
     \cite{friedman2001}}
   \label{fig:gradient-boosting}
 \end{figure}
+
 Berdasarkan Gambar~\ref{fig:gradient-boosting}, proses dimulai dari model
 awal $F_0(x)$. Pohon ditambahkan satu per satu sampai pohon ke-$M$, dan setiap
-pohon memperbaiki kesalahan model sebelumnya. Gabungan seluruh pohon menjadi
-model akhir.
+pohon dilatih pada sisa kesalahan model sebelumnya. Gabungan seluruh pohon
+menjadi model akhir.
 
-% [kartu E7, E8]
-Model berbasis pohon dipilih dengan dua pertimbangan. Pertama, pada data
-tabular berukuran menengah, model berbasis pohon konsisten mengungguli model
-\textit{deep learning} \cite{grinsztajn2022}. Namun, data deret waktu tidak termasuk dalam pengujian tersebut, sehingga hasilnya belum tentu berlaku pada data penelitian ini. Kedua, LightGBM dipakai oleh seluruh
-50 tim teratas pada kompetisi peramalan M5 \cite{makridakis2022}. Kondisi
-kompetisi tersebut berbeda dengan penelitian ini, karena melibatkan banyak
-deret sekaligus beserta data eksogen.
+% [kartu E7]
+Model berbasis pohon banyak dipakai pada data tabel. Pada data tabel berukuran
+menengah, model berbasis pohon konsisten mengungguli model \textit{deep
+learning} \cite{grinsztajn2022}. Namun, data deret waktu tidak termasuk dalam
+pengujian tersebut, sehingga hasilnya belum tentu berlaku pada data penelitian
+ini.
 
-\subsection{XGBoost}
+
+\section{XGBoost}
+\label{sec:xgboost}
 % [kartu E5]
 XGBoost merupakan implementasi \textit{gradient boosting} yang menambahkan
 penalti pada fungsi objektifnya agar pohon tidak terlalu rumit
-\cite{chen2016}.
+\cite{chen2016}. Subbab ini membahas fungsi objektif XGBoost, cara menghitung
+bobot daun dan memilih pemecahan, serta \textit{hyperparameter} yang
+mengatur model tersebut.
 
+\subsection{Fungsi Objektif dan Regularisasi}
+\label{subsec:xgbobjektif}
+% [kartu E5] hlm. PDF 2 (objektif teregularisasi).
+Fungsi objektif XGBoost terdiri atas dua bagian, yaitu \textit{loss} pada data
+latih dan penalti untuk setiap pohon,
+\begin{equation}
+  \mathcal{J} = \sum_{i} l\!\left(y_i, \hat{y}_i\right)
+              + \sum_{m} \Omega(f_m) .
+  \label{eq:xgbobjektif}
+\end{equation}
+\begin{keterangan}
+  \item[$\mathcal{J}$] fungsi objektif yang diminimalkan,
+  \item[$l$] fungsi \textit{loss}, yaitu ukuran selisih prediksi dan nilai
+    sebenarnya,
+  \item[$y_i$] nilai sebenarnya contoh ke-$i$,
+  \item[$\hat{y}_i$] nilai prediksi contoh ke-$i$,
+  \item[$\Omega(f_m)$] suku regularisasi untuk pohon ke-$m$.
+\end{keterangan}
+% CEK: Persamaan (2) di chen2016; kartu E5 hanya mencatat Omega.
 Penalti tersebut disebut suku regularisasi. Untuk satu pohon, suku
 regularisasinya merupakan
 \begin{equation}
@@ -460,278 +507,274 @@ regularisasinya merupakan
 \begin{keterangan}
   \item[$\Omega(f)$] suku regularisasi untuk pohon $f$,
   \item[$T$] jumlah daun pada pohon,
-  \item[$\mathbf{w}$] vektor bobot daun,
-  \item[$\gamma$] parameter penalti untuk jumlah daun,
-  \item[$\lambda$] parameter penalti L2 untuk bobot daun.
+  \item[$\mathbf{w}$] vektor bobot daun, yaitu nilai prediksi pada setiap
+    daun,
+  \item[$\gamma$] penalti untuk setiap daun,
+  \item[$\lambda$] penalti L2 untuk bobot daun.
 \end{keterangan}
-Setiap pohon baru dibangun dari gradien dan turunan kedua \textit{loss}
-terhadap prediksi sebelumnya. Untuk satu daun, bobot optimalnya merupakan
+Nilai $\gamma$ yang besar membuat pohon dengan banyak daun menjadi mahal,
+sedangkan nilai $\lambda$ yang besar membuat bobot daun lebih kecil. Kedua
+penalti tersebut menjaga agar pohon tidak terlalu menyesuaikan diri dengan
+data latih. Selain itu, XGBoost memakai \textit{shrinkage} dan \textit{column
+subsampling} \cite{chen2016}. \textit{Shrinkage} memperkecil sumbangan setiap
+pohon baru dengan faktor \textit{learning rate}, sedangkan \textit{column
+subsampling} hanya memakai sebagian fitur ketika membangun pohon.
+
+\subsection{Bobot Daun dan Skor Pemecahan}
+\label{subsec:xgbgain}
+% [kartu E5] pers. 5 dan 7, hlm. PDF 3.
+Setiap pohon baru dibangun dari turunan pertama dan turunan kedua
+\textit{loss} terhadap prediksi model sebelumnya. Untuk contoh ke-$i$, kedua
+turunan tersebut ditulis $g_i$ dan $q_i$. Turunan kedua ditulis $q_i$ supaya
+tidak tertukar dengan horizon $h$. Bila himpunan contoh pada satu daun
+dijumlahkan, diperoleh $G = \sum g_i$ dan $Q = \sum q_i$. Bobot optimal satu
+daun merupakan
 \begin{equation}
-  w^{*} = -\frac{G}{Q + \lambda},
+  w^{*} = -\frac{G}{Q + \lambda} .
   \label{eq:xgbbobot}
 \end{equation}
-dan penurunan \textit{loss} dari satu pemecahan merupakan
-\begin{equation}
-  \textit{Gain} = \frac{1}{2}\left[
-    \frac{G_{\text{kiri}}^2}{Q_{\text{kiri}} + \lambda}
-  + \frac{G_{\text{kanan}}^2}{Q_{\text{kanan}} + \lambda}
-  - \frac{(G_{\text{kiri}} + G_{\text{kanan}})^2}
-         {Q_{\text{kiri}} + Q_{\text{kanan}} + \lambda}
-  \right] - \gamma
-  \label{eq:xgbgain}
-\end{equation}
-\cite{chen2016}.
 \begin{keterangan}
   \item[$w^{*}$] bobot optimal satu daun,
-  \item[$G$, $Q$] jumlah $g_i$ dan jumlah $q_i$ seluruh contoh di daun
-    tersebut,
-  \item[$g_i$] turunan pertama \textit{loss} contoh ke-$i$ terhadap prediksi
-    sebelumnya,
-  \item[$q_i$] turunan kedua \textit{loss} contoh ke-$i$ terhadap prediksi
-    sebelumnya,
-  \item[$G_{\text{kiri}}$, $Q_{\text{kiri}}$] jumlah $g_i$ dan $q_i$ pada calon
-    daun kiri,
-  \item[$G_{\text{kanan}}$, $Q_{\text{kanan}}$] jumlah $g_i$ dan $q_i$ pada
-    calon daun kanan.
+  \item[$G$] jumlah $g_i$ seluruh contoh pada daun tersebut,
+  \item[$Q$] jumlah $q_i$ seluruh contoh pada daun tersebut,
+  \item[$\lambda$] penalti L2 pada Persamaan~\eqref{eq:xgbreg}.
 \end{keterangan}
-Pada \textit{loss} kuadrat $\frac{1}{2}(y_i - \hat{y}_i)^2$, nilai
-$g_i = \hat{y}_i - y_i$ dan $q_i = 1$. Turunan kedua ditulis $q_i$ supaya tidak
-tertukar dengan horizon $h$. Pemecahan dengan \textit{Gain}
-terbesar dipilih.
+Untuk memilih pemecahan, XGBoost menghitung penurunan \textit{loss} bila satu
+simpul dipecah menjadi daun kiri dan daun kanan \cite{chen2016},
+\begin{equation}
+  \mathrm{Gain} = \frac{1}{2}\left[
+    \frac{G_L^2}{Q_L + \lambda}
+  + \frac{G_R^2}{Q_R + \lambda}
+  - \frac{(G_L + G_R)^2}{Q_L + Q_R + \lambda}
+  \right] - \gamma .
+  \label{eq:xgbgain}
+\end{equation}
+\begin{keterangan}
+  \item[$\mathrm{Gain}$] penurunan \textit{loss} dari satu pemecahan,
+  \item[$G_L$, $Q_L$] jumlah $g_i$ dan jumlah $q_i$ pada calon daun kiri,
+  \item[$G_R$, $Q_R$] jumlah $g_i$ dan jumlah $q_i$ pada calon daun kanan,
+  \item[$\gamma$] penalti daun pada Persamaan~\eqref{eq:xgbreg}.
+\end{keterangan}
+Pemecahan dengan Gain terbesar dipilih. Proses tersebut ditunjukkan pada
+Gambar~\ref{fig:xgb-pohon}.
 
-% [kartu E5] hlm. PDF 3; [kartu F17] hlm. 14--15
-Selain suku regularisasi, XGBoost memakai dua cara lain untuk mencegah
-\textit{overfitting}, yaitu \textit{shrinkage} dan \textit{column subsampling}
-\cite{chen2016}. \textit{Shrinkage} memperkecil sumbangan setiap pohon baru
-dengan faktor \textit{learning rate}, sedangkan \textit{column subsampling}
-hanya memakai sebagian fitur ketika membangun pohon. Menurut Probst dkk.,
-\textit{learning rate} termasuk \textit{hyperparameter} XGBoost yang paling
-berpengaruh bila disetel \cite{probst2019}.
+\begin{figure}[!htbp]
+  \centering
+  \gambartikz{assets/tikz-v3/g2-xgboost-pohon}
+  \caption[Bobot Daun dan Skor Pemecahan pada XGBoost]{Bobot Daun dan Skor
+    Pemecahan pada XGBoost \cite{chen2016}}
+  \label{fig:xgb-pohon}
+\end{figure}
 
-Pada kompetisi Kaggle tahun 2015, 17 dari 29 solusi pemenang
-yang dipublikasikan memakai XGBoost \cite{chen2016}.
-% [kartu E11] hlm. PDF 14, 29
-Bentéjac dkk.\ membandingkan XGBoost, LightGBM, dan CatBoost pada 28 kumpulan
-data klasifikasi. XGBoost dan LightGBM dengan pengaturan \textit{default}
-memberi hasil paling lemah, dan secara signifikan lebih buruk daripada XGBoost
-dan CatBoost yang disetel \cite{bentejac2021}. Hasil ini menunjukkan bahwa
-optimasi \textit{hyperparameter} penting bagi XGBoost, walaupun buktinya
-berasal dari data klasifikasi, bukan data harga.
+Gambar~\ref{fig:xgb-pohon} terdiri atas tiga langkah. Langkah pertama
+menghitung $g_i$ dan $q_i$ untuk setiap baris dari prediksi model sebelumnya.
+Langkah kedua mencoba satu pemecahan $x_a < b$, yaitu fitur ke-$a$ dibandingkan
+dengan nilai batas $b$, lalu menjumlahkan $g_i$ dan $q_i$ pada setiap daun.
+Bobot setiap daun dihitung dengan Persamaan~\eqref{eq:xgbbobot}. Langkah
+ketiga menghitung Gain dengan Persamaan~\eqref{eq:xgbgain} untuk setiap
+pemecahan yang dicoba, lalu memilih pemecahan dengan Gain terbesar.
 
-\subsection{LightGBM}
-% [kartu E4]
+\subsection{\textit{Hyperparameter} XGBoost}
+\label{subsec:xgbhyper}
+% [kartu E5, E1, F17]. Nama parameter mengikuti pustaka XGBoost.
+% CEK: belum ada kartu dokumentasi XGBoost untuk min_child_weight dan
+% reg_alpha; tambahkan kartu dari dokumentasi resmi sebelum final.
+\textit{Hyperparameter} merupakan pengaturan model yang ditetapkan sebelum
+pelatihan dan tidak dipelajari dari data. Beberapa \textit{hyperparameter}
+XGBoost berhubungan langsung dengan rumus pada subbab sebelumnya. Daftar
+\textit{hyperparameter} yang diatur pada penelitian ini disajikan pada
+Tabel~\ref{tab:xgbhyper}.
+
+\begin{table}[htbp]
+  \caption{\textit{Hyperparameter} XGBoost}
+  \label{tab:xgbhyper}
+  \centering
+  \begingroup
+  \setstretch{1}\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{|>{\centering\arraybackslash}p{0.04\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.25\textwidth}%
+                  |>{\centering\arraybackslash}p{0.08\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.45\textwidth}|}
+    \hline
+    \textbf{No} & \textbf{\textit{Hyperparameter}} & \textbf{Simbol} &
+    \textbf{Arti} \\
+    \hline
+    1 & \texttt{n\_estimators} & $M$ &
+      Jumlah pohon maksimum \cite{friedman2001}. \\
+    \hline
+    2 & \texttt{learning\_rate} & $\nu$ &
+      Faktor pengecil sumbangan setiap pohon (\textit{shrinkage})
+      \cite{chen2016}. \\
+    \hline
+    3 & \texttt{max\_depth} & -- &
+      Kedalaman maksimum setiap pohon. \\
+    \hline
+    4 & \texttt{min\_child\_weight} & -- &
+      Batas bawah jumlah $q_i$ pada satu daun. \\
+    \hline
+    5 & \texttt{subsample} & -- &
+      Bagian baris data latih yang dipakai untuk membangun setiap pohon. \\
+    \hline
+    6 & \texttt{colsample\_bytree} & -- &
+      Bagian fitur yang dipakai untuk membangun setiap pohon
+      (\textit{column subsampling}) \cite{chen2016}. \\
+    \hline
+    7 & \texttt{reg\_lambda} & $\lambda$ &
+      Penalti L2 bobot daun pada Persamaan~\eqref{eq:xgbreg} \cite{chen2016}. \\
+    \hline
+    8 & \texttt{reg\_alpha} & -- &
+      Penalti L1 bobot daun. \\
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+Tidak semua \textit{hyperparameter} sama pentingnya. Pada XGBoost,
+\textit{learning rate} termasuk \textit{hyperparameter} yang paling berpengaruh
+bila diatur \cite{probst2019}. Pengaturan bawaan juga belum tentu baik. Pada
+28 kumpulan data klasifikasi, XGBoost dengan pengaturan \textit{default}
+memberi hasil yang lebih buruk daripada XGBoost yang dioptimasi
+\cite{bentejac2021}. Bukti tersebut berasal dari data klasifikasi, bukan data
+harga, tetapi menunjukkan bahwa nilai \textit{hyperparameter} perlu dicari.
+Cara mencarinya dibahas pada Subbab~\ref{sec:optimasi}.
+
+
+\section{Model Pembanding}
+\label{sec:pembanding}
+% CEK: subbab ini dipangkas bila dosen memilih pembanding minimal
+% (butir 10c). Rumus dan gambar LightGBM, CatBoost, dan AdaBoost.R2 versi
+% lama ada di riwayat git (commit dcdbaba) bila dibutuhkan lagi.
+Selain XGBoost, penelitian ini memakai tiga model boosting lain sebagai
+pembanding, yaitu LightGBM, CatBoost, dan AdaBoost. Ketiganya dibahas secara
+ringkas karena tidak menjadi fokus penelitian.
+
+% [kartu E4, E6]
 LightGBM merupakan implementasi \textit{gradient boosting} yang dirancang agar
-pelatihan lebih cepat \cite{ke2017}. LightGBM menambahkan dua teknik, yaitu
-\textit{gradient-based one-side sampling} dan \textit{exclusive feature
-bundling}. Kedua teknik tersebut mengurangi jumlah data dan jumlah fitur yang
-perlu diperiksa saat mencari titik pemecahan. Hasilnya, pelatihan menjadi jauh
-lebih cepat dengan akurasi yang hampir sama.
+pelatihan lebih cepat \cite{ke2017}. LightGBM mengurangi jumlah data dan jumlah
+fitur yang perlu diperiksa saat mencari titik pemecahan, sehingga pelatihan
+menjadi jauh lebih cepat dengan akurasi yang hampir sama. Pohon LightGBM tumbuh
+secara \textit{leaf-wise}, yaitu hanya memecah daun yang memberi penurunan
+\textit{loss} terbesar. Cara ini dapat menyebabkan \textit{overfitting} pada
+data kecil, sehingga kedalaman pohon perlu dibatasi \cite{lightgbmfeatures}.
 
-% [kartu E6]
-LightGBM menumbuhkan pohon secara \textit{leaf-wise}, yaitu memecah daun yang
-memberi penurunan \textit{loss} terbesar. Pada jumlah daun yang sama, cara ini
-umumnya menghasilkan \textit{loss} yang lebih rendah daripada pertumbuhan
-\textit{level-wise}. Kelemahannya, pohon dapat mengalami \textit{overfitting}
-pada data berukuran kecil. Untuk mengatasinya, tersedia parameter \texttt{max\_depth}
-untuk membatasi kedalaman pohon \cite{lightgbmfeatures}.
-Perbandingan kedua cara pertumbuhan tersebut ditunjukkan pada Gambar~\ref{fig:leafwise}.
-
-\begin{figure}[!htbp]
-  \centering
-  \gambartikz{assets/tikz-v3/g2-leafwise-levelwise}
-  \caption[Pertumbuhan Pohon \textit{Level-wise} dan
-    \textit{Leaf-wise}]{Pertumbuhan Pohon \textit{Level-wise} dan
-    \textit{Leaf-wise} \cite{lightgbmfeatures}}
-  \label{fig:leafwise}
-\end{figure}
-Pada Gambar~\ref{fig:leafwise}, pertumbuhan \textit{level-wise} memecah semua
-simpul pada satu kedalaman sekaligus. Pertumbuhan \textit{leaf-wise} hanya
-memecah daun yang memberi penurunan \textit{loss} terbesar.
-
-Parameter utama untuk mencegah \textit{overfitting} pada pertumbuhan
-\textit{leaf-wise} merupakan jumlah daun (\texttt{num\_leaves}) dan jumlah
-data minimum per daun (\texttt{min\_data\_in\_leaf}).
-Bila \texttt{max\_depth} ditetapkan, maka \texttt{num\_leaves} sebaiknya
-bernilai lebih kecil daripada $2^{\texttt{max\_depth}}$ \cite{lightgbmtuning}.
-
-\subsection{CatBoost}
-\label{subsec:catboost}
 % [kartu E3]
-CatBoost merupakan implementasi \textit{gradient boosting} yang dirancang
-untuk mengatasi \textit{prediction shift} \cite{prokhorenkova2018}.
-\textit{Prediction shift} merupakan sejenis kebocoran target yang dapat
-terjadi pada semua implementasi \textit{gradient boosting}.
+\label{subsec:catboost}
+CatBoost merupakan implementasi \textit{gradient boosting} yang dirancang untuk
+mengatasi \textit{prediction shift}, yaitu sejenis kebocoran target pada
+pelatihan \textit{gradient boosting} \cite{prokhorenkova2018}. Pohon dasar
+CatBoost berupa pohon simetris, yaitu seluruh simpul pada satu kedalaman
+memakai kondisi pemecahan yang sama. CatBoost menyediakan dua mode pelatihan,
+yaitu mode Ordered dan mode Plain.
 
-CatBoost mengatasi masalah tersebut dengan \textit{ordered boosting}. Data
-diurutkan secara acak, lalu model untuk setiap contoh dilatih hanya dari
-contoh yang berada sebelumnya dalam urutan itu \cite{prokhorenkova2018}.
-
-Pohon dasar CatBoost berupa pohon simetris atau \textit{oblivious}, yaitu
-seluruh simpul pada satu kedalaman memakai kondisi pemecahan yang sama
-\cite{prokhorenkova2018}. Perbedaan pohon biasa dan pohon simetris ditunjukkan pada Gambar~\ref{fig:pohon-simetris}.
-
-\begin{figure}[!htbp]
-  \centering
-  \gambartikz{assets/tikz-v3/g2-pohon-simetris}
-  \caption[Pohon Biasa dan Pohon Simetris (\textit{Oblivious})]{Pohon Biasa dan
-    Pohon Simetris (\textit{Oblivious}) \cite{prokhorenkova2018}}
-  \label{fig:pohon-simetris}
-\end{figure}
-Pada Gambar~\ref{fig:pohon-simetris}, pohon biasa dapat memakai kondisi yang
-berbeda pada setiap simpul. Pada pohon simetris, semua simpul pada kedalaman
-yang sama memakai kondisi yang sama, misalnya $x_2 < c_2$.
-
-CatBoost menyediakan dua mode pelatihan, yaitu mode Ordered yang memakai
-\textit{ordered boosting} dan mode Plain. Mode Ordered dilaporkan paling
-bermanfaat pada kumpulan data berukuran kecil. Pada pengujian dalam penelitian tersebut, CatBoost mengungguli XGBoost dan LightGBM \cite{prokhorenkova2018}. Data yang diuji bukan data deret waktu, sehingga hasilnya belum tentu berlaku pada penelitian ini.
-
-\subsection{AdaBoost}
-% [kartu E2]
-AdaBoost berbeda dari ketiga model sebelumnya karena tidak memakai gradien.
+% [kartu E2, E9, E10]
 AdaBoost merupakan algoritme \textit{boosting} yang menaikkan bobot contoh
-yang salah diprediksi, sehingga model berikutnya lebih fokus pada contoh yang sulit
-\cite{freund1997}. Algoritme aslinya dirancang untuk masalah klasifikasi.
-
-% [kartu E9, E10]
-Penelitian ini memakai AdaBoost.R2, yaitu varian AdaBoost untuk regresi
-\cite{drucker1997}. Pilihan tersebut mengikuti implementasi
-\texttt{AdaBoostRegressor} pada pustaka scikit-learn, yang menyatakan bahwa
-kelas tersebut mengimplementasikan algoritme AdaBoost.R2
-\cite{sklearnadaboost}.
-
-Satu iterasi AdaBoost.R2 dimulai dengan mengubah bobot sampel $w_i$ menjadi
-probabilitas $p_i$, lalu mengambil sampel ulang dengan pengembalian menurut
-probabilitas tersebut, dan melatih satu pohon regresi \cite{drucker1997}.
-Setelah itu dihitung \textit{loss} tiap contoh dengan salah satu dari tiga
-bentuk berikut,
-\begin{equation}
-  L_i^{\text{lin}} = \frac{|\hat{y}_i - y_i|}{D}, \qquad
-  L_i^{\text{sq}} = \frac{|\hat{y}_i - y_i|^2}{D^2}, \qquad
-  L_i^{\text{exp}} = 1 - \exp\!\left(-\frac{|\hat{y}_i - y_i|}{D}\right).
-  \label{eq:adaloss}
-\end{equation}
-\begin{keterangan}
-  \item[$L_i$] \textit{loss} contoh ke-$i$ dengan bentuk linear,
-    \textit{square}, atau \textit{exponential},
-  \item[$\hat{y}_i$] nilai prediksi untuk contoh ke-$i$,
-  \item[$y_i$] nilai sebenarnya untuk contoh ke-$i$,
-  \item[$D$] galat absolut terbesar pada iterasi tersebut, dipakai agar nilai $L_i$ berada di antara 0 dan 1.
-\end{keterangan}
-Rata-rata \textit{loss} berbobot dan rasio $\beta_m$ dihitung dengan
-\begin{equation}
-  \bar{L} = \sum_i L_i p_i, \qquad \beta_m = \frac{\bar{L}}{1 - \bar{L}} .
-  \label{eq:adabeta}
-\end{equation}
-\begin{keterangan}
-  \item[$\bar{L}$] rata-rata \textit{loss} berbobot pada satu iterasi,
-  \item[$p_i$] probabilitas sampel ke-$i$,
-  \item[$\beta_m$] rasio pada pohon ke-$m$ yang dipakai untuk memperbarui bobot dan menentukan
-    bobot prediksi.
-\end{keterangan}
-Bobot sampel kemudian diperbarui dengan
-\begin{equation}
-  w_i \leftarrow w_i\, \beta_m^{\,1 - L_i} .
-  \label{eq:adabobot}
-\end{equation}
-\begin{keterangan}
-  \item[$w_i$] bobot sampel ke-$i$,
-  \item[$\beta_m$] rasio pada Persamaan~\eqref{eq:adabeta},
-  \item[$L_i$] \textit{loss} contoh ke-$i$ pada Persamaan~\eqref{eq:adaloss}.
-\end{keterangan}
-Pelatihan berhenti bila $\bar{L} \ge 0{,}5$ \cite{drucker1997} atau bila
-jumlah pohon mencapai batas $M$ (\texttt{n\_estimators}) \cite{sklearnadaboost}.
-Prediksi akhir berupa median berbobot dari prediksi seluruh pohon, dengan bobot
-$\log(1/\beta_m)$ untuk pohon ke-$m$ \cite{drucker1997}. Alur tersebut dirangkum pada
-Gambar~\ref{fig:adaboost}.
-
-\begin{figure}[!htbp]
-  \centering
-  \gambartikz{assets/tikz-v3/g2-adaboost-r2}
-  \caption[Alur Satu Iterasi AdaBoost.R2]{Alur Satu Iterasi AdaBoost.R2
-    \cite{drucker1997}}
-  \label{fig:adaboost}
-\end{figure}
-
-
-Berdasarkan Gambar~\ref{fig:adaboost}, satu iterasi terdiri atas
-pengambilan sampel ulang, pelatihan pohon, perhitungan \textit{loss}, dan
-pembaruan bobot. Iterasi diulang sampai jumlah pohon mencapai $M$ atau
-pelatihan berhenti karena $\bar{L} \ge 0{,}5$. Setelah itu, seluruh pohon
-digabung menjadi prediksi akhir.
-
-Bentuk \textit{loss} yang terbaik berbeda antarmasalah \cite{drucker1997}.
-Dengan demikian, parameter \texttt{loss} layak dimasukkan ke dalam ruang pencarian
-\textit{hyperparameter}. Parameter \textit{learning rate} pada \texttt{AdaBoostRegressor} merupakan tambahan dari scikit-learn \cite{sklearnadaboost}, bukan bagian dari algoritme aslinya.
+yang salah diprediksi, sehingga model berikutnya lebih fokus pada contoh yang
+sulit \cite{freund1997}. Algoritme aslinya dirancang untuk klasifikasi. Untuk
+regresi, penelitian ini memakai AdaBoost.R2 \cite{drucker1997}, sesuai
+implementasi \texttt{AdaBoostRegressor} pada pustaka scikit-learn
+\cite{sklearnadaboost}. Prediksi akhir AdaBoost.R2 berupa median berbobot dari
+prediksi seluruh pohon.
 
 
 \section{Optimasi \textit{Hyperparameter}}
 \label{sec:optimasi}
-\textit{Hyperparameter} merupakan pengaturan model yang ditetapkan sebelum
-pelatihan dimulai dan tidak dipelajari dari data. Contohnya meliputi jumlah
-pohon, kedalaman pohon, dan \textit{learning rate}. Nilai
-\textit{hyperparameter} yang baik dicari dengan mencoba beberapa kombinasi
-lalu menilainya memakai validasi pada data latih. Cara memilih kombinasi yang
-dicoba disebut metode optimasi \textit{hyperparameter}.
-Subbab ini membahas \textit{framework} yang dipakai, lalu tujuh metode
-optimasi, yaitu Grid Search, Random Search, TPE, Gaussian Process, CMA-ES,
-algoritme genetika NSGA-II, dan Particle Swarm Optimization.
+% [kartu F16, F7]
+Optimasi \textit{hyperparameter} merupakan proses mencari nilai
+\textit{hyperparameter} yang membuat kesalahan model sekecil mungkin. Satu kali
+percobaan satu konfigurasi \textit{hyperparameter} disebut \textit{trial}.
+Setiap \textit{trial} dinilai dengan validasi pada data latih, dan cara memilih
+konfigurasi yang dicoba disebut metode optimasi. Subbab ini membahas TPE
+sebagai metode utama, lalu metode pembanding dan \textit{framework} yang
+dipakai.
 
-\subsection{\textit{Framework} Optimasi}
-\label{subsec:framework}
-\textit{Framework} optimasi merupakan pustaka perangkat lunak yang menyediakan
-satu atau beberapa metode optimasi. Satu \textit{framework} dapat menyediakan
-beberapa metode, dan satu metode dapat tersedia di beberapa \textit{framework}.
-Penelitian ini memakai empat \textit{framework}, yaitu Optuna, Hyperopt,
-scikit-optimize, dan Nevergrad.
+\subsection{\textit{Tree-structured Parzen Estimator}}
+\label{subsec:tpe}
+% [kartu F2] bagian 4 hlm. PDF 4
+Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu
+metode yang memakai hasil \textit{trial} sebelumnya untuk memilih
+\textit{trial} berikutnya \cite{bergstra2011}. TPE mengurutkan
+\textit{trial} yang sudah dijalankan menurut nilai \textit{loss}-nya, lalu
+membaginya menjadi dua kelompok. Batas kedua kelompok merupakan nilai $y^{*}$,
+yaitu kuantil $\gamma_{\text{TPE}}$ dari \textit{loss} yang sudah teramati.
+Sebaran konfigurasi pada kedua kelompok dimodelkan sebagai
+\begin{equation}
+  p(\theta \mid y) =
+  \begin{cases}
+    \ell(\theta), & y < y^{*},\\
+    g(\theta),    & y \ge y^{*}.
+  \end{cases}
+  \label{eq:tpedensitas}
+\end{equation}
+\begin{keterangan}
+  \item[$\theta$] satu konfigurasi \textit{hyperparameter},
+  \item[$y$] nilai \textit{loss} validasi dari konfigurasi $\theta$,
+  \item[$y^{*}$] batas \textit{loss}, yaitu kuantil $\gamma_{\text{TPE}}$ dari
+    \textit{loss} yang sudah teramati,
+  \item[$\ell(\theta)$] sebaran konfigurasi dengan \textit{loss} di bawah
+    $y^{*}$,
+  \item[$g(\theta)$] sebaran konfigurasi dengan \textit{loss} sisanya.
+\end{keterangan}
+Konfigurasi berikutnya dipilih dari kandidat yang rasionya paling kecil
+\cite{bergstra2011},
+\begin{equation}
+  \theta_{\text{berikutnya}} = \arg\min_{\theta}\;
+  \frac{g(\theta)}{\ell(\theta)} .
+  \label{eq:tpe}
+\end{equation}
+\begin{keterangan}
+  \item[$\theta_{\text{berikutnya}}$] konfigurasi yang dicoba pada
+    \textit{trial} berikutnya.
+\end{keterangan}
+Rasio tersebut kecil bila konfigurasi $\theta$ sering muncul pada kelompok
+baik dan jarang muncul pada kelompok lain. Cara kerja tersebut ditunjukkan pada
+Gambar~\ref{fig:tpe}.
 
-% [kartu F3, F7, F16]
-Optuna merupakan pustaka untuk optimasi \textit{hyperparameter}
-\cite{akiba2019}. Ruang pencarian pada Optuna ditulis langsung di dalam
-program, sehingga mudah diatur. Optuna menyediakan beberapa metode pencarian,
-yang disebut \textit{sampler}, serta fitur \textit{pruning} untuk menghentikan
-percobaan yang hasilnya buruk. Metode yang tersedia antara lain Grid Search,
-Random Search, TPE, CMA-ES, dan NSGA-II \cite{optunadocs, bischl2023}. Satu
-kali percobaan satu konfigurasi \textit{hyperparameter} disebut \textit{trial}.
+\begin{figure}[!htbp]
+  \centering
+  \gambartikz{assets/tikz-v3/g2-tpe}
+  \caption[Cara Kerja \textit{Tree-structured Parzen Estimator}]{Cara Kerja
+    \textit{Tree-structured Parzen Estimator} \cite{bergstra2011}}
+  \label{fig:tpe}
+\end{figure}
 
-% [kartu F14] hlm. 3, 5
-Hyperopt merupakan pustaka Python untuk pemilihan model dan optimasi
-\textit{hyperparameter} \cite{bergstra2015hyperopt}. Ruang pencarian pada
-Hyperopt ditulis sebagai distribusi peluang, dan pencarian dijalankan melalui
-fungsi \texttt{fmin}. Hyperopt menyediakan Random Search,
-\textit{simulated annealing}, dan TPE.
+Gambar~\ref{fig:tpe} bagian (a) menunjukkan riwayat \textit{trial}. Titik
+hitam merupakan \textit{trial} dengan \textit{loss} di bawah $y^{*}$, dan
+titik putih merupakan \textit{trial} lainnya. Bagian (b) menunjukkan sebaran
+$\ell(\theta)$ dari titik hitam dan sebaran $g(\theta)$ dari titik putih.
+$\ell(\theta)$ sempit di sekitar konfigurasi yang baik, sedangkan $g(\theta)$
+lebih lebar. Konfigurasi berikutnya diambil di sekitar puncak $\ell(\theta)$
+yang nilai $g(\theta)$-nya kecil. Setelah \textit{trial} tersebut selesai,
+hasilnya ditambahkan ke riwayat, lalu kedua sebaran dihitung ulang.
 
-% [kartu F19, F16 hlm. 27--28]
-Scikit-optimize merupakan pustaka untuk meminimalkan fungsi yang mahal
-dihitung dengan cara \textit{sequential model-based optimization}
-\cite{skopt2024}. Pustaka ini menjalankan Bayesian Optimization dengan model
-pengganti berupa Gaussian Process, \textit{random forest}, atau
-\textit{gradient boosted trees} \cite{bischl2023}.
+% [kartu F13] bagian 5--6, hlm. arXiv 7--9; [kartu F7]; [kartu F14] hlm. 6;
+% [kartu F18] hlm. 7, 11
+TPE ditemukan lebih efisien daripada Random Search pada ruang pencarian yang
+besar \cite{bergstra2013}. Kelemahannya, TPE versi awal mengoptimasi setiap
+\textit{hyperparameter} secara terpisah. Pada pustaka Optuna, TPE memakai
+versi multivariat bila tujuannya hanya satu, sehingga beberapa
+\textit{hyperparameter} dimodelkan bersama. Pencarian diawali 10
+\textit{trial} acak sebelum TPE mulai memilih \textit{trial} berikutnya
+\cite{optunadocs}. TPE juga tersedia pada pustaka Hyperopt melalui fungsi
+\texttt{tpe.suggest} \cite{bergstra2015hyperopt}. Pada perbandingan metode
+optimasi untuk model yang mencakup XGBoost dan LightGBM, TPE ditemukan kuat
+pada kumpulan data kecil dan pada model \textit{gradient boosting}, sedangkan
+pengaturan \textit{default} memberi hasil paling jauh dari hasil terbaik
+\cite{motz2022}. Data pada penelitian tersebut berasal dari bidang manufaktur,
+bukan data harga.
 
-% [kartu F20, F15 hlm. 43]
-Nevergrad merupakan pustaka Python untuk optimasi tanpa gradien
-\cite{nevergrad2018}. Pustaka ini mendukung variabel kontinu, bilangan bulat,
-dan kategorikal. Nevergrad merupakan salah satu pustaka yang menyediakan
-Particle Swarm Optimization \cite{yang2020}.
-
-Keempat \textit{framework} tersebut memakai cara penulisan ruang pencarian
-yang berbeda. Karena itu, perbandingan metode optimasi hanya adil bila setiap
-metode diberi ruang pencarian, fungsi objektif, dan jumlah \textit{trial} yang
-sama. Cara penyamaan tersebut dibahas pada Bab III.
-
-\subsection{Grid Search dan Random Search}
+\subsection{Metode Optimasi Pembanding}
+\label{subsec:metodelain}
+% CEK: subbab ini dipangkas bila dosen memilih pembanding minimal (10c).
 % [kartu F1]
 Grid Search mencoba seluruh kombinasi dari daftar nilai yang sudah ditentukan
-untuk tiap parameter. Jumlah \textit{trial}-nya merupakan hasil kali banyaknya nilai
-pada tiap parameter, sehingga cepat membengkak ketika jumlah parameter
-bertambah \cite{bergstra2012}. Grid Search tetap dinilai andal bila parameter
-yang dicari hanya satu atau dua.
-
+untuk setiap \textit{hyperparameter}. Jumlah \textit{trial}-nya merupakan hasil
+kali banyaknya nilai pada setiap \textit{hyperparameter}, sehingga cepat
+membengkak ketika \textit{hyperparameter}-nya bertambah \cite{bergstra2012}.
 Random Search mencoba kombinasi yang diambil secara acak dari ruang pencarian.
-Dengan jumlah \textit{trial} yang sama, Random Search dapat menemukan model
-yang sama baik atau lebih baik daripada Grid Search dengan waktu komputasi
-lebih sedikit \cite{bergstra2012}. Alasannya, biasanya hanya sedikit \textit{hyperparameter} yang benar-benar
-berpengaruh, dan \textit{hyperparameter} yang berpengaruh itu berbeda
-antarkumpulan data.
+Dengan jumlah \textit{trial} yang sama, Random Search dapat menemukan model yang
+sama baik atau lebih baik daripada Grid Search, karena biasanya hanya sedikit
+\textit{hyperparameter} yang benar-benar berpengaruh \cite{bergstra2012}.
 Perbedaan keduanya ditunjukkan pada Gambar~\ref{fig:grid-random}.
 
 \begin{figure}[!htbp]
@@ -741,197 +784,70 @@ Perbedaan keduanya ditunjukkan pada Gambar~\ref{fig:grid-random}.
     dan Random Search \cite{bergstra2012}}
   \label{fig:grid-random}
 \end{figure}
-Pada Gambar~\ref{fig:grid-random}, titik \textit{trial} Grid Search tersusun dalam
-baris dan kolom, sehingga parameter yang penting hanya dicoba pada sedikit
-nilai. Dengan jumlah \textit{trial} yang sama, Random Search mencoba lebih banyak
-nilai yang berbeda untuk parameter yang penting.
 
-Bukti empiris tersebut berasal dari eksperimen pada jaringan saraf, bukan pada
-model boosting. Meskipun begitu, tinjauan Bischl dkk.\ juga menilai Random
-Search sebagai pembanding yang kuat. Tinjauan yang sama menyarankan Grid Search
-hanya untuk dua sampai tiga \textit{hyperparameter} \cite{bischl2023}.
-% [kartu F16] hlm. 7--8 (pembanding kuat), hlm. 24 (Grid 2--3 hyperparameter).
+Pada Gambar~\ref{fig:grid-random}, titik \textit{trial} Grid Search tersusun
+dalam baris dan kolom, sehingga \textit{hyperparameter} yang penting hanya
+dicoba pada sedikit nilai yang berulang. Dengan jumlah \textit{trial} yang
+sama, Random Search mencoba nilai yang berbeda pada setiap \textit{trial}.
 
-\subsection{Bayesian Optimization dengan TPE}
-\label{subsec:tpe}
-% [kartu F2]
-Bayesian Optimization mencari \textit{hyperparameter} secara bertahap.
-Hasil \textit{trial} sebelumnya dipakai untuk memilih \textit{trial} berikutnya
-\cite{bergstra2011}.
-
-Tree-structured Parzen Estimator atau TPE merupakan salah satu cara dalam
-Bayesian Optimization. TPE membagi \textit{trial} sebelumnya menjadi dua
-kelompok, yaitu kelompok dengan \textit{loss} kecil dan kelompok sisanya.
-Batas kedua kelompok ditentukan oleh kuantil $\gamma_{\text{TPE}}$. Sebaran
-nilai \textit{hyperparameter} pada kedua kelompok itu masing-masing disebut
-$\ell(\theta)$ dan $g(\theta)$. \textit{Trial} berikutnya dipilih dari
-konfigurasi yang rasionya paling kecil,
-\begin{equation}
-  \frac{g(\theta)}{\ell(\theta)} .
-  \label{eq:tpe}
-\end{equation}
-\begin{keterangan}
-  \item[$\theta$] satu konfigurasi \textit{hyperparameter},
-  \item[$\ell(\theta)$] sebaran konfigurasi yang menghasilkan
-    \textit{loss} di bawah kuantil $\gamma_{\text{TPE}}$,
-  \item[$g(\theta)$] sebaran konfigurasi yang menghasilkan
-    \textit{loss} sisanya,
-  \item[$\gamma_{\text{TPE}}$] kuantil yang memisahkan kedua kelompok.
-\end{keterangan}
-Pada penelitian yang sama, TPE juga lebih baik daripada Random
-Search pada tugas-tugas yang sulit.
-
-% [kartu F13] bagian 5--6, hlm. arXiv 7--9
-Penelitian lanjutan menunjukkan bahwa TPE menemukan konfigurasi terbaik pada
-tiga kumpulan data gambar dalam waktu yang jauh lebih singkat daripada Random
-Search \cite{bergstra2013}. Kelemahannya, TPE versi awal mengoptimasi setiap
-\textit{hyperparameter} secara terpisah, sehingga hubungan antarparameter
-tidak diperhitungkan \cite{bergstra2013}.
-
-% [kartu F7]
-TPE pada Optuna memakai versi multivariat bila tujuannya hanya satu. Dengan
-versi ini, beberapa \textit{hyperparameter} dimodelkan bersama. Pencarian
-diawali 10 \textit{trial} acak sebelum TPE mulai memilih \textit{trial}
-berikutnya \cite{optunadocs}. TPE juga tersedia di Hyperopt melalui fungsi
-\texttt{tpe.suggest}, dengan jumlah \textit{trial} acak awal yang diatur oleh
-parameter \texttt{n\_startup\_jobs} \cite{bergstra2015hyperopt}.
-% [kartu F14] hlm. 6
-
-% [kartu F18] hlm. 7, 11
-Bukti dari Bergstra dkk.\ berasal dari jaringan saraf dan data gambar. Untuk
-model boosting, Motz dkk.\ membandingkan beberapa metode optimasi pada model
-yang mencakup XGBoost dan LightGBM. TPE menjadi metode terbaik pada sekitar
-30\% kasus. TPE juga biasanya lebih unggul pada kumpulan data kecil dan pada
-algoritme \textit{gradient boosting}. Sebaliknya, pengaturan \textit{default}
-memberi hasil yang paling jauh dari hasil terbaik \cite{motz2022}. Data pada
-penelitian tersebut berasal dari bidang manufaktur, bukan data harga.
-
-\subsection{Bayesian Optimization dengan Gaussian Process}
+% [kartu F12] hlm. arXiv 2--4; [kartu F21]
 \label{subsec:gp}
-% [kartu F12] hlm. arXiv 2--4
-Bayesian Optimization membutuhkan dua komponen, yaitu model pengganti untuk
-fungsi objektif dan fungsi akuisisi (\textit{acquisition function}) untuk
-memilih \textit{trial} berikutnya \cite{snoek2012}. Pada pendekatan ini, model
-penggantinya berupa Gaussian Process (GP). GP memberi perkiraan nilai objektif
-$\mu(\theta)$ beserta ketidakpastiannya $\sigma(\theta)$ untuk setiap
-konfigurasi yang belum dicoba.
+Gaussian Process (GP) juga termasuk Bayesian Optimization. GP memberi perkiraan
+nilai objektif beserta ketidakpastiannya untuk setiap konfigurasi yang belum
+dicoba. Konfigurasi berikutnya dipilih dengan fungsi akuisisi, misalnya
+\textit{expected improvement} \cite{snoek2012}. Pada pustaka scikit-optimize,
+metode ini dijalankan melalui fungsi \texttt{gp\_minimize} \cite{skoptgpminimize}.
 
-Salah satu fungsi akuisisi merupakan \textit{expected improvement} (EI), yaitu
-besar perbaikan yang diharapkan terhadap nilai objektif terbaik sejauh ini
-\cite{snoek2012},
-\begin{equation}
-  a_{\text{EI}}(\theta) = \sigma(\theta)\left[z(\theta)\,\Phi\bigl(z(\theta)\bigr)
-  + \phi\bigl(z(\theta)\bigr)\right],
-  \qquad
-  z(\theta) = \frac{f_{\text{terbaik}} - \mu(\theta)}{\sigma(\theta)} .
-  \label{eq:ei}
-\end{equation}
-\begin{keterangan}
-  \item[$\mu(\theta)$] perkiraan nilai objektif dari GP,
-  \item[$\sigma(\theta)$] ketidakpastian perkiraan tersebut,
-  \item[$f_{\text{terbaik}}$] nilai objektif terkecil dari \textit{trial}
-    sebelumnya,
-  \item[$\Phi$, $\phi$] fungsi distribusi kumulatif dan fungsi kepadatan
-    distribusi normal baku.
-\end{keterangan}
-Nilai EI besar bila perkiraan objektifnya kecil atau ketidakpastiannya besar.
-Fungsi akuisisi lain antara lain \textit{probability of improvement} dan
-\textit{confidence bound} \cite{snoek2012}. Snoek dkk.\ memakai fungsi kernel
-Matérn 5/2, karena kernel \textit{squared exponential} dinilai terlalu halus
-untuk masalah optimasi yang nyata.
+% [kartu F4, F7]
+\textit{Covariance Matrix Adaptation Evolution Strategy} (CMA-ES) membangkitkan
+kandidat baru dari distribusi normal, lalu menyesuaikan bentuk distribusi
+tersebut berdasarkan arah perbaikan pada generasi sebelumnya \cite{hansen2001}.
+CMA-ES pada Optuna tidak dapat menangani \textit{hyperparameter} kategorikal
+\cite{optunadocs}.
 
-% [kartu F16] hlm. 9--10, 24
-Kinerja GP menurun bila jumlah \textit{hyperparameter} lebih dari sekitar
-sepuluh, dan biaya komputasinya naik secara kubik terhadap banyaknya
-\textit{trial} \cite{bischl2023}. Karena itu, GP disarankan untuk ruang
-pencarian dengan paling banyak sekitar sepuluh \textit{hyperparameter}.
-
-% [kartu F21] hlm. PDF 1--3
-Pada scikit-optimize, metode ini dijalankan melalui fungsi
-\texttt{gp\_minimize}. Secara bawaan, fungsi tersebut memakai GP dengan kernel
-Matérn dan mengawali pencarian dengan 10 titik acak. Fungsi akuisisi
-bawaannya merupakan \texttt{gp\_hedge}, yaitu memilih salah satu dari EI,
-\textit{probability of improvement}, dan \textit{lower confidence bound} pada
-setiap langkah, dengan peluang yang mengikuti hasil langkah sebelumnya
-\cite{skoptgpminimize}.
-
-\subsection{CMA-ES}
-% [kartu F4]
-Covariance Matrix Adaptation Evolution Strategy atau CMA-ES merupakan metode
-optimasi yang membangkitkan kandidat baru dari distribusi normal
-\cite{hansen2001}. Bentuk distribusi tersebut terus disesuaikan berdasarkan
-arah perbaikan pada beberapa generasi sebelumnya, sehingga pencarian makin
-terarah.
-
-% [kartu F7]
-CMA-ES pada Optuna tidak dapat menangani parameter kategorikal
-\cite{optunadocs}. Parameter seperti itu dipilih secara acak oleh
-\textit{random sampler}.
-
-\subsection{Genetic Algorithm dengan NSGA-II}
 % [kartu F5]
-NSGA-II merupakan algoritme genetika elitis yang memakai tiga komponen utama,
-yaitu \textit{fast nondominated sorting} untuk mengurutkan solusi,
-\textit{crowding distance} untuk menjaga keberagaman solusi, dan mekanisme
-elitisme yang menggabungkan populasi induk dengan populasi anak
-\cite{deb2002}.
+NSGA-II merupakan algoritme genetika yang selalu menyimpan solusi terbaik dari
+populasi induk dan populasi anak \cite{deb2002}. Algoritme tersebut dirancang
+untuk masalah dengan banyak tujuan, tetapi pada penelitian ini dipakai untuk
+satu tujuan, yaitu nilai kesalahan pada data validasi.
 
-NSGA-II sebenarnya dirancang untuk masalah dengan banyak tujuan (objektif).
-Penelitian ini hanya memakai satu tujuan, yaitu nilai kesalahan pada data
-validasi. Dengan satu tujuan, cara NSGA-II mengurutkan solusi sama saja dengan
-mengurutkan nilai kesalahan tersebut. Akibatnya, NSGA-II bekerja seperti
-algoritme genetika biasa yang selalu menyimpan solusi terbaik. Pemakaian untuk
-satu tujuan ini merupakan pilihan penelitian ini, bukan anjuran dokumentasi
-Optuna \cite{optunadocs}.
-
-\subsection{Particle Swarm Optimization}
+% [kartu F11, F22]
 \label{subsec:pso}
-% [kartu F11] hlm. 1944--1946
-Particle Swarm Optimization (PSO) merupakan metode optimasi yang berasal dari
-simulasi perilaku sosial suatu kelompok \cite{kennedy1995}. Setiap partikel
-mewakili satu konfigurasi. Setiap partikel mengingat posisi terbaiknya sendiri
-($p_{\text{best}}$) dan mengetahui posisi terbaik seluruh kelompok
-($g_{\text{best}}$). Pada versi aslinya, kecepatan partikel diperbarui dengan
-\begin{equation}
-  v \leftarrow v + 2\,r_1\,(p_{\text{best}} - x) + 2\,r_2\,(g_{\text{best}} - x) .
-  \label{eq:pso}
-\end{equation}
-\begin{keterangan}
-  \item[$x$] posisi partikel saat ini, yaitu satu konfigurasi,
-  \item[$v$] kecepatan partikel,
-  \item[$r_1$, $r_2$] bilangan acak,
-  \item[$p_{\text{best}}$] posisi terbaik partikel itu sejauh ini,
-  \item[$g_{\text{best}}$] posisi terbaik seluruh kelompok sejauh ini.
-\end{keterangan}
-Partikel lalu berpindah sesuai kecepatannya. Kennedy dan Eberhart mencatat
-bahwa versi tanpa kecepatan sebelumnya tidak efektif untuk menemukan optimum
-global \cite{kennedy1995}.
+Particle Swarm Optimization (PSO) berasal dari simulasi perilaku sosial suatu
+kelompok \cite{kennedy1995}. Setiap partikel mewakili satu konfigurasi dan
+bergerak menuju posisi terbaiknya sendiri serta posisi terbaik seluruh
+kelompok. Pada pustaka Nevergrad, setiap partikel juga memiliki inersia
+\cite{nevergradoptimizers}.
 
-% [kartu F15] 5.2.4, hlm. arXiv 39
-Yang dan Shami merekomendasikan PSO untuk model berbasis pohon, termasuk
-XGBoost, karena PSO dapat dijalankan secara paralel \cite{yang2020}.
-Rekomendasi tersebut tidak diuji pada XGBoost di dalam paper itu, sehingga
-kinerja PSO tetap perlu diuji pada penelitian ini.
-
-% [kartu F22] hlm. PDF 10, 23. Rumus dengan inersia tidak ditulis karena
-% sumbernya (Zambrano-Bigiarini dkk., 2013) belum dibaca.
-Pada Nevergrad, PSO dijalankan melalui \texttt{ConfiguredPSO}. Implementasinya
-sebagian mengikuti \textit{Standard} PSO 2011, dan setiap partikel memiliki
-inersia. Nilai bawaannya berupa bobot inersia sekitar 0,721, serta koefisien
-tarikan ke $p_{\text{best}}$ dan ke $g_{\text{best}}$ masing-masing sekitar
-1,193 \cite{nevergradoptimizers}.
+\subsection{\textit{Framework} Optimasi}
+\label{subsec:framework}
+% [kartu F3, F7, F14, F19, F20, F16]
+\textit{Framework} optimasi merupakan pustaka perangkat lunak yang menyediakan
+satu atau beberapa metode optimasi. Penelitian ini memakai empat
+\textit{framework}. Optuna menyediakan Grid Search, Random Search, TPE,
+CMA-ES, dan NSGA-II, dan ruang pencariannya ditulis langsung di dalam program
+\cite{akiba2019,optunadocs}. Hyperopt menyediakan Random Search,
+\textit{simulated annealing}, dan TPE \cite{bergstra2015hyperopt}.
+Scikit-optimize menjalankan Bayesian Optimization dengan GP
+\cite{skopt2024,bischl2023}. Nevergrad merupakan pustaka optimasi tanpa gradien
+yang menyediakan PSO \cite{nevergrad2018}. Keempat \textit{framework} tersebut
+memakai cara penulisan ruang pencarian yang berbeda. Karena itu, perbandingan
+metode optimasi hanya adil bila setiap metode diberi ruang pencarian, fungsi
+objektif, dan jumlah \textit{trial} yang sama.
 
 
 \section{Validasi Deret Waktu dan Kebocoran Data}
 \label{sec:validasi}
-% [kartu G4]
+% [kartu G4, G5]
 Validasi silang biasa mengacak data, sehingga urutan waktunya rusak
-\cite{cerqueira2020}. Pada data deret waktu, data latih dan data validasi
-harus tetap berurutan. Salah satu caranya merupakan \textit{prequential in
-blocks}, yaitu model dilatih pada data awal, lalu diuji pada bagian data berikutnya. Data latihnya terus bertambah pada setiap putaran. Penelitian ini
-menyebut cara tersebut validasi \textit{walk-forward}. Titik asal merupakan batas
-antara data latih dan data uji. Perbedaan cara tersebut dengan evaluasi yang
-memakai satu titik asal ditunjukkan pada Gambar~\ref{fig:asal}.
+\cite{cerqueira2020}. Pada data deret waktu, data latih harus selalu berada
+sebelum data validasi. Salah satu caranya merupakan \textit{prequential in
+blocks}, yaitu model dilatih pada data awal, lalu diuji pada bagian data
+berikutnya, dan data latihnya terus bertambah pada setiap putaran. Penelitian
+ini menyebut cara tersebut validasi \textit{walk-forward}. Titik asal merupakan
+batas antara data latih dan data uji pada satu putaran. Perbedaan evaluasi
+dengan satu titik asal dan beberapa titik asal ditunjukkan pada
+Gambar~\ref{fig:asal}.
 
 \begin{figure}[!htbp]
   \centering
@@ -944,62 +860,84 @@ memakai satu titik asal ditunjukkan pada Gambar~\ref{fig:asal}.
 Pada Gambar~\ref{fig:asal}, evaluasi dengan satu titik asal hanya
 menghasilkan satu periode uji. Pada evaluasi dengan beberapa titik asal, data
 latih bertambah pada setiap putaran, dan periode uji bergeser ke data
-berikutnya. Dengan cara itu, akurasi dinilai pada beberapa periode, bukan
-hanya pada satu periode.
+berikutnya. Evaluasi yang hanya memakai satu periode uji rentan terhadap
+kejadian unik pada periode tersebut, dan urutan akurasi antarmetode dapat
+berubah ketika periode ujinya diganti \cite{tashman2000}. Karena itu,
+penelitian ini memakai beberapa \textit{fold} validasi di dalam data latih.
 
-% [kartu G5]
-Evaluasi yang hanya memakai satu titik awal atau satu periode uji rentan
-terhadap kejadian unik pada periode tersebut. Akurasi
-relatif antarmetode juga dapat berubah ketika periode ujinya diganti
-\cite{tashman2000}. Temuan tersebut menjadi dasar penggunaan validasi
-\textit{walk-forward} dengan beberapa \textit{fold} pada penelitian ini.
-
+% [kartu J4] hlm. 104--105, 107
 Kebocoran data merupakan masuknya informasi dari data uji ke dalam proses
 pelatihan. Kebocoran dapat membuat model terlihat mampu memprediksi, padahal
-fitur yang dipakai sebenarnya tidak berguna \cite{lopezdeprado2018}. Salah
-satu bentuknya terjadi ketika normalisasi dilakukan pada seluruh data sebelum
-data dibagi, sehingga informasi dari data uji ikut masuk ke data latih
-\cite{rodrigues2025}.
+fiturnya sebenarnya tidak berguna \cite{lopezdeprado2018}. Salah satu
+bentuknya terjadi pada batas antara data latih dan data uji. Target pada
+horizon $h$ dihitung dari harga $h$ menit ke depan. Karena itu, target baris
+latih yang berada dekat batas dapat memakai harga yang sudah berada di dalam
+periode uji. Baris seperti itu perlu dibuang sebelum pelatihan, dan tindakan
+tersebut disebut \textit{purging} \cite{lopezdeprado2018}. Pada penelitian ini,
+satu baris latih pada waktu $t$ hanya dipakai bila
+\begin{equation}
+  t + h < t_u .
+  \label{eq:purging}
+\end{equation}
+\begin{keterangan}
+  \item[$t$] waktu baris latih,
+  \item[$h$] horizon prediksi,
+  \item[$t_u$] waktu awal data uji.
+\end{keterangan}
+Ilustrasi \textit{purging} ditunjukkan pada Gambar~\ref{fig:purging}.
 
-Bentuk kebocoran lain terjadi pada batas antara data latih dan data uji. Target
-pada horizon $h$ dihitung dari harga $h$ menit ke depan, sehingga target bagi
-data latih pada $h$ menit terakhir memakai harga yang sudah berada di dalam periode
-uji. Potongan tersebut perlu dibuang sebelum pelatihan. Tindakan itu disebut
-\textit{purging}, yaitu membuang data latih yang targetnya tumpang tindih
-waktunya dengan target pada data uji \cite{lopezdeprado2018}.
-% [kartu J4] hlm. 105 (definisi purging dan embargo), hlm. 107 (embargo
-% hanya untuk data latih sesudah data uji).
-Selain \textit{purging}, terdapat \textit{embargo}, yaitu membuang data latih
-yang letaknya tepat sesudah data uji. \textit{Embargo} hanya diperlukan untuk
-data latih yang berada sesudah data uji, bukan sebelumnya. Pada penelitian
-ini, data latih selalu berada sebelum data uji, sehingga \textit{embargo}
-tidak dipakai.
+\begin{figure}[!htbp]
+  \centering
+  \gambartikz{assets/tikz-v3/g2-purging}
+  \caption[\textit{Purging} pada Data Latih]{\textit{Purging} pada Data Latih
+    \cite{lopezdeprado2018}}
+  \label{fig:purging}
+\end{figure}
+
+Pada Gambar~\ref{fig:purging}, setiap garis menunjukkan rentang label satu
+baris latih, yaitu dari waktu fitur $t$ sampai waktu target $t+h$. Empat baris
+pertama berakhir sebelum $t_u$, sehingga tetap dipakai. Dua baris terakhir
+melewati $t_u$, sehingga dibuang. Selain \textit{purging}, terdapat
+\textit{embargo}, yaitu membuang data latih yang letaknya tepat sesudah data
+uji. \textit{Embargo} hanya diperlukan untuk data latih yang berada sesudah
+data uji \cite{lopezdeprado2018}. Pada penelitian ini, data latih selalu
+berada sebelum data uji, sehingga \textit{embargo} tidak dipakai.
 
 
 \section{Pengukuran Nilai Error}
+\label{sec:error}
+% [kartu I5]
 Kinerja prediksi diukur dengan membandingkan harga prediksi terhadap harga
-sebenarnya pada data uji. Galat prediksi pada waktu $t$ merupakan
-$e_t = P_{t+h} - \hat{P}_{t+h}$, dengan $n$ menyatakan banyaknya data uji
-\cite{hyndman2006}. Galat tersebut ditunjukkan pada Gambar~\ref{fig:galat}.
+sebenarnya pada data uji. Galat prediksi pada data uji ke-$t$ merupakan
+selisih harga sebenarnya dan harga prediksi \cite{hyndman2006},
+\begin{equation}
+  e_t = P_{t+h} - \hat{P}_{t+h} .
+  \label{eq:galat}
+\end{equation}
+\begin{keterangan}
+  \item[$e_t$] galat prediksi pada data uji ke-$t$,
+  \item[$P_{t+h}$] harga sebenarnya pada waktu $t+h$,
+  \item[$\hat{P}_{t+h}$] harga hasil prediksi pada waktu $t+h$.
+\end{keterangan}
+Galat tersebut ditunjukkan pada Gambar~\ref{fig:galat}.
 
 \begin{figure}[!htbp]
   \centering
   \gambartikz{assets/tikz-v3/g2-galat}
-  \caption{Galat Prediksi pada Setiap Waktu}
+  \caption{Galat Prediksi pada Setiap Waktu \cite{hyndman2006}}
   \label{fig:galat}
 \end{figure}
 
-Pada gambar tersebut, galat $e_t$ merupakan jarak antara
-harga sebenarnya dan harga prediksi pada setiap waktu. Galat dapat bernilai
-positif atau negatif, tergantung apakah prediksi berada di bawah atau di atas
-harga sebenarnya. Metrik pada subbab berikut dihitung dari kumpulan galat
-tersebut.
+Pada Gambar~\ref{fig:galat}, galat $e_t$ merupakan jarak antara harga
+sebenarnya dan harga prediksi pada setiap waktu. Galat dapat bernilai positif
+atau negatif, tergantung apakah prediksi berada di bawah atau di atas harga
+sebenarnya. Metrik pada subbab berikut dihitung dari kumpulan galat tersebut,
+dengan $n$ menyatakan banyaknya data uji.
 
-\subsection{Mean Absolute Error}
+\subsection{\textit{Mean Absolute Error}}
 \label{subsec:mae}
-% [kartu I5, I4, I2]
-\textit{Mean absolute error} atau MAE merupakan rata-rata nilai mutlak galat
-prediksi,
+% [kartu I5, I4, I2, I3]
+MAE merupakan rata-rata nilai mutlak galat prediksi,
 \begin{equation}
   \text{MAE} = \frac{1}{n}\sum_{t=1}^{n} \lvert e_t \rvert .
   \label{eq:mae}
@@ -1009,39 +947,35 @@ prediksi,
   \item[$n$] banyaknya data uji.
 \end{keterangan}
 Satuan MAE sama dengan satuan variabel yang diukur \cite{willmott2005},
-sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan.
-MAE juga lebih \textit{robust} terhadap pencilan dibandingkan ukuran yang
-berbasis kuadrat \cite{hodson2022}.
-% [kartu I5, I6]
+sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan. MAE
+juga lebih \textit{robust} terhadap pencilan dibandingkan ukuran yang berbasis
+kuadrat \cite{hodson2022}. Prediksi yang meminimalkan \textit{loss} absolut
+merupakan median, dan ukuran galat sebaiknya ditetapkan sejak awal serta
+selaras dengan tugas prediksinya \cite{gneiting2011}. Karena itu, MAE dipakai
+pada optimasi \textit{hyperparameter} maupun pada evaluasi.
+
+% [kartu I5] bagian 2.4 hlm. 684 (RelMAE)
 Karena nilai MAE bergantung pada skala harga, penelitian ini juga memakai
-ukuran relatif terhadap Naive. Ukuran tersebut merupakan turunan dari
-\textit{relative MAE} \cite{hyndman2006},
+ukuran relatif terhadap \textit{naive forecast}. Ukuran tersebut merupakan
+turunan dari \textit{relative MAE} \cite{hyndman2006},
 \begin{equation}
-  \text{MAE vs Naive} =
-  \left(\frac{\text{MAE}_{\text{model}}}{\text{MAE}_{\text{Naive}}} - 1\right)
+  \text{MAE vs naive} =
+  \left(\frac{\text{MAE}_{\text{model}}}{\text{MAE}_{\text{naive}}} - 1\right)
   \times 100\% .
   \label{eq:maenaive}
 \end{equation}
 \begin{keterangan}
   \item[$\text{MAE}_{\text{model}}$] MAE prediksi model,
-  \item[$\text{MAE}_{\text{Naive}}$] MAE prediksi Naive sebagai
-    pembanding.
+  \item[$\text{MAE}_{\text{naive}}$] MAE prediksi \textit{naive forecast}.
 \end{keterangan}
-Nilai negatif berarti prediksi model lebih akurat daripada Naive,
-sedangkan nilai positif berarti sebaliknya. Nama MAE vs Naive dibuat sendiri dalam penelitian ini, bukan istilah dari sumber rujukan.
+Nilai negatif berarti prediksi model lebih akurat daripada \textit{naive
+forecast}, sedangkan nilai positif berarti sebaliknya. Nama MAE vs naive dibuat
+sendiri dalam penelitian ini, bukan istilah dari sumber rujukan.
 
-% [kartu I3] hlm. 746, 748
-MAE juga dipakai sebagai fungsi objektif saat optimasi \textit{hyperparameter}.
-Prediksi yang meminimalkan \textit{loss} absolut merupakan median, sedangkan
-yang meminimalkan \textit{loss} kuadrat merupakan rata-rata
-\cite{gneiting2011}. Ukuran galat sebaiknya ditetapkan sejak awal dan selaras
-dengan tugas prediksinya \cite{gneiting2011}. Karena itu, optimasi dan
-evaluasi pada penelitian ini sama-sama memakai MAE.
-
-\subsection{Root Mean Square Error}
+\subsection{\textit{Root Mean Square Error}}
+\label{subsec:rmse}
 % [kartu I5, I1, I4]
-\textit{Root mean square error} atau RMSE merupakan akar dari rata-rata kuadrat
-galat prediksi,
+RMSE merupakan akar dari rata-rata kuadrat galat prediksi,
 \begin{equation}
   \text{RMSE} = \sqrt{\frac{1}{n}\sum_{t=1}^{n} e_t^2 } .
   \label{eq:rmse}
@@ -1053,12 +987,14 @@ galat prediksi,
 Karena galat dikuadratkan lebih dahulu, RMSE memberi bobot yang lebih besar
 pada galat berukuran besar dan lebih sensitif terhadap pencilan
 \cite{chai2014}. Nilai RMSE selalu lebih besar atau sama dengan MAE
-\cite{willmott2005}. Kedua metrik sebaiknya dipakai bersama, karena satu metrik saja belum cukup menggambarkan sebaran galat \cite{chai2014}.
+\cite{willmott2005}. Kedua metrik sebaiknya dipakai bersama, karena satu
+metrik saja belum cukup menggambarkan sebaran galat \cite{chai2014}.
 
-\subsection{Mean Absolute Percentage Error}
+\subsection{\textit{Mean Absolute Percentage Error}}
+\label{subsec:mape}
 % [kartu I6, I5]
-\textit{Mean absolute percentage error} atau MAPE merupakan rata-rata galat
-mutlak yang dinyatakan dalam persen terhadap nilai sebenarnya,
+MAPE merupakan rata-rata galat mutlak yang dinyatakan dalam persen terhadap
+nilai sebenarnya,
 \begin{equation}
   \text{MAPE} = \frac{100\%}{n}\sum_{t=1}^{n}
   \left\lvert \frac{e_t}{P_{t+h}} \right\rvert .
@@ -1072,35 +1008,36 @@ mutlak yang dinyatakan dalam persen terhadap nilai sebenarnya,
 MAPE bebas skala dan mudah ditafsirkan \cite{kim2016}. Kelemahannya muncul
 ketika nilai sebenarnya bernilai nol atau mendekati nol, karena nilai MAPE
 menjadi sangat besar atau tidak terdefinisi \cite{hyndman2006}. Kelemahan
-tersebut tidak menjadi masalah pada penelitian ini, karena harga BTC/IDR tidak
-pernah mendekati nol.
-
-\subsection{Akurasi Arah}
-Akurasi arah mengukur persentase tanda perubahan harga yang tertebak dengan
-benar,
-\begin{equation}
-  \text{Akurasi arah} = \frac{100\%}{n}\sum_{t=1}^{n} c_t .
-  \label{eq:arah}
-\end{equation}
-\begin{keterangan}
-  \item[$c_t$] penanda arah pada data uji ke-$t$, bernilai 1 bila tanda
-    $\hat{P}_{t+h} - P_t$ sama dengan tanda $P_{t+h} - P_t$, dan bernilai 0
-    bila berbeda,
-  \item[$n$] banyaknya data uji yang harganya berubah, yaitu
-    $P_{t+h} \neq P_t$.
-\end{keterangan}
-Ukuran ini mengikuti definisi akurasi arah sebagai proporsi arah perubahan
-yang tertebak benar \cite{pesaran1992}.
-Ukuran ini dipakai sebagai metrik pendukung saja, karena prediksi dapat menebak
-arah dengan benar tetapi tetap meleset jauh dalam besaran. Akurasi arah sudah
-dipakai pada penelitian prediksi Bitcoin jangka pendek
-\cite{jaquart2021}.
+tersebut tidak menjadi masalah pada penelitian ini, karena harga BTC/IDR jauh
+dari nol.
 
 
-\section{Research Gap Penelitian}
+\section{Diagram Alir}
+\label{sec:diagramalir}
+% Panduan Bab II: subbab dan tabel simbol ISO 5807:1985 sebagai rujukan
+% diagram alir di Bab III.
+Diagram alir merupakan gambar yang menunjukkan urutan langkah suatu proses
+dengan simbol dan garis alir. Simbol diagram alir dibakukan dalam standar ISO
+5807:1985 \cite{iso5807}. Diagram alir pada Bab~III memakai simbol yang
+disajikan pada Tabel~\ref{tab:simbol}.
+
+\begin{table}[htbp]
+  \caption{Simbol Diagram Alir ISO 5807:1985 \cite{iso5807}}
+  \label{tab:simbol}
+  \centering
+  \input{assets/tikz-v3/t2-simbol-iso}
+\end{table}
+
+Berdasarkan Tabel~\ref{tab:simbol}, setiap simbol memiliki arti tertentu.
+Proses terdefinisi dipakai bila langkah rincinya digambar pada diagram lain,
+sedangkan penghubung dipakai untuk menyambung diagram yang terbagi menjadi
+dua kolom.
+
+
+\section{\textit{Research Gap} dan Kerangka Pemikiran}
 \label{sec:gap}
-Tabel~\ref{tab:gap} merangkum apa yang sudah dan belum dilakukan oleh
-penelitian terdahulu yang paling dekat dengan penelitian ini.
+Posisi penelitian ini terhadap penelitian terdahulu yang paling dekat dirangkum
+pada Tabel~\ref{tab:gap}.
 
 \begin{table}[htbp]
   \caption{\textit{Checklist} Posisi Penelitian terhadap Penelitian Terdahulu}
@@ -1109,59 +1046,54 @@ penelitian terdahulu yang paling dekat dengan penelitian ini.
   \begingroup
   \setstretch{1}\footnotesize
   \setlength{\tabcolsep}{4pt}\hyphenpenalty=50\exhyphenpenalty=50
-  \begin{tabular}{|>{\raggedright\arraybackslash}p{0.21\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.33\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.33\textwidth}|}
+  \begin{tabular}{|>{\centering\arraybackslash}p{0.04\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.19\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.31\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.31\textwidth}|}
     \hline
-    \textbf{Penelitian} & \textbf{Sudah dilakukan} & \textbf{Belum dilakukan} \\
+    \textbf{No} & \textbf{Penelitian} & \textbf{Sudah dilakukan} &
+    \textbf{Belum dilakukan} \\
     \hline
-    Rodrigues \& Machado \cite{rodrigues2025} &
-    Harga per menit, XGBoost dan LightGBM, horizon pendek &
-    \textit{Tuning} boosting, CatBoost dan AdaBoost, pembanding naive,
-    normalisasi setelah data dibagi \\
+    1 & Rodrigues dan Machado \cite{rodrigues2025} &
+    Prediksi harga kripto per menit, XGBoost dan LightGBM, horizon pendek &
+    Optimasi model boosting, pembanding naive, normalisasi sesudah data
+    dibagi \\
     \hline
-    Wei dkk. \cite{wei2023} &
-    XGBoost dan LightGBM untuk Bitcoin, uji MDM, MCS, dan SPA &
-    Data \textit{intraday}, pembanding naive harga, target nilai harga \\
+    2 & Araichi dan Saket \cite{araichi2026} &
+    Prediksi harga Bitcoin dengan XGBoost yang dioptimasi, pembanding
+    \textit{random walk} &
+    Data per menit, optimasi dengan TPE \\
     \hline
-    Bouteska dkk. \cite{bouteska2024} &
-    AdaBoost dan LightGBM untuk Bitcoin, Grid Search &
-    Data \textit{intraday}, pembanding naive harga, XGBoost dan CatBoost \\
+    3 & Liu dkk.\ \cite{liu2023ribaf} &
+    XGBoost untuk banyak kripto dengan pemilihan \textit{hyperparameter} &
+    Data per menit, target harga, pembanding naive \\
     \hline
-    Akyildirim dkk. \cite{akyildirim2023} &
-    Data \textit{intraday}, tiga rasio \textit{split} &
-    Target nilai harga, pasar spot, pembanding naive harga \\
-    \hline
-    Puoti dkk. \cite{puoti2024} &
+    4 & Puoti dkk.\ \cite{puoti2024} &
     Pembanding naive untuk harga kripto &
-    Data \textit{intraday}, \textit{tuning} \textit{hyperparameter} \\
+    Data per menit, optimasi \textit{hyperparameter} \\
+    \hline
+    5 & Akyildirim dkk.\ \cite{akyildirim2023} &
+    Data Bitcoin per menit dengan XGBoost &
+    Target nilai harga, pasar spot, pembanding naive harga \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:gap}, belum ada penelitian yang dibaca yang sekaligus memenuhi lima hal berikut. Pertama, memprediksi nilai harga Bitcoin, bukan
-arah pergerakannya, pada data per menit dengan beberapa horizon. Kedua,
-membandingkan keempat model boosting, yaitu XGBoost, LightGBM, CatBoost, dan
-AdaBoost, yang seluruhnya disetel \textit{hyperparameter}-nya. Ketiga,
-membandingkan banyak metode optimasi \textit{hyperparameter} dari beberapa
-\textit{framework} sekaligus, termasuk terhadap pengaturan \textit{default}.
-Keempat, memakai metode naive pada harga sebagai pembanding. Kelima,
-memakai data harga BTC/IDR yang dikumpulkan langsung dari API publik
-Indodax.
-
-Kontribusi penelitian ini dari sisi Informatika terletak pada rancangan
-eksperimennya, bukan pada teori keuangan. Rancangan tersebut membandingkan
-model dan metode optimasi secara setara, yaitu dengan jumlah \textit{trial}
-yang hampir sama, validasi \textit{walk-forward} di dalam data latih, serta penanganan
-kebocoran data. Setiap metode optimasi diberi ruang pencarian dan fungsi
-objektif yang sama, walaupun berasal dari \textit{framework} yang berbeda.
-Hasilnya dinilai terhadap Naive dengan MAE vs Naive, sehingga besar perbaikan
-atau penurunan akurasi dapat dibaca langsung. Hasil \textit{tuning} juga
-dibandingkan dengan pengaturan \textit{default}.
+Berdasarkan Tabel~\ref{tab:gap}, belum ditemukan penelitian yang sekaligus
+memenuhi empat hal berikut. Pertama, memprediksi nilai harga Bitcoin, bukan
+arahnya, pada data per menit dengan beberapa \textit{time frame} dan horizon.
+Kedua, mengoptimasi \textit{hyperparameter} XGBoost dengan TPE. Ketiga,
+memakai \textit{naive forecast} sebagai pembanding pada data per menit.
+Keempat, memakai data harga BTC/IDR yang dikumpulkan langsung dari API publik
+Indodax. Kontribusi penelitian ini dari sisi Informatika terletak pada
+rancangan eksperimennya, bukan pada teori keuangan. Rancangan tersebut
+mencakup pembagian data berurutan waktu dengan \textit{purging}, validasi
+\textit{walk-forward}, dan perbandingan dengan pembanding pada data uji yang
+sama.
 
 Seluruh uraian pada bab ini dirangkum dalam kerangka pemikiran pada
-Gambar~\ref{fig:kerangka}, mulai dari masalah sampai keluaran yang diharapkan.
+Gambar~\ref{fig:kerangka}.
 
 \begin{figure}[!htbp]
   \centering
@@ -1170,27 +1102,32 @@ Gambar~\ref{fig:kerangka}, mulai dari masalah sampai keluaran yang diharapkan.
   \label{fig:kerangka}
 \end{figure}
 
-Kerangka pemikiran tersebut terdiri atas lima lajur yang dibaca dari atas ke bawah. Lajur pertama merupakan masalah.
-Harga BTC/IDR jangka pendek sulit diprediksi, dan Naive sulit dikalahkan,
-seperti dibahas pada Subbab~\ref{sec:terdahulu} dan Subbab~\ref{subsec:naive}.
+Kerangka pemikiran pada Gambar~\ref{fig:kerangka} terdiri atas empat lajur
+yang dibaca dari atas ke bawah.
 
-Lajur kedua merupakan celah penelitian. Penelitian pada data per menit
-umumnya memprediksi arah harga, atau memakai model boosting dengan pengaturan
-\textit{default} tanpa pembanding naive.
-Rinciannya dimuat pada Tabel~\ref{tab:gap}.
+Lajur pertama merupakan masalah. Harga BTC/IDR berfluktuasi besar dalam waktu
+singkat, sedangkan \textit{trader} jangka pendek membutuhkan perkiraan harga
+beberapa menit ke depan. Di sisi lain, \textit{naive forecast} sulit
+dikalahkan, XGBoost dengan pengaturan \textit{default} lebih lemah daripada
+yang dioptimasi, dan TPE belum diuji pada harga kripto per menit, seperti
+dibahas pada Subbab~\ref{sec:terdahulu} dan Subbab~\ref{subsec:naive}.
 
-Lajur ketiga merupakan pendekatan yang dipakai untuk menjawab rumusan masalah
-pertama dan kedua. Keempat model boosting dibangun pada \textit{candle}
-BTC/IDR dengan \textit{time frame} 1 dan 5 menit dan beberapa horizon
-prediksi. Model tersebut lalu dioptimasi dengan tujuh metode optimasi dari
-empat \textit{framework}, dan diuji dengan panjang data latih yang berbeda.
+Lajur kedua merupakan pendekatan untuk menjawab rumusan masalah pertama dan
+kedua. Rumusan masalah pertama dijawab dengan menerapkan XGBoost yang
+dioptimasi dengan TPE pada data \textit{candle} 1 menit dan 5 menit dari API
+publik Indodax. Selama optimasi, model dinilai dengan validasi
+\textit{walk-forward}, dan data latih dibersihkan dengan \textit{purging}.
+Rumusan masalah kedua dijawab dengan menerapkan model tersebut pada sembilan
+kombinasi \textit{time frame} dan horizon, lalu memilih kombinasi dengan MAE
+validasi paling kecil terhadap \textit{naive forecast}.
 
-Lajur keempat merupakan evaluasi yang dipakai untuk menjawab rumusan masalah
-ketiga. Prediksi setiap model diukur dengan MAE, RMSE, MAPE, dan akurasi arah.
-Selisihnya terhadap Naive dinyatakan dengan MAE vs Naive pada
-Persamaan~\eqref{eq:maenaive}.
+Lajur ketiga merupakan evaluasi untuk menjawab rumusan masalah ketiga. Pada
+kombinasi terpilih, XGBoost dengan TPE dibandingkan dengan \textit{naive
+forecast}, pengaturan \textit{default}, metode optimasi lain, dan model
+boosting lain. Semua model diukur dengan MAE, RMSE, dan MAPE pada data uji
+yang sama.
 
-Lajur kelima merupakan keluaran yang diharapkan, yaitu jawaban atas ketiga
-rumusan masalah. Keluaran tersebut berupa cara membangun XGBoost dengan TPE,
-pengaruh TPE terhadap akurasinya, dan performa XGBoost dibandingkan dengan
-Naive dan model lain.
+Lajur keempat merupakan hasil yang diharapkan, yaitu \textit{time frame} dan
+horizon yang memberi prediksi XGBoost dengan TPE paling unggul, serta besar
+keunggulan atau kekalahannya terhadap \textit{naive forecast} dan pembanding
+lain.
