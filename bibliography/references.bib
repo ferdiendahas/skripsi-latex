@@ -349,6 +349,27 @@
 % Versi 1.9 sesuai scikit-learn 1.9 yang terpasang di lingkungan eksperimen
 % (`context/hasil_eksperimen_v3.0.md`, bagian lingkungan). URL berversi dicek
 % 4 Nov 2026; isi halaman dibaca 1 Nov 2026 pada kartu E10.
+% Dokumentasi XGBoost (kartu E12). Deskripsi reg:absoluteerror berbeda
+% antara versi 2.0.3 dan 3.4.2.
+% CEK: versi mengikuti `pip show xgboost` di venv prediksi_btc; ganti release_3.4.0 dan "3.4.2" bila berbeda (pola /en/release_X.Y.0/).
+@online{xgboostparams,
+  author       = {{xgboost developers}},
+  title        = {{XGBoost} Parameters},
+  organization = {{XGBoost} 3.4.2 Documentation},
+  url          = {https://xgboost.readthedocs.io/en/release_3.4.0/parameter.html},
+  urldate      = {2026-12-06},
+  year         = {2026}
+}
+
+@online{xgboostpyapi,
+  author       = {{xgboost developers}},
+  title        = {Python {API} Reference},
+  organization = {{XGBoost} 3.4.2 Documentation},
+  url          = {https://xgboost.readthedocs.io/en/release_3.4.0/python/python_api.html},
+  urldate      = {2026-12-06},
+  year         = {2026}
+}
+
 @online{sklearnadaboost,
   author       = {{scikit-learn developers}},
   title        = {{sklearn.ensemble.AdaBoostRegressor}},
@@ -666,6 +687,20 @@
   doi     = {10.1016/j.ijforecast.2015.12.003}
 }
 
+% Pengganti hyndman2014fpp (kartu J8, 6 Des 2026). Buku daring tanpa nomor
+% halaman; lokasi klaim ditulis dengan nomor subbab di kartu.
+@book{hyndman2021fpp3,
+  author    = {Hyndman, Rob J. and Athanasopoulos, George},
+  title     = {Forecasting: Principles and Practice},
+  edition   = {3},
+  publisher = {OTexts},
+  location  = {Melbourne, Australia},
+  year      = {2021},
+  url       = {https://otexts.com/fpp3/},
+  urldate   = {2026-12-06}
+}
+
+% hyndman2014fpp dipertahankan sampai Bab II memakai hyndman2021fpp3.
 % CEK: cocokkan url hyndman2014fpp dengan alamat PDF yang diunduh Ferdi.
 @misc{hyndman2014fpp,
   author       = {Hyndman, Rob J.},
