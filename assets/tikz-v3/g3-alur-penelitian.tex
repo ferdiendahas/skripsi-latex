@@ -11,7 +11,7 @@
       minimum height=6.5mm,align=center},
     proses/.style={draw,rectangle,text width=52mm,align=center,inner sep=2pt,
       minimum height=9mm},
-    terdefinisi/.style={proses,
+    terdefinisi/.style={proses,text width=46mm,minimum width=56mm,
       append after command={
         ([xshift=1.6mm]\tikzlastnode.north west) edge[-]
         ([xshift=1.6mm]\tikzlastnode.south west)
@@ -20,8 +20,10 @@
     data/.style={draw,trapezium,trapezium left angle=72,trapezium right angle=108,
       trapezium stretches body,text width=36mm,align=center,inner sep=1.5pt,
       minimum height=6.5mm},
-    simpan/.style={draw,cylinder,shape border rotate=90,aspect=0.18,
-      minimum width=22mm,minimum height=10mm,align=center,inner sep=1pt},
+    % ISO 5807: penyimpanan akses langsung digambar silinder rebah
+    % (kartu L1, v3.12).
+    simpan/.style={draw,cylinder,shape border rotate=0,aspect=0.35,
+      minimum width=10mm,minimum height=30mm,align=center,inner sep=1pt},
     putusan/.style={draw,diamond,aspect=3.2,align=center,inner sep=0pt,
       text width=30mm,font=\scriptsize},
     hubung/.style={draw,circle,minimum size=6mm,inner sep=0pt},

@@ -3,6 +3,8 @@
 % Caption Bab II: "Simbol Diagram Alir ISO 5807:1985 \cite{iso5807}".
 % Gaya simbol sama dengan diagram alir Bab III (g3-alur-penelitian,
 % g3-alur-tpe).
+% Simbol 6 digambar rebah mengikuti ISO 5807 (kartu L1, v3.12).
+% CEK: simbol terminal (1) dan penghubung (8) belum bersumber; pasal 9.4 ISO tidak ada di pratinjau iTeh.
 \begingroup
 \setstretch{1}\footnotesize
 \newcommand{\simbolgbr}[1]{\raisebox{-0.45\height}{\tikz{#1}}}
@@ -33,7 +35,7 @@
       Memilih satu dari beberapa jalur berdasarkan suatu syarat. \\ \hline
   5 & \simbolgbr{\draw (0,0) -- (12mm,0) -- (14mm,6mm) -- (2mm,6mm) -- cycle;} & Data (\textit{data}) &
       Menyatakan data masukan atau keluaran tanpa menyebut medianya. \\ \hline
-  6 & \simbolgbr{\draw (0,1.2mm) -- (0,6.8mm); \draw (10mm,1.2mm) -- (10mm,6.8mm); \draw (5mm,6.8mm) ellipse (5mm and 1.2mm); \draw (0,1.2mm) arc[start angle=180,end angle=360,x radius=5mm,y radius=1.2mm];} & Penyimpanan akses langsung (\textit{direct access storage}) &
+  6 & \simbolgbr{\draw (1.2mm,0) -- (12.8mm,0); \draw (1.2mm,6mm) -- (12.8mm,6mm); \draw (12.8mm,3mm) ellipse (1.2mm and 3mm); \draw (1.2mm,6mm) arc[start angle=90,end angle=270,x radius=1.2mm,y radius=3mm];} & Penyimpanan akses langsung (\textit{direct access storage}) &
       Menyatakan data yang disimpan di media yang dapat dibaca langsung,
       misalnya basis data. \\ \hline
   7 & \simboldokumen & Dokumen (\textit{document}) &

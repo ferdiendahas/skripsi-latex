@@ -7,7 +7,11 @@
 % v4.1 (5 Des 2026): narasi kerangka pemikiran mengikuti rumusan masalah
 % Bab I v5.4 (penerapan -> time frame dan horizon terbaik -> evaluasi).
 % v4.2 (5 Des 2026): nama penulis sebelum sitasi di subbab 2.1.
-% Sumber klaim: context/kartu_paper_v3.8.md (kode kartu ditulis di komentar).
+% v4.3 (7 Des 2026): perbaikan review Bab I--II v1 (A3, B1, B4, B5, D1):
+% naive musiman pada Puoti dkk., FPP3 menggantikan hyndman2014fpp, tabel
+% hyperparameter bersumber dokumentasi XGBoost, loss kuadrat ditulis
+% eksplisit, Hyperopt keluar dari daftar framework, CEK chen2016 dihapus.
+% Sumber klaim: context/kartu_paper_v3.12.md (kode kartu ditulis di komentar).
 % Versi v2.9 diarsipkan di chapters/arsip-v2.9/bab2-tinjauan-pustaka.tex.
 
 % Daftar keterangan simbol yang dipasang tepat di bawah setiap persamaan.
@@ -90,9 +94,10 @@ Penelitian tersebut tidak memakai pembanding naive.
 % [kartu B5]
 Penelitian Puoti dkk.\ \cite{puoti2024} memprediksi harga harian lima mata uang kripto
 dengan berbagai model statistik, \textit{machine learning}, dan
-\textit{deep learning}. Hasilnya, model naive secara konsisten mengungguli
-model \textit{machine learning} dan \textit{deep learning}. Untuk Bitcoin pada
-horizon satu hari, MAPE model naive sebesar 1,296\%, sedangkan XGBoost sebesar
+\textit{deep learning}. Hasilnya, model naive musiman (\textit{seasonal
+naive}) secara konsisten mengungguli model \textit{machine learning} dan
+\textit{deep learning}. Untuk Bitcoin pada horizon satu hari, MAPE model naive
+tersebut sebesar 1,296\%, sedangkan XGBoost sebesar
 1,902\%.
 
 % [kartu A2]
@@ -156,7 +161,7 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
     \hline
     4 & Puoti dkk. (2024) \cite{puoti2024} &
     Harian, 5 kripto & Harga & XGBoost, \textit{Random Forest}, LSTM,
-    dan lainnya & Tidak disebut & Ya \\
+    dan lainnya & Tidak disebut & Ya (naive musiman) \\
     \hline
     5 & Wei dkk. (2023) \cite{wei2023} &
     Harian, Bitcoin & \textit{Return} & XGBoost, LightGBM (penggabung) &
@@ -309,10 +314,10 @@ dibentuk dari data deret waktu.
 
 \subsection{Deret Waktu dan Horizon Prediksi}
 \label{subsec:horizon}
-% [kartu J2] 1.3 hlm. 8
+% [kartu J8] 1.4, 2.1
 Deret waktu merupakan rangkaian pengamatan yang dicatat berurutan dengan jarak
 waktu yang sama. Prediksi merupakan perkiraan kelanjutan deret tersebut
-berdasarkan data yang sudah tersedia \cite{hyndman2014fpp}. Pada data harga,
+berdasarkan data yang sudah tersedia \cite{hyndman2021fpp3}. Pada data harga,
 jarak waktu antarpengamatan sama dengan \textit{time frame}. Horizon prediksi
 $h$ merupakan berapa menit ke depan harga diprediksi.
 
@@ -381,11 +386,14 @@ menganggap harga pada waktu $t+h$ sama dengan pengamatan terakhir
     forecast} pada waktu $t+h$,
   \item[$P_t$] harga pada waktu $t$.
 \end{keterangan}
-Metode ini sejalan dengan hipotesis pasar efisien \cite{hyndman2014fpp}.
-Bila perubahan harga tidak dapat ditebak, harga terakhir menjadi tebakan yang
-wajar. \textit{Naive forecast} memiliki beberapa varian, misalnya naive
-musiman (\textit{seasonal naive}) dan naive dengan \textit{drift}
-\cite{puoti2024}. Penelitian ini memakai bentuk dasar pada
+% [kartu J8] 1.1 dan 5.2 (FPP3 tidak menyebut naive sebagai konsekuensi
+% pasar efisien secara langsung; klaim ditulis sebagai gabungan keduanya).
+Menurut hipotesis pasar efisien, naik atau turunnya harga keuangan hampir sama
+sulitnya ditebak dengan hasil lempar koin. \textit{Naive forecast} juga
+merupakan prediksi yang optimal bila data mengikuti \textit{random walk}
+\cite{hyndman2021fpp3}. \textit{Naive forecast} memiliki beberapa varian,
+misalnya naive musiman (\textit{seasonal naive}) dan naive dengan
+\textit{drift} \cite{hyndman2021fpp3,puoti2024}. Penelitian ini memakai bentuk dasar pada
 Persamaan~\eqref{eq:naive}, yaitu tanpa pola musiman dan tanpa unsur tren.
 Perbedaan \textit{naive forecast} dengan prediksi model pada horizon $h$
 ditunjukkan pada Gambar~\ref{fig:horizon-naive}.
@@ -394,7 +402,7 @@ ditunjukkan pada Gambar~\ref{fig:horizon-naive}.
   \centering
   \gambartikz{assets/tikz-v3/g2-horizon-naive}
   \caption[Horizon Prediksi dan \textit{Naive Forecast}]{Horizon Prediksi dan
-    \textit{Naive Forecast} \cite{hyndman2014fpp}}
+    \textit{Naive Forecast} \cite{hyndman2021fpp3}}
   \label{fig:horizon-naive}
 \end{figure}
 
@@ -409,18 +417,18 @@ harga kripto harian, model naive dilaporkan sulit dikalahkan oleh model
 
 \subsection{Fitur pada Data Deret Waktu}
 \label{subsec:teorifitur}
-% [kartu J2] 10.5 hlm. 112, 10.6 hlm. 113; [kartu J6] bagian 2.1
+% [kartu J8] 10.6 (lag), 7.4 (Fourier); [kartu J6] bagian 2.1
 Model boosting tidak membaca urutan waktu secara langsung. Karena itu,
 informasi dari masa lalu perlu diubah menjadi fitur pada setiap baris data.
 Fitur \textit{lag} merupakan nilai suatu variabel pada beberapa periode
-sebelumnya \cite{hyndman2014fpp}. Fitur statistik bergulir merupakan ringkasan,
+sebelumnya \cite{hyndman2021fpp3}. Fitur statistik bergulir merupakan ringkasan,
 misalnya rata-rata atau simpangan baku, dari nilai di dalam jendela waktu yang
 bergeser mengikuti waktu. Rata-rata dan simpangan baku bergulir sudah dipakai
 sebagai fitur model boosting pada prediksi deret waktu \cite{nasios2022}.
 Kedua jenis fitur tersebut hanya memakai data sampai waktu $t$, sehingga tidak
 memuat informasi dari masa depan. Fitur waktu yang berulang, seperti jam
 dalam sehari, dapat diubah dengan fungsi sinus dan kosinus
-\cite{hyndman2014fpp}. Dengan cara itu, jam 23 dan jam 0 bernilai berdekatan,
+\cite{hyndman2021fpp3}. Dengan cara itu, jam 23 dan jam 0 bernilai berdekatan,
 padahal angkanya berjauhan.
 
 
@@ -497,7 +505,7 @@ latih dan penalti untuk setiap pohon,
   \item[$\hat{y}_i$] nilai prediksi contoh ke-$i$,
   \item[$\Omega(f_m)$] suku regularisasi untuk pohon ke-$m$.
 \end{keterangan}
-% CEK: Persamaan (2) di chen2016; kartu E5 hanya mencatat Omega.
+% [kartu E5] Persamaan (2) chen2016, dicocokkan 6 Des 2026.
 Penalti tersebut disebut suku regularisasi. Untuk satu pohon, suku
 regularisasinya merupakan
 \begin{equation}
@@ -576,9 +584,9 @@ pemecahan yang dicoba, lalu memilih pemecahan dengan Gain terbesar.
 
 \subsection{\textit{Hyperparameter} XGBoost}
 \label{subsec:xgbhyper}
-% [kartu E5, E1, F17]. Nama parameter mengikuti pustaka XGBoost.
-% CEK: belum ada kartu dokumentasi XGBoost untuk min_child_weight dan
-% reg_alpha; tambahkan kartu dari dokumentasi resmi sebelum final.
+% [kartu E5, E12, F17]. Nama parameter mengikuti pustaka XGBoost.
+% Definisi dari dokumentasi XGBoost (E12): Python API untuk n_estimators,
+% halaman Parameters untuk sisanya dan untuk objective reg:squarederror.
 \textit{Hyperparameter} merupakan pengaturan model yang ditetapkan sebelum
 pelatihan dan tidak dipelajari dari data. Beberapa \textit{hyperparameter}
 XGBoost berhubungan langsung dengan rumus pada subbab sebelumnya. Daftar
@@ -601,34 +609,47 @@ Tabel~\ref{tab:xgbhyper}.
     \textbf{Arti} \\
     \hline
     1 & \texttt{n\_estimators} & $M$ &
-      Jumlah pohon maksimum \cite{friedman2001}. \\
+      Jumlah pohon, sama dengan jumlah putaran \textit{boosting}
+      \cite{xgboostpyapi}. \\
     \hline
     2 & \texttt{learning\_rate} & $\nu$ &
       Faktor pengecil sumbangan setiap pohon (\textit{shrinkage})
-      \cite{chen2016}. \\
+      \cite{chen2016,xgboostparams}. \\
     \hline
     3 & \texttt{max\_depth} & -- &
-      Kedalaman maksimum setiap pohon. \\
+      Kedalaman maksimum setiap pohon. Nilai yang lebih besar membuat
+      model lebih rumit dan lebih mudah \textit{overfitting}
+      \cite{xgboostparams}. \\
     \hline
     4 & \texttt{min\_child\_weight} & -- &
-      Batas bawah jumlah $q_i$ pada satu daun. \\
+      Batas bawah jumlah $q_i$ pada satu daun. Pemecahan dibatalkan bila
+      jumlahnya lebih kecil \cite{xgboostparams}. \\
     \hline
     5 & \texttt{subsample} & -- &
-      Bagian baris data latih yang dipakai untuk membangun setiap pohon. \\
+      Bagian baris data latih yang dipakai untuk membangun setiap pohon
+      \cite{xgboostparams}. \\
     \hline
     6 & \texttt{colsample\_bytree} & -- &
       Bagian fitur yang dipakai untuk membangun setiap pohon
-      (\textit{column subsampling}) \cite{chen2016}. \\
+      (\textit{column subsampling}) \cite{chen2016,xgboostparams}. \\
     \hline
     7 & \texttt{reg\_lambda} & $\lambda$ &
-      Penalti L2 bobot daun pada Persamaan~\eqref{eq:xgbreg} \cite{chen2016}. \\
+      Penalti L2 bobot daun pada Persamaan~\eqref{eq:xgbreg}
+      \cite{chen2016,xgboostparams}. \\
     \hline
     8 & \texttt{reg\_alpha} & -- &
-      Penalti L1 bobot daun. \\
+      Penalti L1 bobot daun. Nilai yang lebih besar membuat model lebih
+      konservatif \cite{xgboostparams}. \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
+
+Selain \textit{hyperparameter} pada Tabel~\ref{tab:xgbhyper}, XGBoost juga
+memerlukan pilihan fungsi \textit{loss} $l$ pada
+Persamaan~\eqref{eq:xgbobjektif}. Untuk regresi, fungsi bawaannya merupakan
+galat kuadrat (\texttt{reg:squarederror}) \cite{xgboostparams}. Penelitian
+ini memakai fungsi bawaan tersebut.
 
 Tidak semua \textit{hyperparameter} sama pentingnya. Pada XGBoost,
 \textit{learning rate} termasuk \textit{hyperparameter} yang paling berpengaruh
@@ -823,14 +844,12 @@ kelompok. Pada pustaka Nevergrad, setiap partikel juga memiliki inersia
 \label{subsec:framework}
 % [kartu F3, F7, F14, F19, F20, F16]
 \textit{Framework} optimasi merupakan pustaka perangkat lunak yang menyediakan
-satu atau beberapa metode optimasi. Penelitian ini memakai empat
+satu atau beberapa metode optimasi. Penelitian ini memakai tiga
 \textit{framework}. Optuna menyediakan Grid Search, Random Search, TPE,
 CMA-ES, dan NSGA-II, dan ruang pencariannya ditulis langsung di dalam program
-\cite{akiba2019,optunadocs}. Hyperopt menyediakan Random Search,
-\textit{simulated annealing}, dan TPE \cite{bergstra2015hyperopt}.
-Scikit-optimize menjalankan Bayesian Optimization dengan GP
+\cite{akiba2019,optunadocs}. Scikit-optimize menjalankan Bayesian Optimization dengan GP
 \cite{skopt2024,bischl2023}. Nevergrad merupakan pustaka optimasi tanpa gradien
-yang menyediakan PSO \cite{nevergrad2018}. Keempat \textit{framework} tersebut
+yang menyediakan PSO \cite{nevergrad2018}. Ketiga \textit{framework} tersebut
 memakai cara penulisan ruang pencarian yang berbeda. Karena itu, perbandingan
 metode optimasi hanya adil bila setiap metode diberi ruang pencarian, fungsi
 objektif, dan jumlah \textit{trial} yang sama.
@@ -950,9 +969,14 @@ Satuan MAE sama dengan satuan variabel yang diukur \cite{willmott2005},
 sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan. MAE
 juga lebih \textit{robust} terhadap pencilan dibandingkan ukuran yang berbasis
 kuadrat \cite{hodson2022}. Prediksi yang meminimalkan \textit{loss} absolut
-merupakan median, dan ukuran galat sebaiknya ditetapkan sejak awal serta
-selaras dengan tugas prediksinya \cite{gneiting2011}. Karena itu, MAE dipakai
-pada optimasi \textit{hyperparameter} maupun pada evaluasi.
+merupakan median, sedangkan prediksi yang meminimalkan \textit{loss} kuadrat
+merupakan rata-rata \cite{gneiting2011}. Ukuran galat juga sebaiknya ditetapkan sejak awal serta
+selaras dengan tugas prediksinya \cite{gneiting2011}. Pada penelitian ini,
+ukuran yang ditetapkan sejak awal merupakan MAE. MAE dipakai sebagai fungsi
+objektif pada optimasi \textit{hyperparameter} dan sebagai ukuran utama pada
+evaluasi. Pohon XGBoost sendiri tetap dibangun dengan \textit{loss} kuadrat
+(Subbab~\ref{subsec:xgbhyper}), sehingga yang diselaraskan dengan MAE merupakan
+pemilihan \textit{hyperparameter} dan penilaian model.
 
 % [kartu I5] bagian 2.4 hlm. 684 (RelMAE)
 Karena nilai MAE bergantung pada skala harga, penelitian ini juga memakai
