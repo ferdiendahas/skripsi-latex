@@ -1,4 +1,6 @@
 \chapter{Metodologi}
+% Bab III v4.2 (8 Des 2026): perbaikan review Bab I--III v1 (A1, C1, B2, B3,
+% B4, B5, C2) -- hanya kalimat, tanpa perubahan angka atau sitasi.
 % Bab III v4.1 (7 Des 2026): 3.8 menyatakan pendahuluan memakai harga typical
 % (tidak dijalankan ulang) sebagai keterbatasan.
 % Bab III v4.0 (7 Des 2026) -- fokus XGBoost + TPE, mengikuti brief sinkron
@@ -21,7 +23,8 @@ Bab ini menjelaskan metodologi penelitian, yaitu studi kasus, tahapan
 penelitian, cara pengumpulan dan pengolahan data, rancangan eksperimen, cara
 evaluasi, serta peralatan yang dipakai. Penelitian ini merupakan penelitian
 kuantitatif dengan strategi eksperimen. Model XGBoost dengan optimasi
-Tree-structured Parzen Estimator (TPE) dijalankan pada beberapa kondisi, lalu
+Tree-structured Parzen Estimator (TPE), selanjutnya disebut XGBoost dengan
+TPE, dijalankan pada beberapa kondisi, lalu
 hasilnya dibandingkan dengan \textit{naive forecast} dan model pembanding lain
 memakai angka galat. Datanya merupakan data primer berupa \textit{candle} yang
 dikumpulkan secara otomatis dari API publik Indodax.
@@ -52,7 +55,7 @@ terendah memiliki median 2,26\% dan pernah mencapai 7,28\%.
 % candle). Perbarui dengan data final 10 Okt 2026 - 10 Feb 2027.
 
 Angka tersebut menunjukkan bahwa harga BTC/IDR dapat berubah jutaan rupiah
-dalam waktu kurang dari satu jam. Bagi \textit{trader} jangka pendek,
+dalam waktu satu jam. Bagi \textit{trader} jangka pendek,
 perkiraan harga beberapa menit ke depan dapat membantu sebelum membuka atau
 menutup posisi. Namun, perubahan harga dalam beberapa menit umumnya kecil,
 sehingga model prediksi belum tentu lebih baik daripada menganggap harga tidak
@@ -584,6 +587,10 @@ final, hanya baris XGBoost yang dipakai.
 
 Keluaran penelitian pendahuluan merupakan model dan metode optimasi yang
 menjadi fokus. Pilihan tersebut juga mempertimbangkan literatur pada Bab~II.
+Tahap pertama dan ketiga hanya dipakai supaya model dan metode optimasi
+dibandingkan pada kombinasi dan panjang data latih yang sudah ditetapkan. Pada
+eksperimen final, kombinasi dan panjang data latih diuji ulang dengan data
+yang lebih panjang, seperti dijelaskan pada Subbab~\ref{sec:skenario}.
 Rincian hasilnya tidak dimuat pada proposal ini.
 % CEK: butir 10a -- hasil penelitian pendahuluan (angka MAE, kombinasi,
 % metode, panjang data latih terpilih) ditulis hanya bila dosen mengizinkan.
@@ -751,7 +758,16 @@ lima horizon pada \textit{candle} 1 menit dan empat horizon pada
 dipilih merupakan kombinasi dengan MAE validasi terhadap \textit{naive
 forecast} terkecil. Bila hasilnya seri, dipilih horizon yang lebih pendek,
 lalu \textit{candle} 1 menit. Pemilihan ini hanya memakai data latih, dan
-pilihannya dicatat sebelum data uji dipakai.
+pilihannya dicatat sebelum data uji dipakai. Bila kombinasi terpilih merupakan
+horizon 1 menit pada \textit{candle} 1 menit, hasilnya ditafsirkan bersama
+efek \textit{bid-ask bounce} pada Subbab~\ref{subsec:harga}. Pada kombinasi
+tersebut, sebagian keunggulan terhadap \textit{naive forecast} dapat berasal
+dari pantulan harga, bukan dari arah pergerakan pasar.
+
+Bila tidak ada kombinasi yang lebih akurat daripada \textit{naive forecast},
+kombinasi dengan selisih terkecil tetap dipakai untuk pengujian pembanding.
+Hasil tersebut dilaporkan sebagai temuan bahwa \textit{naive forecast} belum
+dapat dikalahkan pada data penelitian ini.
 
 Bagian (c) merupakan pengujian pembanding pada kombinasi terpilih. Ada lima
 kelompok pembanding berikut.
@@ -769,8 +785,9 @@ kelompok pembanding berikut.
         pengaruh panjang data latih.
 \end{enumerate}
 Dengan demikian, pengujian pembanding memuat $1 + 6 + 3 + 2 = 12$
-\textit{run}, ditambah \textit{naive forecast}. Seluruh pembanding memakai
-fitur, data uji, dan fungsi objektif yang sama dengan XGBoost dengan TPE.
+\textit{run}, ditambah \textit{naive forecast}. Seluruh pembanding dievaluasi
+pada data uji yang sama. Pembanding yang dioptimasi juga memakai fitur dan
+fungsi objektif yang sama dengan XGBoost dengan TPE.
 % CEK: butir 10c -- daftar pembanding mengikuti usulan lengkap; dipangkas bila
 % dosen memilih pembanding minimal (naive forecast + XGBoost default).
 
@@ -988,8 +1005,7 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
     \hline
     Bahasa pemrograman & Python 3.14.8 \\
     \hline
-    Pustaka pengolahan data & pandas 3.1, numpy 2.5, scipy 1.18.1,
-    statsmodels \\
+    Pustaka pengolahan data & pandas 3.1, numpy 2.5, scipy 1.18.1 \\
     \hline
     Pustaka model & scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
     catboost 1.2.10 \\
@@ -1012,5 +1028,5 @@ satu perangkat yang sama, sehingga waktu optimasi antarmetode dapat
 dibandingkan. Pengumpulan data berjalan terpisah di VPS, sehingga proses
 pengumpulan tetap berjalan ketika eksperimen dijalankan.
 % CEK: perbarui versi bila berubah sebelum eksperimen final.
-% CEK: isi versi pustaka (termasuk statsmodels) dari hasil/lingkungan.txt yang dibuat pada
+% CEK: isi versi pustaka dari hasil/lingkungan.txt yang dibuat pada
 % eksperimen final (brief kode, bagian K9).

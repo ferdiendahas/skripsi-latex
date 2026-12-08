@@ -7,6 +7,8 @@
 % v4.1 (5 Des 2026): narasi kerangka pemikiran mengikuti rumusan masalah
 % Bab I v5.4 (penerapan -> time frame dan horizon terbaik -> evaluasi).
 % v4.2 (5 Des 2026): nama penulis sebelum sitasi di subbab 2.1.
+% v4.4 (8 Des 2026): perbaikan review Bab I--III v1 (B1): pembanding data
+% latih lebih pendek masuk narasi kerangka pemikiran 2.11.
 % v4.3 (7 Des 2026): perbaikan review Bab I--II v1 (A3, B1, B4, B5, D1):
 % naive musiman pada Puoti dkk., FPP3 menggantikan hyndman2014fpp, tabel
 % hyperparameter bersumber dokumentasi XGBoost, loss kuadrat ditulis
@@ -1147,8 +1149,8 @@ validasi paling kecil terhadap \textit{naive forecast}.
 
 Lajur ketiga merupakan evaluasi untuk menjawab rumusan masalah ketiga. Pada
 kombinasi terpilih, XGBoost dengan TPE dibandingkan dengan \textit{naive
-forecast}, pengaturan \textit{default}, metode optimasi lain, dan model
-boosting lain. Semua model diukur dengan MAE, RMSE, dan MAPE pada data uji
+forecast}, pengaturan \textit{default}, metode optimasi lain, model boosting
+lain, serta XGBoost dengan data latih yang lebih pendek. Semua model diukur dengan MAE, RMSE, dan MAPE pada data uji
 yang sama.
 
 Lajur keempat merupakan hasil yang diharapkan, yaitu \textit{time frame} dan
