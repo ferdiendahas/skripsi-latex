@@ -1,4 +1,7 @@
 % Contoh perhitungan manual dengan ANGKA PERMISALAN (ditulis manual, 24 Nov 2026).
+% v2 (7 Des 2026): hanya XGBoost (brief sinkron Bab II-III v1); harga acuan =
+% harga penutupan; akurasi arah dihapus. Bagian LightGBM, CatBoost, dan
+% AdaBoost.R2 ada di riwayat git (588b8c6).
 % Angka dirancang agar mudah dihitung dengan tangan; bukan data dan bukan hasil
 % penelitian. Hasil XGBoost, LightGBM, dan CatBoost (mode Plain) sudah dicocokkan
 % dengan pustaka aslinya. Contoh dengan data asli dibuat oleh
@@ -6,13 +9,14 @@
 \section{Contoh Perhitungan Manual}
 \label{sec:manual}
 Subbab ini memberi contoh perhitungan untuk setiap tahap pada
-Subbab~\ref{sec:fitur} sampai Subbab~\ref{sec:evaluasi}. Contoh memakai angka
+Subbab~\ref{sec:praproses} sampai Subbab~\ref{sec:evaluasi}, khusus untuk
+XGBoost dan \textit{naive forecast}. Contoh memakai angka
 permisalan yang kecil dan bulat supaya setiap langkah dapat dihitung dengan
 tangan. Angka tersebut bukan data penelitian dan bukan hasil penelitian.
 Contoh memakai horizon 1 menit, dua fitur, yaitu \texttt{ret\_lag1} ($x_1$)
 dan \texttt{ret\_lag2} ($x_2$), serta \textit{learning rate} $\nu = 0{,}5$.
 
-\subsection{Agregasi \textit{Candle} 5 Menit dan Harga \textit{Typical}}
+\subsection{Agregasi \textit{Candle} 5 Menit dan Harga yang Dipakai}
 Tabel~\ref{tab:man-agregasi} memuat lima \textit{candle} 1 menit permisalan dan
 \textit{candle} 5 menit yang dibentuk dengan Persamaan~\eqref{eq:agregasi}.
 Supaya ringkas, harga ditulis dalam juta rupiah.
@@ -42,15 +46,13 @@ Supaya ringkas, harga ditulis dalam juta rupiah.
 Berdasarkan Tabel~\ref{tab:man-agregasi}, harga \textit{open} \textit{candle}
 5 menit diambil dari menit pertama, \textit{high} merupakan nilai terbesar,
 \textit{low} merupakan nilai terkecil, \textit{close} diambil dari menit
-terakhir, dan volume merupakan jumlah kelima menit. Harga \textit{typical}
-\textit{candle} tersebut menurut Persamaan~\eqref{eq:typical} merupakan
-\begin{equation*}
-  P = \frac{1.000{,}6 + 999{,}7 + 1.000{,}3}{3} = 1.000{,}2~\text{juta rupiah}.
-\end{equation*}
+terakhir, dan volume merupakan jumlah kelima menit. Harga yang dipakai
+menurut Persamaan~\eqref{eq:harga} merupakan harga penutupan, yaitu
+$P = 1.000{,}3$ juta rupiah.
 
 \subsection{\textit{Return}, Fitur, dan Target}
 \textit{Return} dihitung dengan Persamaan~\eqref{eq:return} dan ditulis dalam
-basis poin (bp), dengan 1~bp $= 10^{-4}$. Misalkan harga \textit{typical} naik
+basis poin (bp), dengan 1~bp $= 10^{-4}$. Misalkan harga penutupan naik
 dari Rp1.000.000.000 menjadi Rp1.000.100.000. \textit{Return}-nya merupakan
 \begin{equation*}
   r = \ln\!\left(\frac{1.000.100.000}{1.000.000.000}\right) \times 10^{4}
@@ -120,7 +122,7 @@ dengan Persamaan~\eqref{eq:xgbgain} dan dimuat pada Tabel~\ref{tab:man-gain}.
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{|l|l|r|r|r|r|r|}
     \hline
-    \textbf{Kondisi} & \textbf{Baris kiri} & \textbf{$G_{\text{kiri}}$} & \textbf{$Q_{\text{kiri}}$} & \textbf{$G_{\text{kanan}}$} & \textbf{$Q_{\text{kanan}}$} & \textbf{\textit{Gain}} \\
+    \textbf{Kondisi} & \textbf{Baris kiri} & \textbf{$G_L$} & \textbf{$Q_L$} & \textbf{$G_R$} & \textbf{$Q_R$} & \textbf{\textit{Gain}} \\
     \hline
     $x_1 < -1{,}5$ & 2 & $3$ & $1$ & $-3$ & $5$ & $3{,}00$ \\
     $x_1 < 0$ & 1, 2, 3 & $6$ & $3$ & $-6$ & $3$ & \textbf{9,00} \\
@@ -155,179 +157,6 @@ Prediksi setelah satu pohon dihitung dengan Persamaan~\eqref{eq:boosting},
   \end{cases}
 \end{equation*}
 
-\subsection{Satu Iterasi LightGBM}
-Supaya dapat dibandingkan dengan XGBoost, \textit{Gain} LightGBM pada contoh ini
-juga dihitung dengan Persamaan~\eqref{eq:xgbgain}, $\lambda = 1$, dan jumlah
-daun maksimum 3. Dengan cara itu, pemecahan pertamanya juga $x_1 < 0$. Pada pertumbuhan \textit{leaf-wise}, \textit{Gain} terbaik dihitung
-pada setiap daun, lalu hanya daun dengan \textit{Gain} terbesar yang dipecah.
-Hasilnya dimuat pada Tabel~\ref{tab:man-lgbm}.
-
-\begin{table}[htbp]
-  \caption{\textit{Gain} Pemecahan Kedua pada LightGBM}
-  \label{tab:man-lgbm}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{|l|l|l|r|r|r|}
-    \hline
-    \textbf{Daun} & \textbf{Kondisi} & \textbf{Pembagian baris} & \textbf{$G_{\text{kiri}}$, $G_{\text{kanan}}$} & \textbf{$Q_{\text{kiri}}$, $Q_{\text{kanan}}$} & \textbf{\textit{Gain}} \\
-    \hline
-    Kiri ($x_1 < 0$) & $x_1 < -1{,}5$ & \{2\} dan \{1, 3\} & $3$, $3$ & $1$, $2$ & $-0{,}75$ \\
-    Kiri ($x_1 < 0$) & $x_2 < -1{,}5$ & \{1\} dan \{2, 3\} & $3$, $3$ & $1$, $2$ & $-0{,}75$ \\
-    Kiri ($x_1 < 0$) & $x_2 < 0$ & \{1, 2\} dan \{3\} & $6$, $0$ & $2$, $1$ & \textbf{1,50} \\
-    Kanan ($x_1 \ge 0$) & $x_1 < 1{,}5$ & \{4\} dan \{5, 6\} & $-2$, $-4$ & $1$, $2$ & $-0{,}83$ \\
-    Kanan ($x_1 \ge 0$) & $x_1 < 2{,}5$ & \{4, 5\} dan \{6\} & $-4$, $-2$ & $2$, $1$ & $-0{,}83$ \\
-    Kanan ($x_1 \ge 0$) & $x_2 < 0$ & \{4\} dan \{5, 6\} & $-2$, $-4$ & $1$, $2$ & $-0{,}83$ \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:man-lgbm}, \textit{Gain} terbesar berada di daun
-kiri dengan kondisi $x_2 < 0$, yaitu
-\begin{equation*}
-  \textit{Gain} = \frac{1}{2}\left[
-    \frac{6^2}{2 + 1} + \frac{0^2}{1 + 1} - \frac{6^2}{3 + 1}
-  \right] = \frac{1}{2}(12 + 0 - 9) = 1{,}5 .
-\end{equation*}
-Daun kanan tidak dipecah karena seluruh \textit{Gain}-nya negatif. Pohon
-LightGBM akhirnya memiliki tiga daun dengan bobot menurut
-Persamaan~\eqref{eq:xgbbobot} dan prediksi $F_1 = 0 + 0{,}5 \times w^{*}$,
-\begin{equation*}
-  \begin{aligned}
-    x_1 < 0,\ x_2 < 0 &: \quad w^{*} = -\tfrac{6}{2 + 1} = -2, & F_1 &= -1~\text{bp},\\
-    x_1 < 0,\ x_2 \ge 0 &: \quad w^{*} = -\tfrac{0}{1 + 1} = 0, & F_1 &= 0~\text{bp},\\
-    x_1 \ge 0 &: \quad w^{*} = -\tfrac{-6}{3 + 1} = 1{,}5, & F_1 &= 0{,}75~\text{bp}.
-  \end{aligned}
-\end{equation*}
-
-\subsection{Satu Iterasi CatBoost}
-Contoh ini memakai pohon simetris dengan kedalaman 2. Pada kedalaman pertama,
-kondisi terbaik sama dengan XGBoost, yaitu $x_1 < 0$. Pada kedalaman kedua,
-satu kondisi yang sama dipakai untuk kedua simpul. Karena itu,
-\textit{Gain} kondisi tersebut dijumlahkan dari kedua simpul. Supaya
-sederhana, \textit{Gain} dihitung dengan Persamaan~\eqref{eq:xgbgain} dan
-$\lambda = 1$. Hasilnya dimuat pada Tabel~\ref{tab:man-cat}.
-
-\begin{table}[htbp]
-  \caption{\textit{Gain} Kedalaman Kedua pada Pohon Simetris CatBoost}
-  \label{tab:man-cat}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \setlength{\tabcolsep}{6pt}
-  \begin{tabular}{|l|r|r|r|}
-    \hline
-    \textbf{Kondisi} & \textbf{\textit{Gain} simpul kiri} & \textbf{\textit{Gain} simpul kanan} & \textbf{Jumlah} \\
-    \hline
-    $x_1 < -1{,}5$ & $-0{,}75$ & $0{,}00$ & $-0{,}75$ \\
-    $x_1 < 1{,}5$ & $0{,}00$ & $-0{,}83$ & $-0{,}83$ \\
-    $x_1 < 2{,}5$ & $0{,}00$ & $-0{,}83$ & $-0{,}83$ \\
-    $x_2 < -1{,}5$ & $-0{,}75$ & $0{,}00$ & $-0{,}75$ \\
-    $x_2 < 0$ & $1{,}50$ & $-0{,}83$ & \textbf{0,67} \\
-    $x_2 < 1{,}5$ & $0{,}00$ & $-0{,}83$ & $-0{,}83$ \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:man-cat}, kondisi $x_2 < 0$ memberi jumlah
-\textit{Gain} terbesar, sehingga kondisi tersebut dipakai pada kedua simpul.
-Nilai 0 berarti kondisi tersebut tidak memisahkan baris pada simpul itu.
-Pohon simetris yang terbentuk memiliki empat daun, yaitu daun A ($x_1 < 0$,
-$x_2 < 0$) berisi baris 1 dan 2, daun B ($x_1 < 0$, $x_2 \ge 0$) berisi baris
-3, daun C ($x_1 \ge 0$, $x_2 < 0$) berisi baris 4, dan daun D ($x_1 \ge 0$,
-$x_2 \ge 0$) berisi baris 5 dan 6.
-
-Pada contoh ini, nilai daun merupakan rata-rata residu $y_j - F_0$ di daun
-tersebut, tanpa regularisasi. Nilai daun A, B, C, dan D berturut-turut
-merupakan $-3$, $0$, $2$, dan $2$~bp. Dengan $\nu = 0{,}5$, prediksi
-$F_1$ pada keempat daun merupakan $-1{,}5$, $0$, $1$, dan $1$~bp.
-
-\textit{Ordered boosting} dapat dilihat dari nilai yang dipakai untuk menghitung
-residu setiap baris pada iterasi berikutnya. Nilai untuk baris ke-$j$ hanya
-dihitung dari baris sebelumnya yang berada di daun yang sama, seperti pada
-Tabel~\ref{tab:man-ordered}.
-
-\begin{table}[htbp]
-  \caption{Ilustrasi \textit{Ordered Boosting} pada CatBoost}
-  \label{tab:man-ordered}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \setlength{\tabcolsep}{6pt}
-  \begin{tabular}{|c|c|c|r|}
-    \hline
-    \textbf{$j$} & \textbf{Daun} & \textbf{Baris sebelumnya di daun yang sama} & \textbf{Nilai untuk baris $j$ (bp)} \\
-    \hline
-    1 & A & -- & $0$ \\
-    2 & A & 1 & $-3$ \\
-    3 & B & -- & $0$ \\
-    4 & C & -- & $0$ \\
-    5 & D & -- & $0$ \\
-    6 & D & 5 & $2$ \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:man-ordered}, target baris ke-$j$ tidak pernah ikut
-menentukan nilai untuk baris itu sendiri. Sebagai contoh, nilai untuk baris 2
-hanya berasal dari baris 1. Model akhir untuk data uji tetap memakai nilai
-daun dari seluruh data latih. Ilustrasi ini hanya menjelaskan ide
-\textit{ordered boosting}. Eksperimen penelitian ini memakai mode Plain,
-sehingga nilai daun dan prediksi CatBoost pada contoh ini juga dihitung dengan
-mode Plain.
-
-\subsection{Satu Iterasi AdaBoost.R2}
-Sebagai penyederhanaan, contoh ini memakai pohon dengan kedalaman 1. Pohon
-AdaBoost.R2 dipilih dengan jumlah kuadrat galat terkecil. Supaya mudah
-diikuti, contoh ini memakai seluruh data latih tanpa pengambilan sampel ulang,
-sehingga $p_j = 1/6$, dan memakai \textit{loss} linear. Pemecahan terbaik
-merupakan $x_1 < 0$ dengan jumlah kuadrat galat 6. Prediksi di daun kiri
-merupakan rata-rata $y$ baris 1--3, yaitu $-2$~bp, dan prediksi di daun
-kanan merupakan rata-rata $y$ baris 4--6, yaitu $2$~bp. Galat absolut
-terbesar merupakan $D = 2$~bp. \textit{Loss} tiap contoh dihitung dengan
-Persamaan~\eqref{eq:adaloss} dan dimuat pada Tabel~\ref{tab:man-ada}.
-
-\begin{table}[htbp]
-  \caption{Satu Iterasi AdaBoost.R2}
-  \label{tab:man-ada}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \setlength{\tabcolsep}{6pt}
-  \begin{tabular}{|c|r|r|r|r|r|}
-    \hline
-    \textbf{$j$} & \textbf{$y$ (bp)} & \textbf{$\hat{y}$ (bp)} & \textbf{$|\hat{y}-y|$} & \textbf{$L_j$} & \textbf{$w_j$ baru} \\
-    \hline
-    1 & $-3$ & $-2$ & $1$ & $0{,}5$ & $0{,}7071$ \\
-    2 & $-3$ & $-2$ & $1$ & $0{,}5$ & $0{,}7071$ \\
-    3 & $0$ & $-2$ & $2$ & $1$ & $1{,}0000$ \\
-    4 & $2$ & $2$ & $0$ & $0$ & $0{,}5000$ \\
-    5 & $2$ & $2$ & $0$ & $0$ & $0{,}5000$ \\
-    6 & $2$ & $2$ & $0$ & $0$ & $0{,}5000$ \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:man-ada}, rata-rata \textit{loss} dan rasio $\beta$
-menurut Persamaan~\eqref{eq:adabeta} merupakan
-\begin{equation*}
-  \bar{L} = \frac{0{,}5 + 0{,}5 + 1 + 0 + 0 + 0}{6} = \frac{1}{3}, \qquad
-  \beta_1 = \frac{1/3}{1 - 1/3} = 0{,}5 .
-\end{equation*}
-Karena $\bar{L} < 0{,}5$, pelatihan dapat dilanjutkan. Dengan bobot awal
-$w_j = 1$, bobot baru dihitung dengan Persamaan~\eqref{eq:adabobot}. Sebagai
-contoh, baris 1 mendapat $w = 1 \times 0{,}5^{1 - 0{,}5} = 0{,}7071$, baris 3
-mendapat $w = 0{,}5^{0} = 1$, dan baris 4 mendapat $w = 0{,}5^{1} = 0{,}5$.
-Baris 3 memiliki galat terbesar, sehingga bobotnya paling besar dan pohon
-berikutnya lebih banyak belajar dari baris tersebut. Bobot pohon ini pada
-prediksi akhir merupakan $\log(1/\beta_1) = \log 2 = 0{,}6931$. Dengan satu
-pohon, prediksi AdaBoost.R2 sama dengan prediksi pohon tersebut.
-
 \subsection{Prediksi dan Konversi ke Rupiah}
 Data uji permisalan dimuat pada Tabel~\ref{tab:man-uji}. Nilai $x_1$, $x_2$,
 dan $y$ ditulis dalam bp.
@@ -352,11 +181,10 @@ dan $y$ ditulis dalam bp.
 \end{table}
 
 Berdasarkan Tabel~\ref{tab:man-uji}, harga turun Rp200.000 pada U1, lalu naik
-Rp100.000 pada U2 dan U3. Baris U1 masuk ke daun $x_1 < 0$ dan $x_2 < 0$,
-baris U2 ke daun $x_1 \ge 0$ dan $x_2 \ge 0$, dan baris U3 ke daun $x_1 < 0$
-dan $x_2 \ge 0$. Prediksi \textit{return} kelima model dimuat pada
-Tabel~\ref{tab:man-pred}. Naive selalu memprediksi \textit{return} 0, karena
-harga dianggap tidak berubah.
+Rp100.000 pada U2 dan U3. Baris U1 dan U3 masuk ke daun $x_1 < 0$, sedangkan
+baris U2 masuk ke daun lainnya. Prediksi \textit{return} dimuat pada
+Tabel~\ref{tab:man-pred}. \textit{Naive forecast} selalu memprediksi
+\textit{return} 0, karena harga dianggap tidak berubah.
 
 \begin{table}[htbp]
   \caption{Prediksi \textit{Return} pada Data Uji (bp)}
@@ -365,20 +193,20 @@ harga dianggap tidak berubah.
   \begingroup
   \setstretch{1}\footnotesize
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{|c|r|r|r|r|r|}
+  \begin{tabular}{|c|r|r|}
     \hline
-    \textbf{Baris} & \textbf{Naive} & \textbf{XGBoost} & \textbf{LightGBM} & \textbf{CatBoost} & \textbf{AdaBoost.R2} \\
+    \textbf{Baris} & \textbf{\textit{Naive forecast}} & \textbf{XGBoost} \\
     \hline
-    U1 & $0$ & $-0{,}75$ & $-1$ & $-1{,}5$ & $-2$ \\
-    U2 & $0$ & $0{,}75$ & $0{,}75$ & $1$ & $2$ \\
-    U3 & $0$ & $-0{,}75$ & $0$ & $0$ & $-2$ \\
+    U1 & $0$ & $-0{,}75$ \\
+    U2 & $0$ & $0{,}75$ \\
+    U3 & $0$ & $-0{,}75$ \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:man-pred}, setiap model memberi prediksi sesuai
-daun tempat baris tersebut berada. Prediksi \textit{return} dikembalikan ke rupiah dengan
+Berdasarkan Tabel~\ref{tab:man-pred}, XGBoost memberi prediksi sesuai daun
+tempat baris tersebut berada. Prediksi \textit{return} dikembalikan ke rupiah dengan
 Persamaan~\eqref{eq:konversi}. Sebagai contoh, prediksi XGBoost pada baris U1
 merupakan
 \begin{equation*}
@@ -397,13 +225,13 @@ Hasilnya dimuat pada Tabel~\ref{tab:man-galat}.
   \begingroup
   \setstretch{1}\footnotesize
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{|c|r|r|r|r|r|}
+  \begin{tabular}{|c|r|r|}
     \hline
-    \textbf{Baris} & \textbf{Naive} & \textbf{XGBoost} & \textbf{LightGBM} & \textbf{CatBoost} & \textbf{AdaBoost.R2} \\
+    \textbf{Baris} & \textbf{\textit{Naive forecast}} & \textbf{XGBoost} \\
     \hline
-    U1 & $-200.000$ & $-125.000$ & $-100.000$ & $-50.000$ & $0$ \\
-    U2 & $100.000$ & $25.000$ & $25.000$ & $0$ & $-100.000$ \\
-    U3 & $100.000$ & $175.000$ & $100.000$ & $100.000$ & $300.000$ \\
+    U1 & $-200.000$ & $-125.000$ \\
+    U2 & $100.000$ & $25.000$ \\
+    U3 & $100.000$ & $175.000$ \\
     \hline
   \end{tabular}
   \endgroup
@@ -413,16 +241,16 @@ Berdasarkan Tabel~\ref{tab:man-galat}, galat positif berarti harga sebenarnya
 lebih tinggi daripada prediksi, sedangkan galat negatif berarti sebaliknya.
 
 \subsection{Perhitungan Metrik Evaluasi}
-MAE Naive dan MAE XGBoost menurut Persamaan~\eqref{eq:mae} merupakan
+MAE \textit{naive forecast} dan MAE XGBoost menurut Persamaan~\eqref{eq:mae} merupakan
 \begin{equation*}
   \begin{aligned}
-  \text{MAE}_{\text{Naive}} &= \frac{200.000 + 100.000 + 100.000}{3}
+  \text{MAE}_{\text{naive}} &= \frac{200.000 + 100.000 + 100.000}{3}
     = 133.333{,}33, \\
   \text{MAE}_{\text{XGBoost}} &= \frac{125.000 + 25.000 + 175.000}{3}
     = 108.333{,}33 .
   \end{aligned}
 \end{equation*}
-MAE vs Naive untuk XGBoost menurut Persamaan~\eqref{eq:maenaive} merupakan
+MAE XGBoost relatif terhadap \textit{naive forecast} menurut Persamaan~\eqref{eq:maenaive} merupakan
 \begin{equation*}
   \left(\frac{108.333{,}33}{133.333{,}33} - 1\right) \times 100\% = -18{,}75\% .
 \end{equation*}
@@ -431,10 +259,13 @@ RMSE XGBoost menurut Persamaan~\eqref{eq:rmse} merupakan
   \sqrt{\frac{125.000^2 + 25.000^2 + 175.000^2}{3}}
   = \sqrt{15.625.000.000} = 125.000 .
 \end{equation*}
-Pada akurasi arah, harga sebenarnya turun pada U1 dan naik pada U2 dan U3.
-XGBoost menebak turun, naik, dan turun, sehingga arahnya benar pada 2 dari 3
-baris. Prediksi \textit{return} 0 pada LightGBM dan CatBoost di baris U3
-dihitung tidak tepat, karena tidak menunjukkan arah naik.
+MAPE XGBoost menurut Persamaan~\eqref{eq:mape} dihitung terhadap harga
+sebenarnya $P_{t+1}$, yaitu
+\begin{equation*}
+  \frac{100\%}{3}\left(\frac{125.000}{999.800.000} +
+  \frac{25.000}{999.900.000} + \frac{175.000}{1.000.000.000}\right)
+  = 0{,}0108\% .
+\end{equation*}
 Tabel~\ref{tab:man-metrik} merangkum seluruh metrik.
 
 \begin{table}[htbp]
@@ -444,21 +275,19 @@ Tabel~\ref{tab:man-metrik} merangkum seluruh metrik.
   \begingroup
   \setstretch{1}\footnotesize
   \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{|l|r|r|r|r|r|}
+  \begin{tabular}{|l|r|r|r|r|}
     \hline
-    \textbf{Model} & \textbf{MAE (Rp)} & \textbf{RMSE (Rp)} & \textbf{MAPE (\%)} & \textbf{\shortstack{MAE vs\\Naive (\%)}} & \textbf{\shortstack{Akurasi\\arah (\%)}} \\
+    \textbf{Model} & \textbf{MAE (Rp)} & \textbf{RMSE (Rp)} & \textbf{MAPE (\%)} & \textbf{\shortstack{MAE relatif terhadap\\\textit{naive forecast} (\%)}} \\
     \hline
-    Naive & $133.333{,}33$ & $141.421{,}36$ & $0{,}0133$ & -- & -- \\
-    XGBoost & $108.333{,}33$ & $125.000{,}00$ & $0{,}0108$ & $-18{,}75$ & $66{,}67$ \\
-    LightGBM & $75.000{,}00$ & $82.915{,}62$ & $0{,}0075$ & $-43{,}75$ & $66{,}67$ \\
-    CatBoost & $50.000{,}00$ & $64.549{,}72$ & $0{,}0050$ & $-62{,}50$ & $66{,}67$ \\
-    AdaBoost.R2 & $133.333{,}33$ & $182.574{,}19$ & $0{,}0133$ & $0{,}00$ & $66{,}67$ \\
+    \textit{Naive forecast} & $133.333{,}33$ & $141.421{,}36$ & $0{,}0133$ & -- \\
+    XGBoost & $108.333{,}33$ & $125.000{,}00$ & $0{,}0108$ & $-18{,}75$ \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
 Berdasarkan Tabel~\ref{tab:man-metrik}, MAE dan RMSE dinyatakan dalam rupiah,
-sedangkan MAPE, MAE vs Naive, dan akurasi arah dinyatakan dalam persen. Urutan
-model pada tabel ini hanya akibat angka permisalan dan tidak menggambarkan
-hasil penelitian.
+sedangkan MAPE dan MAE relatif dinyatakan dalam persen. Nilai MAE relatif yang
+negatif berarti XGBoost lebih akurat daripada \textit{naive forecast} pada
+contoh ini. Hasil tersebut hanya akibat angka permisalan dan tidak
+menggambarkan hasil penelitian.

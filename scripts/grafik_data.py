@@ -2,9 +2,9 @@
 """grafik_data.py — data untuk Gambar 3.x (grafik statistik data, Bab III).
 
 Membaca CSV candle 1 menit hasil ekspor collector lewat btcpred.data.load
-(repo prediksi_btc), sehingga harga typical dan aturan candle volume nol sama
-persis dengan pipeline eksperimen. Keluaran (dibaca pgfplots):
-  assets/data/harga_per_jam.dat   jam ke-, harga typical (juta Rp) tiap awal jam
+(repo prediksi_btc), sehingga harga acuan dan aturan candle volume nol sama
+persis dengan pipeline eksperimen (harga acuan: --harga, bawaan close). Keluaran (dibaca pgfplots):
+  assets/data/harga_per_jam.dat   jam ke-, harga acuan (juta Rp) tiap awal jam
   assets/data/hist_return_1m.dat  tengah bin (bp), persentase return; bin tepi memuat semua nilai di luarnya
   assets/data/ringkasan_data.txt  angka deskriptif untuk narasi (cek manual)
 
@@ -25,12 +25,13 @@ ap.add_argument("--end", required=True)
 ap.add_argument("--out", default="assets/data")
 ap.add_argument("--batas-bp", type=float, default=20.0)
 ap.add_argument("--lebar-bin-bp", type=float, default=1.0)
+ap.add_argument("--harga", default="close", help="harga acuan candle (close sejak 7 Des 2026)")
 a = ap.parse_args()
 
 sys.path.insert(0, str(Path(a.prediksi_btc).resolve()))
 from btcpred.data import load  # noqa: E402
 
-df, info = load(a.csv, "candle", 1, "typical", start=a.start, end=a.end)
+df, info = load(a.csv, "candle", 1, a.harga, start=a.start, end=a.end)
 df = df.loc[a.start:a.end]
 harga = df["harga"]
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
