@@ -1,4 +1,5 @@
 \chapter{Metodologi}
+% Bab III v4.3 (9 Des 2026): perbaikan review Bab I--III v2 (B1, A1, D1).
 % Bab III v4.2 (8 Des 2026): perbaikan review Bab I--III v1 (A1, C1, B2, B3,
 % B4, B5, C2) -- hanya kalimat, tanpa perubahan angka atau sitasi.
 % Bab III v4.1 (7 Des 2026): 3.8 menyatakan pendahuluan memakai harga typical
@@ -347,8 +348,8 @@ sebelum data dibagi.
 
 \section{Pembentukan Fitur dan Target}
 \label{sec:fitur}
-Prinsip utama pada tahap ini adalah semua fitur pada waktu $t$ hanya boleh
-memakai data sampai waktu $t$. Jenis fitur yang dipakai sudah dibahas pada
+Pada tahap ini, semua fitur pada waktu $t$ hanya boleh memakai data sampai
+waktu $t$. Jenis fitur yang dipakai sudah dibahas pada
 Subbab~\ref{subsec:teorifitur}. Hubungan antara jendela fitur dan target
 ditunjukkan pada Gambar~\ref{fig:fitur}.
 
@@ -729,8 +730,8 @@ Subbab~\ref{sec:evaluasi}. Model tetap dilatih pada \textit{return} dengan
 \textit{loss} kuadrat, lalu prediksinya dikonversi ke rupiah sebelum skor
 dihitung. Skor yang sama juga dihitung untuk \textit{naive forecast} pada
 setiap \textit{fold}. Selisih relatif keduanya dihitung dengan
-Persamaan~\eqref{eq:maenaive} dan disebut MAE validasi terhadap
-\textit{naive forecast}. Nilai ini dipakai untuk memilih kombinasi
+Persamaan~\eqref{eq:maenaive}. Karena dihitung pada data validasi, nilai ini
+disebut MAE validasi terhadap \textit{naive forecast}. Nilai ini dipakai untuk memilih kombinasi
 \textit{time frame} dan horizon pada Subbab~\ref{sec:skenario}.
 
 Konfigurasi dengan nilai $\mathrm{Skor}(\theta)$ terkecil dipilih sebagai
@@ -758,9 +759,11 @@ lima horizon pada \textit{candle} 1 menit dan empat horizon pada
 dipilih merupakan kombinasi dengan MAE validasi terhadap \textit{naive
 forecast} terkecil. Bila hasilnya seri, dipilih horizon yang lebih pendek,
 lalu \textit{candle} 1 menit. Pemilihan ini hanya memakai data latih, dan
-pilihannya dicatat sebelum data uji dipakai. Bila kombinasi terpilih merupakan
-horizon 1 menit pada \textit{candle} 1 menit, hasilnya ditafsirkan bersama
-efek \textit{bid-ask bounce} pada Subbab~\ref{subsec:harga}. Pada kombinasi
+pilihannya dicatat sebelum data uji dipakai. Bila kombinasi terpilih memiliki
+horizon terpendek pada \textit{time frame}-nya, yaitu 1 menit pada
+\textit{candle} 1 menit atau 5 menit pada \textit{candle} 5 menit, hasilnya
+ditafsirkan bersama efek \textit{bid-ask bounce} pada
+Subbab~\ref{subsec:harga}. Pada kombinasi
 tersebut, sebagian keunggulan terhadap \textit{naive forecast} dapat berasal
 dari pantulan harga, bukan dari arah pergerakan pasar.
 

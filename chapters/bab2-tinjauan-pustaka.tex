@@ -7,6 +7,8 @@
 % v4.1 (5 Des 2026): narasi kerangka pemikiran mengikuti rumusan masalah
 % Bab I v5.4 (penerapan -> time frame dan horizon terbaik -> evaluasi).
 % v4.2 (5 Des 2026): nama penulis sebelum sitasi di subbab 2.1.
+% v4.5 (9 Des 2026): perbaikan review Bab I--III v2 (B1, D3): nama ukuran
+% pada Persamaan eq:maenaive menjadi MAE relatif; baris sumber dipatahkan.
 % v4.4 (8 Des 2026): perbaikan review Bab I--III v1 (B1): pembanding data
 % latih lebih pendek masuk narasi kerangka pemikiran 2.11.
 % v4.3 (7 Des 2026): perbaikan review Bab I--II v1 (A3, B1, B4, B5, D1):
@@ -985,7 +987,7 @@ Karena nilai MAE bergantung pada skala harga, penelitian ini juga memakai
 ukuran relatif terhadap \textit{naive forecast}. Ukuran tersebut merupakan
 turunan dari \textit{relative MAE} \cite{hyndman2006},
 \begin{equation}
-  \text{MAE vs naive} =
+  \text{MAE relatif} =
   \left(\frac{\text{MAE}_{\text{model}}}{\text{MAE}_{\text{naive}}} - 1\right)
   \times 100\% .
   \label{eq:maenaive}
@@ -995,8 +997,8 @@ turunan dari \textit{relative MAE} \cite{hyndman2006},
   \item[$\text{MAE}_{\text{naive}}$] MAE prediksi \textit{naive forecast}.
 \end{keterangan}
 Nilai negatif berarti prediksi model lebih akurat daripada \textit{naive
-forecast}, sedangkan nilai positif berarti sebaliknya. Nama MAE vs naive dibuat
-sendiri dalam penelitian ini, bukan istilah dari sumber rujukan.
+forecast}, sedangkan nilai positif berarti sebaliknya. Ukuran ini selanjutnya
+disebut MAE relatif terhadap \textit{naive forecast}.
 
 \subsection{\textit{Root Mean Square Error}}
 \label{subsec:rmse}
@@ -1150,8 +1152,8 @@ validasi paling kecil terhadap \textit{naive forecast}.
 Lajur ketiga merupakan evaluasi untuk menjawab rumusan masalah ketiga. Pada
 kombinasi terpilih, XGBoost dengan TPE dibandingkan dengan \textit{naive
 forecast}, pengaturan \textit{default}, metode optimasi lain, model boosting
-lain, serta XGBoost dengan data latih yang lebih pendek. Semua model diukur dengan MAE, RMSE, dan MAPE pada data uji
-yang sama.
+lain, serta XGBoost dengan data latih yang lebih pendek. Semua model diukur
+dengan MAE, RMSE, dan MAPE pada data uji yang sama.
 
 Lajur keempat merupakan hasil yang diharapkan, yaitu \textit{time frame} dan
 horizon yang memberi prediksi XGBoost dengan TPE paling unggul, serta besar
