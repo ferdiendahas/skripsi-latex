@@ -1,4 +1,4 @@
-% G3-7 Skenario pengujian: penelitian pendahuluan -> eksperimen final pada
+% G3-8 Skenario pengujian: penelitian pendahuluan -> eksperimen final pada
 % sembilan kombinasi -> pembanding pada kombinasi terpilih.
 % Menggantikan g3-tahapan-eksperimen (desain empat model setara).
 % Sumber: diolah penulis dari konteks_skripsi_v3.9 ARAH BARU butir 2-4, 9
@@ -6,72 +6,63 @@
 % sitasi. Hasil penelitian pendahuluan sengaja tidak ditulis (butir 10a).
 % CEK: isi kotak pembanding mengikuti usulan lengkap; dipangkas bila dosen
 % memilih pembanding minimal (butir 10c).
-\begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
-    blok/.style={draw,rectangle,align=left,inner sep=3pt,text width=94mm,
+% v2 (9 Des 2026): satu halaman penuh, tiga blok bertumpuk, label pendek,
+% huruf \small; keterangan kalimat dipindah ke narasi 3.10.
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,
+    blok/.style={draw,rectangle,align=left,inner sep=4pt,text width=102mm,
       anchor=north west},
-    sel/.style={draw,rectangle,minimum width=15mm,minimum height=6.5mm,
-      align=center,inner sep=0pt,font=\scriptsize},
-    kepala/.style={sel,fill=black!10,font=\scriptsize\bfseries},
-    ket/.style={font=\scriptsize\itshape,align=center,text width=16mm},
-    panah/.style={-{Stealth[length=2mm]}}]
+    sel/.style={draw,rectangle,minimum width=16mm,minimum height=8mm,
+      align=center,inner sep=0pt},
+    kepala/.style={sel,fill=black!10,font=\small\bfseries},
+    ket/.style={align=center,text width=14mm},
+    panah/.style={-{Stealth[length=2.4mm]}}]
 
   % ================= (a) penelitian pendahuluan =================
-  \node[blok] (pend) at (0,0)
-    {\textbf{(a) Penelitian pendahuluan}
-       {\scriptsize(data 10 Okt -- 9 Nov 2026)}\\[2pt]
-     {\scriptsize
-     Tahap 1\quad pilih \textit{time frame} dan horizon
-       (sembilan kombinasi, empat model)\\
-     Tahap 2\quad pilih metode optimasi (sembilan pengaturan, empat model)\\
-     Tahap 3\quad pilih panjang data latih (80\%, 70\%, dan 60\%)\\[1pt]
-     \textbf{keluaran}\quad model dan metode optimasi yang menjadi fokus}};
+  \node[blok,minimum height=34mm] (pend) at (0,0)
+    {\textbf{(a) Penelitian pendahuluan}\\[3pt]
+     Tahap 1\quad \textit{time frame} dan horizon\\[1pt]
+     Tahap 2\quad metode optimasi\\[1pt]
+     Tahap 3\quad panjang data latih\\[3pt]
+     keluaran\quad $\rightarrow$ XGBoost dengan TPE};
 
   % ================= (b) eksperimen final =================
-  \node[font=\footnotesize,anchor=north west] at (1,31)
-    {\textbf{(b) Eksperimen final}
-     {\scriptsize(XGBoost dengan TPE; data 10 Okt 2026 -- 10 Feb 2027)}};
-  \node[kepala,minimum width=19mm] at (14.5,40) {\textit{time frame}};
-  \foreach \h/\x in {1/31.5,5/46.5,15/61.5,30/76.5,60/91.5}{
-    \node[kepala] at (\x,40) {$h = \h$};
+  \draw (0,42) rectangle (110,100);
+  \node[anchor=north west] at (3,44) {\textbf{(b) Eksperimen final}};
+  \node[kepala,minimum width=22mm] at (16,58) {\textit{time frame}};
+  \foreach \h/\x in {1/35,5/51,15/67,30/83,60/99}{
+    \node[kepala] at (\x,58) {$h = \h$};
   }
-  \node[kepala,minimum width=19mm] at (14.5,46.5) {1 menit};
-  \foreach \x in {31.5,46.5,61.5,76.5,91.5}{\node[sel] at (\x,46.5) {TPE};}
-  \node[kepala,minimum width=19mm] at (14.5,53) {5 menit};
-  \node[sel,fill=black!5] at (31.5,53) {--};
-  \foreach \x in {46.5,61.5,76.5,91.5}{\node[sel] at (\x,53) {TPE};}
-  \node[font=\scriptsize,anchor=north west,align=left,text width=94mm] at (1,57.5)
-    {$h$ = horizon prediksi (menit). Horizon 1 menit hanya untuk
-     \textit{candle} 1 menit, sehingga terdapat sembilan kombinasi.};
-  \draw (0,30) rectangle (100,66);
-
-  % pilih kombinasi
-  \node[blok,align=center,font=\scriptsize] (pilih) at (0,71)
-    {kombinasi terpilih = kombinasi dengan MAE validasi paling kecil terhadap
-     \textit{naive forecast}};
+  \node[kepala,minimum width=22mm] at (16,66) {1 menit};
+  \foreach \x in {35,51,67,83,99}{\node[sel] at (\x,66) {TPE};}
+  \node[kepala,minimum width=22mm] at (16,74) {5 menit};
+  \node[sel,fill=black!5] at (35,74) {--};
+  \foreach \x in {51,67,83,99}{\node[sel] at (\x,74) {TPE};}
+  \node[anchor=north west] at (5,79)
+    {-- \ = horizon 1 menit hanya pada \textit{candle} 1 menit};
+  \node[draw,anchor=north west,text width=94mm,align=center,inner sep=3pt,
+        minimum height=10mm] at (8,87)
+    {kombinasi terpilih: MAE validasi terkecil terhadap \textit{naive forecast}};
 
   % ================= (c) pembanding =================
-  \node[blok] (banding) at (0,84)
-    {\textbf{(c) Pembanding pada kombinasi terpilih}\\[2pt]
-     {\scriptsize
-     $\bullet$ \textit{naive forecast}\\
-     $\bullet$ XGBoost dengan pengaturan \textit{default}\\
-     $\bullet$ XGBoost dengan Grid Search, Random Search, CMA-ES, GA, GP,
-       dan PSO\\
-     $\bullet$ LightGBM, CatBoost, dan AdaBoost dengan TPE\\
-     $\bullet$ XGBoost dengan data latih 70\% dan 60\%}};
+  \node[blok,minimum height=46mm] (banding) at (0,110)
+    {\textbf{(c) Pembanding pada kombinasi terpilih}\\[3pt]
+     $\bullet$ \textit{naive forecast}\\[1pt]
+     $\bullet$ XGBoost \textit{default}\\[1pt]
+     $\bullet$ enam metode optimasi lain\\[1pt]
+     $\bullet$ LightGBM, CatBoost, AdaBoost\\[1pt]
+     $\bullet$ data latih 70\% dan 60\%};
 
-  \node[blok,align=center,font=\scriptsize] (eval) at (0,115)
-    {evaluasi MAE, RMSE, dan MAPE pada data uji yang sama};
+  \node[blok,align=center,minimum height=12mm] (eval) at (0,164)
+    {MAE, RMSE, dan MAPE pada data uji};
 
   % garis alir antarblok
-  \draw[panah] (50,0 |- pend.south) -- (50,30);
-  \draw[panah] (50,66) -- (50,0 |- pilih.north);
-  \draw[panah] (50,0 |- pilih.south) -- (50,0 |- banding.north);
-  \draw[panah] (50,0 |- banding.south) -- (50,0 |- eval.north);
+  \draw[panah] (55,34) -- (55,42);
+  \draw[panah] (55,100) -- (55,110);
+  \draw[panah] (55,156) -- (55,164);
 
   % ================= label rumusan masalah =================
-  \draw[decorate,decoration={brace,amplitude=2mm}] (103,30) -- (103,78)
-    node[ket,midway,anchor=west,xshift=2.5mm] {rumusan masalah pertama dan kedua};
-  \draw[decorate,decoration={brace,amplitude=2mm}] (103,84) -- (103,121)
-    node[ket,midway,anchor=west,xshift=2.5mm] {rumusan masalah ketiga};
+  \draw[decorate,decoration={brace,amplitude=2mm}] (112,42) -- (112,100)
+    node[ket,midway,anchor=west,xshift=2.5mm] {RM 1--2};
+  \draw[decorate,decoration={brace,amplitude=2mm}] (112,110) -- (112,176)
+    node[ket,midway,anchor=west,xshift=2.5mm] {RM 3};
 \end{tikzpicture}

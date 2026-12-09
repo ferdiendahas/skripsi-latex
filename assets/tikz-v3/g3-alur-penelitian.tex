@@ -1,89 +1,71 @@
-% G3-1 Diagram alir penelitian (dua kolom, disambung dengan penghubung A).
+% G3-1 Diagram alir penelitian (satu kolom, satu halaman penuh).
 % Simbol mengikuti ISO 5807:1985 (Tabel simbol di Bab II): terminal, proses,
 % proses terdefinisi, keputusan, data, penyimpanan akses langsung, dokumen,
-% penghubung, garis alir. Sumber: diolah penulis (gambar Bab III, tanpa
+% garis alir. Sumber: diolah penulis (gambar Bab III, tanpa
 % sitasi). Alur: penelitian pendahuluan -> eksperimen final 9 kombinasi ->
 % pemilihan kombinasi -> pembanding -> evaluasi (Bab I v5.2, brief sinkron
 % Bab II-III v1). Proses terdefinisi "Penelitian pendahuluan" dirinci di
 % Subbab 3.8; "Optimasi XGBoost dengan TPE" dirinci pada g3-alur-tpe.
-\begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
-    terminal/.style={draw,rectangle,rounded corners=3mm,minimum width=24mm,
-      minimum height=6.5mm,align=center},
-    proses/.style={draw,rectangle,text width=52mm,align=center,inner sep=2pt,
-      minimum height=9mm},
-    terdefinisi/.style={proses,text width=46mm,minimum width=56mm,
+% v2 (9 Des 2026): satu kolom tanpa penghubung A; sub-keterangan setiap
+% langkah dipindah ke narasi 3.2; huruf \small.
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,
+    terminal/.style={draw,rectangle,rounded corners=3mm,minimum width=28mm,
+      minimum height=7mm,align=center},
+    proses/.style={draw,rectangle,minimum width=70mm,align=center,
+      inner sep=2pt,minimum height=8mm},
+    terdefinisi/.style={proses,
       append after command={
-        ([xshift=1.6mm]\tikzlastnode.north west) edge[-]
-        ([xshift=1.6mm]\tikzlastnode.south west)
-        ([xshift=-1.6mm]\tikzlastnode.north east) edge[-]
-        ([xshift=-1.6mm]\tikzlastnode.south east)}},
+        ([xshift=2mm]\tikzlastnode.north west) edge[-]
+        ([xshift=2mm]\tikzlastnode.south west)
+        ([xshift=-2mm]\tikzlastnode.north east) edge[-]
+        ([xshift=-2mm]\tikzlastnode.south east)}},
     data/.style={draw,trapezium,trapezium left angle=72,trapezium right angle=108,
-      trapezium stretches body,text width=36mm,align=center,inner sep=1.5pt,
-      minimum height=6.5mm},
+      trapezium stretches body,minimum width=44mm,align=center,inner sep=1.5pt,
+      minimum height=7mm},
     % ISO 5807: penyimpanan akses langsung digambar silinder rebah
     % (kartu L1, v3.12).
-    simpan/.style={draw,cylinder,shape border rotate=0,aspect=0.35,
-      minimum width=10mm,minimum height=30mm,align=center,inner sep=1pt},
-    putusan/.style={draw,diamond,aspect=3.2,align=center,inner sep=0pt,
-      text width=30mm,font=\scriptsize},
-    hubung/.style={draw,circle,minimum size=6mm,inner sep=0pt},
-    ket/.style={font=\scriptsize},
+    simpan/.style={draw,cylinder,shape border rotate=0,aspect=0.3,
+      minimum width=8mm,minimum height=36mm,align=center,inner sep=1pt},
+    putusan/.style={draw,diamond,aspect=4,align=center,inner sep=0pt,
+      text width=40mm},
+    ket/.style={},
     panah/.style={-{Stealth[length=2mm]}}]
 
-  % ======================= kolom kiri =======================
-  \node[terminal] (mulai) at (30,0) {Mulai};
-  \node[proses,below=4mm of mulai] (lit)
-    {1. Studi literatur\\{\scriptsize penelitian terdahulu dan teori}};
-  \node[data,below=4mm of lit] (api) {API publik Indodax};
-  \node[proses,below=4mm of api] (kumpul)
-    {2. Pengumpulan data\\{\scriptsize \textit{candle} 1 menit, setiap menit}};
-  \node[simpan,below=4mm of kumpul] (db) {basis data\\SQLite};
-  \node[terdefinisi,below=4mm of db] (pend)
-    {3. Penelitian pendahuluan\\{\scriptsize data 10 Okt -- 9 Nov 2026}};
-  \node[proses,below=4mm of pend] (prap)
-    {4. Praproses data\\{\scriptsize \textit{candle} 1 dan 5 menit\\
-     10 Okt 2026 -- 10 Feb 2027}};
-  \node[proses,below=4mm of prap] (fitur)
-    {5. Pembentukan fitur dan target};
-  \node[hubung,below=4mm of fitur] (A1) {A};
-
-  % ======================= kolom kanan =======================
-  \node[hubung] (A2) at (96,0) {A};
-  \node[proses,below=4mm of A2] (bagi)
-    {6. Pembagian data\\{\scriptsize data latih dan data uji, \textit{purging}}};
-  \node[terdefinisi,below=4mm of bagi] (opt)
-    {7. Optimasi XGBoost dengan TPE\\{\scriptsize satu kombinasi
-     \textit{time frame} dan horizon}};
-  \node[putusan,below=4mm of opt] (cek)
-    {sembilan kombinasi\\sudah dijalankan?};
-  \node[proses,below=5mm of cek] (pilih)
-    {8. Pemilihan kombinasi\\{\scriptsize MAE validasi terhadap
-     \textit{naive forecast}}};
-  \node[proses,below=4mm of pilih] (banding)
-    {9. Pengujian pembanding\\{\scriptsize pada kombinasi terpilih}};
-  \node[proses,below=4mm of banding] (eval)
-    {10. Evaluasi pada data uji\\{\scriptsize MAE, RMSE, MAPE}};
-  \node[draw,minimum width=44mm,minimum height=9mm,below=4mm of eval]
+  \node[terminal] (mulai) at (0,0) {Mulai};
+  \node[proses,below=4mm of mulai]      (lit)     {1. Studi literatur};
+  \node[data,below=4mm of lit]          (api)     {API publik Indodax};
+  \node[proses,below=4mm of api]        (kumpul)  {2. Pengumpulan data};
+  \node[simpan,below=4mm of kumpul]     (db)      {basis data SQLite};
+  \node[terdefinisi,below=4mm of db]    (pend)    {3. Penelitian pendahuluan};
+  \node[proses,below=4mm of pend]       (prap)    {4. Praproses data};
+  \node[proses,below=4mm of prap]       (fitur)   {5. Pembentukan fitur dan target};
+  \node[proses,below=4mm of fitur]      (bagi)    {6. Pembagian data};
+  \node[terdefinisi,below=4mm of bagi]  (opt)     {7. Optimasi XGBoost dengan TPE};
+  \node[putusan,below=4mm of opt]       (cek)     {sembilan kombinasi\\sudah dijalankan?};
+  \node[proses,below=5mm of cek]        (pilih)   {8. Pemilihan kombinasi};
+  \node[proses,below=4mm of pilih]      (banding) {9. Pengujian pembanding};
+  \node[proses,below=4mm of banding]    (eval)    {10. Evaluasi pada data uji};
+  \node[draw,minimum width=56mm,minimum height=9mm,below=4mm of eval]
     (hasil) {};
   % bentuk dokumen: alas bergelombang
   \fill[white] ([yshift=-0.3mm]hasil.south west) rectangle
     ([yshift=0.6mm]hasil.south east);
   \draw ([yshift=0.3mm]hasil.south west)
-    .. controls ([xshift=11mm,yshift=-2.2mm]hasil.south west)
-       and ([xshift=-11mm,yshift=2.2mm]hasil.south east)
+    .. controls ([xshift=14mm,yshift=-2.2mm]hasil.south west)
+       and ([xshift=-14mm,yshift=2.2mm]hasil.south east)
     .. ([yshift=0.3mm]hasil.south east);
   \node at ([yshift=0.6mm]hasil.center) {laporan hasil penelitian};
   \node[terminal,below=4mm of hasil] (selesai) {Selesai};
 
   % ======================= garis alir =======================
   \foreach \a/\b in {mulai/lit,lit/api,api/kumpul,kumpul/db,db/pend,pend/prap,
-                     prap/fitur,fitur/A1,A2/bagi,bagi/opt,opt/cek,pilih/banding,
+                     prap/fitur,fitur/bagi,bagi/opt,opt/cek,pilih/banding,
                      banding/eval,eval/hasil}{
     \draw[panah] (\a) -- (\b);
   }
   \draw[panah] ([yshift=1.2mm]hasil.south) -- (selesai);
   \draw[panah] (cek.south) -- node[ket,anchor=west] {ya} (pilih.north);
-  \draw[panah] (cek.east) -- node[ket,anchor=south,pos=0.5] {tidak}
-    ++(6,0) |- (opt.east);
+  \draw[panah] (cek.east) -- node[ket,anchor=south,pos=0.4] {tidak}
+    ++(8,0) |- (opt.east);
 
 \end{tikzpicture}

@@ -4,6 +4,7 @@
 % g(x) = densitas sisanya; kandidat berikutnya dipilih yang rasio
 % g(x)/l(x)-nya kecil. Titik dan kurva ilustratif (koordinat tetap), tanpa
 % angka pada sumbu. Caption Bab II: "... \cite{bergstra2011}".
+% v2 (9 Des 2026): huruf footnotesize, judul panel pendek, legenda dikurangi.
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
     baik/.style={fill=black,circle,inner sep=0pt,minimum size=1.8mm},
     lain/.style={draw=black,fill=white,circle,inner sep=0pt,minimum size=1.8mm},
@@ -11,51 +12,44 @@
 
   % ===================== panel (a) riwayat trial =====================
   \begin{scope}
-    \draw[panah] (0,0) -- (54,0) node[anchor=west,font=\scriptsize] {$\theta$};
-    \draw[panah] (0,0) -- (0,42) node[anchor=south,font=\scriptsize]
+    \draw[panah] (0,0) -- (54,0) node[anchor=west] {$\theta$};
+    \draw[panah] (0,0) -- (0,42) node[anchor=south]
       {\textit{loss} validasi $y$};
     % garis ambang y*
     \draw[dashed] (0,14) -- (52,14);
-    \node[anchor=south east,font=\scriptsize] at (52,14)
-      {$y^{*}$ (kuantil $\gamma_{\text{TPE}}$)};
+    \node[anchor=south east] at (52,14) {$y^{*}$};
     % kelompok baik (loss < y*)
     \foreach \x/\y in {28/9, 33/6, 36/11, 31/12}{\node[baik] at (\x,\y) {};}
     % kelompok lain
     \foreach \x/\y in {5/30, 10/22, 15/35, 20/18, 42/26, 47/33, 24/27, 45/20}
       {\node[lain] at (\x,\y) {};}
-    \node[anchor=north,align=center] at (27,-7)
-      {(a) riwayat \textit{trial} dibagi pada $y^{*}$};
+    \node[anchor=north,font=\small\bfseries] at (27,-7)
+      {(a) Riwayat \textit{trial}};
   \end{scope}
 
   % ===================== panel (b) dua densitas =====================
-  \begin{scope}[xshift=66mm]
-    \draw[panah] (0,0) -- (54,0) node[anchor=west,font=\scriptsize] {$\theta$};
-    \draw[panah] (0,0) -- (0,42) node[anchor=south,font=\scriptsize]
-      {densitas};
+  \begin{scope}[xshift=62mm]
+    \draw[panah] (0,0) -- (54,0) node[anchor=west] {$\theta$};
+    \draw[panah] (0,0) -- (0,42) node[anchor=south] {densitas};
     % l(x): dari trial baik, sempit
     \draw[thick,domain=0:52,samples=80,smooth]
       plot (\x,{30*exp(-((\x-32)/5.5)^2)});
     % g(x): dari trial lain, lebar
     \draw[thick,dashed,domain=0:52,samples=80,smooth]
       plot (\x,{13*exp(-((\x-24)/15)^2)});
-    \node[anchor=west,font=\scriptsize] at (37,26) {$\ell(\theta)$};
-    \node[anchor=south,font=\scriptsize] at (12,10) {$g(\theta)$};
+    \node[anchor=west] at (37,26) {$\ell(\theta)$};
+    \node[anchor=south] at (12,10) {$g(\theta)$};
     % kandidat berikutnya
     \draw[densely dotted] (33,0) -- (33,30);
     \fill (33,0) circle (0.9mm);
-    \node[anchor=north,font=\scriptsize] at (33,-1)
-      {$\theta$ berikutnya};
-    \node[anchor=north,align=center] at (27,-7)
-      {(b) $\theta$ dengan $g(\theta)/\ell(\theta)$ terkecil dicoba};
+    \node[anchor=north] at (33,-1) {$\theta$ berikutnya};
+    \node[anchor=north,font=\small\bfseries] at (27,-9)
+      {(b) Sebaran $\ell(\theta)$ dan $g(\theta)$};
   \end{scope}
 
   % legenda
-  \node[baik] at (2,-20) {};
-  \node[anchor=west,font=\scriptsize] at (4,-20) {\textit{trial} dengan $y < y^{*}$};
-  \node[lain] at (34,-20) {};
-  \node[anchor=west,font=\scriptsize] at (36,-20) {\textit{trial} lain};
-  \draw[thick] (58,-20) -- (66,-20);
-  \node[anchor=west,font=\scriptsize] at (67,-20) {$\ell(\theta)$};
-  \draw[thick,dashed] (80,-20) -- (88,-20);
-  \node[anchor=west,font=\scriptsize] at (89,-20) {$g(\theta)$};
+  \node[baik] at (14,-22) {};
+  \node[anchor=west] at (16,-22) {\textit{trial} dengan $y < y^{*}$};
+  \node[lain] at (62,-22) {};
+  \node[anchor=west] at (64,-22) {\textit{trial} lain};
 \end{tikzpicture}

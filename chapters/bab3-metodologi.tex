@@ -68,7 +68,7 @@ Tahapan penelitian ini terdiri atas sepuluh langkah. Alurnya ditunjukkan dalam
 bentuk diagram alir pada Gambar~\ref{fig:alur}. Simbol yang dipakai mengikuti
 simbol baku pada Tabel~\ref{tab:simbol}.
 
-\begin{figure}[!htbp]
+\begin{figure}[p]
   \centering
   \gambartikz{assets/tikz-v3/g3-alur-penelitian}
   \caption{Diagram Alir Penelitian}
@@ -232,7 +232,10 @@ naik turun yang tidak teratur. Bagian (b) menunjukkan bahwa \textit{return}
 1 menit berpusat di sekitar nol. Sekitar 35\% \textit{return} bernilai tepat
 nol, karena harga penutupan tidak berubah dari menit sebelumnya. Sebagian
 kecil \textit{return} berada jauh dari nol, sehingga ekor sebarannya lebih
-tebal daripada sebaran normal.
+tebal daripada sebaran normal. Batang paling kiri dan paling kanan memuat
+seluruh \textit{return} di luar $\pm$20 bp. Sumbu tegak bagian (b) dipotong
+pada 20\%, dan batang pada nol yang mencapai 56\% diberi angka di atasnya,
+supaya bentuk ekor sebarannya tetap terlihat.
 % Angka dari assets/data/ringkasan_data.txt (harga close): harga 1.335,5 -
 % 1.524,5 juta, return nol 34,8%, kurtosis berlebih 50,4.
 
@@ -744,7 +747,7 @@ Skenario pengujian terdiri atas penelitian pendahuluan, eksperimen final pada
 sembilan kombinasi, dan pengujian pembanding pada kombinasi terpilih.
 Ketiganya ditunjukkan pada Gambar~\ref{fig:skenario}.
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
   \centering
   \gambartikz{assets/tikz-v3/g3-skenario}
   \caption{Skenario Pengujian}

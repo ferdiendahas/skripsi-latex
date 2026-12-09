@@ -1,21 +1,21 @@
 % G2-2 Gradient boosting: penambahan pohon secara bertahap.
 % Sumber: diadaptasi dari friedman2001 (pers. 36, hlm. 1203).
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
-    kotak/.style={draw,minimum width=17mm,minimum height=11mm,inner sep=1pt,
+    kotak/.style={draw,minimum width=16mm,minimum height=12.5mm,inner sep=1pt,
       align=center},
     awal/.style={kotak,fill=black!10},
-    res/.style={draw,dashed,minimum width=17mm,minimum height=11mm,
+    res/.style={draw,dashed,minimum width=16mm,minimum height=12.5mm,
       inner sep=1pt,align=center},
     panah/.style={-{Stealth[length=2mm]}}]
 
   % --- rantai: model awal, residual, dan pohon (jarak antar pusat 19mm) ---
   \node[awal]  (f0) at (11,0)  {model awal\\$F_0(x)$};
-  \node[res]   (r0) at (30,0)  {residual\\$r^{(0)}$};
-  \node[kotak] (t1) at (49,0)  {pohon 1\\$f_1(x)$};
-  \node[res]   (r1) at (68,0)  {residual\\$r^{(1)}$};
-  \node[kotak] (t2) at (87,0)  {pohon 2\\$f_2(x)$};
-  \node        (dd) at (102,0) {$\cdots$};
-  \node[kotak] (tm) at (117,0) {pohon $M$\\$f_M(x)$};
+  \node[res]   (r0) at (31,0)  {residual\\$r^{(0)}$};
+  \node[kotak] (t1) at (51,0)  {pohon 1\\$f_1(x)$};
+  \node[res]   (r1) at (71,0)  {residual\\$r^{(1)}$};
+  \node[kotak] (t2) at (91,0)  {pohon 2\\$f_2(x)$};
+  \node        (dd) at (107,0) {$\cdots$};
+  \node[kotak] (tm) at (123,0) {pohon $M$\\$f_M(x)$};
 
   \draw[panah] (f0) -- (r0);
   \draw[panah] (r0) -- (t1);
@@ -25,14 +25,14 @@
   \draw[panah] (dd) -- (tm);
 
   % --- penggabungan: semua komponen turun ke satu garis, lalu ke model akhir ---
-  \draw (11,6) -- (11,22);
-  \draw (49,6) -- (49,22);
-  \draw (87,6) -- (87,22);
-  \draw (117,6) -- (117,22);
-  \draw (11,22) -- (117,22);
-  \draw[panah] (64,22) -- (64,30);
+  \draw (11,7) -- (11,22);
+  \draw (51,7) -- (51,22);
+  \draw (91,7) -- (91,22);
+  \draw (123,7) -- (123,22);
+  \draw (11,22) -- (123,22);
+  \draw[panah] (67,22) -- (67,30);
 
-  \node[kotak,minimum width=104mm,minimum height=13mm] (fm) at (64,37)
+  \node[kotak,minimum width=112mm,minimum height=13mm] (fm) at (67,37)
     {\textbf{model akhir}\\[1pt]
      $F_M(x) = F_0(x) + \sum_{m=1}^{M} \nu\,\rho_m\,f_m(x)$};
 

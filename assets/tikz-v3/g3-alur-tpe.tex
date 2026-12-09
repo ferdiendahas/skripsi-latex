@@ -5,6 +5,7 @@
 % TPESampler(seed, n_startup_trials=10); objektif = rata-rata MAE harga
 % pada 5 fold walk-forward). Gambar Bab III, tanpa sitasi.
 % CEK: butir 10e (tuning ulang di eksperimen final) menunggu dosen.
+% v2 (9 Des 2026): catatan samping dipindah ke narasi; huruf footnotesize.
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
     terminal/.style={draw,rectangle,rounded corners=3mm,minimum width=24mm,
       minimum height=6.5mm,align=center},
@@ -13,10 +14,9 @@
     data/.style={draw,trapezium,trapezium left angle=72,trapezium right angle=108,
       trapezium stretches body,text width=50mm,align=center,inner sep=1.5pt,
       minimum height=6.5mm},
-    putusan/.style={draw,diamond,aspect=3.2,align=center,inner sep=0pt,
-      text width=30mm,font=\scriptsize},
-    ket/.style={font=\scriptsize},
-    catatan/.style={font=\scriptsize,align=left,text width=40mm,anchor=west},
+    putusan/.style={draw,diamond,aspect=3.4,align=center,inner sep=0pt,
+      text width=32mm},
+    ket/.style={},
     panah/.style={-{Stealth[length=2mm]}}]
 
   \node[terminal] (mulai) at (40,0) {Mulai};
@@ -27,8 +27,7 @@
   \node[proses,below=4mm of ruang] (usul)
     {b. TPE mengusulkan satu konfigurasi};
   \node[proses,below=4mm of usul] (latih)
-    {c. Latih dan validasi XGBoost\\{\scriptsize \textit{walk-forward} 5 \textit{fold},
-     \textit{purging}}};
+    {c. Latih dan validasi XGBoost\\\textit{walk-forward} 5 \textit{fold}};
   \node[proses,below=4mm of latih] (mae)
     {d. Hitung rata-rata MAE validasi};
   \node[proses,below=4mm of mae] (catat)
@@ -48,12 +47,5 @@
   }
   \draw[panah] (cek.south) -- node[ket,anchor=west] {ya} (terbaik.north);
   \draw[panah] (cek.west) -- node[ket,anchor=south,pos=0.5] {tidak}
-    ++(-8,0) |- (usul.west);
-
-  % catatan di kanan
-  \node[catatan] at ([xshift=4mm]usul.east)
-    {10 \textit{trial} pertama diambil acak, berikutnya dipandu
-     $\ell(\theta)$ dan $g(\theta)$};
-  \node[catatan] at ([xshift=4mm]latih.east)
-    {data validasi selalu sesudah data latih pada setiap \textit{fold}};
+    ++(-10,0) |- (usul.west);
 \end{tikzpicture}

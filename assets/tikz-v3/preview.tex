@@ -1,6 +1,10 @@
 % Pratinjau gambar TikZ skripsi v3.0 -- satu gambar per halaman.
 % Kelas dan preambul sama dengan praskripsi.tex. Opsi `ketat` DIHAPUS di sini
 % supaya pratinjau tetap bisa dikompilasi tanpa font Times New Roman/Arial.
+% Nomor pratinjau mengikuti nomor gambar di PDF naskah (v3.1.2).
+% Kompilasi dari akar repo supaya berkas data g3-statistik-data terbaca:
+%   TEXINPUTS=assets/tikz-v3: xelatex -output-directory=build \
+%       assets/tikz-v3/preview.tex
 \documentclass[jenis=praskripsi]{upnjatim-skripsi}
 \input{metadata}
 
@@ -34,14 +38,16 @@
 \pratinjau{G2-10 \quad \texttt{g2-kerangka-pemikiran}}{g2-kerangka-pemikiran}
 \pratinjau{G3-1 \quad \texttt{g3-alur-penelitian}}{g3-alur-penelitian}
 \pratinjau{G3-2 \quad \texttt{g3-pengumpulan-data}}{g3-pengumpulan-data}
-\pratinjau{G3-3 \quad \texttt{g3-fitur-target}}{g3-fitur-target}
-\pratinjau{G3-4 \quad \texttt{g3-split-purging}}{g3-split-purging}
-\pratinjau{G3-5 \quad \texttt{g3-walk-forward}}{g3-walk-forward}
+\pratinjau{G3-3 \quad \texttt{g3-statistik-data}}{g3-statistik-data}
+\pratinjau{G3-4 \quad \texttt{g3-fitur-target}}{g3-fitur-target}
+\pratinjau{G3-5 \quad \texttt{g3-split-purging}}{g3-split-purging}
 \pratinjau{G3-6 \quad \texttt{g3-alur-tpe}}{g3-alur-tpe}
-\pratinjau{G3-7 \quad \texttt{g3-skenario}}{g3-skenario}
+\pratinjau{G3-7 \quad \texttt{g3-walk-forward}}{g3-walk-forward}
+\pratinjau{G3-8 \quad \texttt{g3-skenario}}{g3-skenario}
 % Tabel simbol ISO 5807:1985 (Bab II).
 \begin{center}\input{t2-simbol-iso}\end{center}\clearpage
-% Tidak dipakai lagi sejak brief sinkron Bab II-III v1 (4 Des 2026):
+% Tidak dipakai lagi sejak brief sinkron Bab II-III v1 (4 Des 2026); sejak
+% 9 Des 2026 berkasnya dipindah ke assets/tikz-v3/arsip/:
 % g2-leafwise-levelwise, g2-pohon-simetris, g2-adaboost-r2, g3-tahapan-eksperimen.
 
 \end{document}

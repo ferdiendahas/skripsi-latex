@@ -35,15 +35,13 @@
 
   % keterangan h
   \draw[|-|] (14,36.5) -- (38,36.5);
-  \node[anchor=south,font=\scriptsize] at (26,36.5) {$h$};
+  \node[anchor=south] at (26,36.5) {$h$};
 
   % legenda
   \fill (2,-15) circle (0.9mm);
   \draw[thick] (2,-15) -- (14,-15);
   \draw (14,-16.5) -- (14,-13.5);
-  \node[anchor=west,font=\scriptsize] at (16,-15)
-    {label baris latih, dari $t$ sampai $t+h$};
+  \node[anchor=west] at (16,-15) {rentang $t$ sampai $t+h$};
   \node[buang,minimum width=12mm,inner sep=0pt,anchor=west] at (70,-15) {};
-  \node[anchor=west,font=\scriptsize] at (83,-15)
-    {dibuang (\textit{purging})};
+  \node[anchor=west] at (83,-15) {dibuang (\textit{purging})};
 \end{tikzpicture}

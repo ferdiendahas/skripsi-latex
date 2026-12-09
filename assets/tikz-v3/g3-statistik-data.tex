@@ -17,12 +17,14 @@
       width=0.86\textwidth, height=4.6cm,
       title={(b) Sebaran \textit{return} logaritmik 1 menit},
       title style={font=\footnotesize},
-      xlabel={\textit{Return} (bp); bin tepi memuat nilai di luar $\pm$20 bp},
+      xlabel={\textit{Return} (bp)},
       ylabel={Persentase (\%)},
       label style={font=\footnotesize}, tick label style={font=\footnotesize},
       /pgf/number format/.cd, use comma, 1000 sep={.},
-      ybar, bar width=0.8, xmin=-21, xmax=21, ymin=0]
+      ybar, bar width=0.8, xmin=-21, xmax=21, ymin=0, ymax=20]
     \addplot[draw=black, fill=black!25] table[x=tengah, y=persen]
       {assets/data/hist_return_1m.dat};
+    \node[anchor=west,font=\footnotesize,fill=white,inner sep=1pt]
+      at (axis cs:1.5,18) {56\%};
   \end{axis}
 \end{tikzpicture}

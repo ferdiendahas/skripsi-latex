@@ -1,6 +1,7 @@
 % G2-5 Grid Search dan Random Search pada dua parameter.
 % Sumber: diadaptasi dari bergstra2012 (Gambar 1, hlm. 284).
 % Titik acak ditulis sebagai koordinat tetap (tidak dibangkitkan saat compile).
+% v2 (9 Des 2026): keterangan kalimat di bawah panel dipindah ke narasi.
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
     titik/.style={fill=black,circle,inner sep=0pt,minimum size=1.7mm},
     proy/.style={draw,black!55,densely dotted,line width=0.3pt},
@@ -27,9 +28,7 @@
     \foreach \x in {10.5,21,31.5}{\node[tik] at (\x,-5) {};}
     \foreach \y in {10.5,21,31.5}{\node[tik] at (-5,\y) {};}
 
-    \node[anchor=north,align=center] at (21,-19)
-      {(a) Grid Search\\nilai parameter penting\\[-1pt]
-       yang dicoba sedikit dan berulang};
+    \node[anchor=north,font=\small\bfseries] at (21,-19) {(a) Grid Search};
   \end{scope}
 
   % ===================== panel (b) Random Search =====================
@@ -50,9 +49,7 @@
       \node[tik] at (-5,\y) {};
     }
 
-    \node[anchor=north,align=center] at (21,-19)
-      {(b) Random Search\\setiap \textit{trial} mencoba\\[-1pt]
-       nilai parameter penting yang berbeda};
+    \node[anchor=north,font=\small\bfseries] at (21,-19) {(b) Random Search};
   \end{scope}
 
 \end{tikzpicture}

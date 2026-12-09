@@ -3,64 +3,64 @@
 % diharapkan). Sumber: diolah penulis dari Bab I v5.4 (rumusan masalah opsi 1); kerangka pemikiran
 % merupakan sintesis penulis, sehingga caption tidak memakai sitasi.
 % Narasi per lajur wajib ditulis di bawah gambar (panduan Bab II).
-\begin{tikzpicture}[x=1mm,y=-1mm,font=\scriptsize,
-    lajur/.style={draw,rectangle,fill=black!10,minimum width=21mm,
-      text width=19mm,align=center,inner sep=1pt,font=\footnotesize\bfseries},
-    isi/.style={draw,rectangle,align=center,inner sep=2pt,minimum height=17mm},
+% v2 (9 Des 2026): satu halaman penuh; isi kotak dipendekkan jadi label, dan
+% kalimatnya dipindah ke narasi 2.11; huruf \footnotesize.
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
+    lajur/.style={draw,rectangle,fill=black!10,minimum width=22mm,
+      text width=20mm,align=center,inner sep=1pt,font=\footnotesize\bfseries},
+    isi/.style={draw,rectangle,align=center,inner sep=3pt},
     bingkai/.style={draw,densely dashed,rounded corners=1mm},
-    rm/.style={font=\scriptsize\itshape,anchor=north west},
-    panah/.style={-{Stealth[length=2mm]}}]
+    rm/.style={font=\footnotesize\itshape,anchor=north west},
+    panah/.style={-{Stealth[length=2.4mm]}}]
 
-  % ===================== lajur 1: masalah (y = 0) =====================
-  \node[lajur,minimum height=26mm] at (10.5,0) {Masalah};
-  \draw[bingkai] (23,-13) rectangle (128,13);
-  \node[isi,text width=29mm] at (41,0)
-    {harga BTC/IDR berfluktuasi besar dalam waktu singkat};
-  \node[isi,text width=29mm] at (75.5,0)
-    {\textit{trader} jangka pendek butuh prediksi harga beberapa menit
-     ke depan};
-  \node[isi,text width=29mm] at (110,0)
-    {\textit{naive forecast} sulit dikalahkan; XGBoost \textit{default}
-     lebih lemah; TPE belum diuji pada harga kripto per menit};
+  % ===================== lajur 1: masalah =====================
+  \node[lajur,minimum height=44mm] at (11,24) {Masalah};
+  \draw[bingkai] (24,0) rectangle (132,48);
+  \node[isi,text width=30mm,minimum height=34mm] at (42,24)
+    {Harga BTC/IDR berfluktuasi cepat};
+  \node[isi,text width=30mm,minimum height=34mm] at (78,24)
+    {\textit{Trader} jangka pendek butuh prediksi menit};
+  \node[isi,text width=30mm,minimum height=34mm] at (114,24)
+    {\textit{Naive forecast} sulit dikalahkan; TPE belum diuji pada kripto
+     per menit};
 
-  % ===================== lajur 2: pendekatan (y = 31) =====================
-  \node[lajur,minimum height=26mm] at (10.5,31) {Pendekatan};
-  \draw[bingkai] (23,18) rectangle (128,44);
-  \node[rm] at (25,18.5) {rumusan masalah pertama};
-  \node[rm] at (77,18.5) {rumusan masalah kedua};
-  \node[isi,text width=44mm,minimum height=15mm] (p1) at (50,33)
-    {penerapan XGBoost dengan optimasi TPE pada data \textit{candle}
-     1 dan 5 menit dari API publik Indodax; validasi \textit{walk-forward}
-     dan \textit{purging}};
-  \node[isi,text width=44mm,minimum height=15mm] (p2) at (101,33)
-    {pemilihan \textit{time frame} dan horizon terbaik dari sembilan
-     kombinasi, berdasarkan MAE validasi terhadap \textit{naive forecast}};
+  % ===================== lajur 2: pendekatan =====================
+  \node[lajur,minimum height=42mm] at (11,79) {Pendekatan};
+  \draw[bingkai] (24,56) rectangle (132,102);
+  \node[rm] at (26,57) {rumusan masalah pertama};
+  \node[rm] at (80,57) {rumusan masalah kedua};
+  \node[isi,text width=44mm,minimum height=30mm] (p1) at (52,80)
+    {XGBoost dengan TPE, \textit{candle} 1 dan 5 menit};
+  \node[isi,text width=44mm,minimum height=30mm] (p2) at (104,80)
+    {Pilih \textit{time frame} dan horizon (sembilan kombinasi)};
   \draw[panah] (p1.east) -- (p2.west);
 
-  % ===================== lajur 3: evaluasi (y = 62) =====================
-  \node[lajur,minimum height=26mm] at (10.5,62) {Evaluasi};
-  \draw[bingkai] (23,49) rectangle (128,75);
-  \node[rm] at (25,49.5) {rumusan masalah ketiga};
-  \node[isi,text width=29mm,minimum height=15mm] (e1) at (41,64)
+  % ===================== lajur 3: evaluasi =====================
+  \node[lajur,minimum height=54mm] at (11,140) {Evaluasi};
+  \draw[bingkai] (24,110) rectangle (132,170);
+  \node[rm] at (26,111) {rumusan masalah ketiga};
+  \node[isi,text width=28mm,minimum height=40mm] (e1) at (42,142)
     {XGBoost dengan TPE pada kombinasi terpilih};
-  \node[isi,text width=29mm,minimum height=15mm] (e2) at (75.5,64)
-    {perbandingan dengan \textit{naive forecast}, \textit{default},
-     metode optimasi lain, model boosting lain, dan data latih lebih pendek};
-  \node[isi,text width=29mm,minimum height=15mm] (e3) at (110,64)
-    {MAE, RMSE, dan MAPE pada data uji yang sama};
+  \node[isi,text width=32mm,minimum height=40mm,align=left] (e2) at (78,142)
+    {Pembanding:\\
+     $\bullet$ \textit{naive forecast}\\
+     $\bullet$ \textit{default}\\
+     $\bullet$ 6 metode optimasi\\
+     $\bullet$ 3 model boosting\\
+     $\bullet$ data latih 70/60\%};
+  \node[isi,text width=28mm,minimum height=40mm] (e3) at (114,142)
+    {MAE, RMSE, dan MAPE};
   \draw[panah] (e1.east) -- (e2.west);
   \draw[panah] (e2.east) -- (e3.west);
 
-  % ===================== lajur 4: hasil (y = 90) =====================
-  \node[lajur,minimum height=20mm] at (10.5,90) {Hasil yang\\diharapkan};
-  \draw[bingkai] (23,80) rectangle (128,100);
-  \node[isi,text width=99mm,minimum height=14mm] at (75.5,90)
-    {\textit{time frame} dan horizon dengan prediksi XGBoost dengan TPE paling
-     unggul, serta besar keunggulan atau kekalahannya terhadap
-     \textit{naive forecast} dan pembanding lain};
+  % ===================== lajur 4: hasil =====================
+  \node[lajur,minimum height=26mm] at (11,191) {Hasil yang\\diharapkan};
+  \draw[bingkai] (24,178) rectangle (132,204);
+  \node[isi,text width=96mm,minimum height=18mm] at (78,191)
+    {Kombinasi terbaik dan selisihnya terhadap pembanding};
 
   % ===================== panah antarlajur =====================
-  \draw[panah] (75.5,13) -- (75.5,18);
-  \draw[panah] (75.5,44) -- (75.5,49);
-  \draw[panah] (75.5,75) -- (75.5,80);
+  \draw[panah] (78,48) -- (78,56);
+  \draw[panah] (78,102) -- (78,110);
+  \draw[panah] (78,170) -- (78,178);
 \end{tikzpicture}

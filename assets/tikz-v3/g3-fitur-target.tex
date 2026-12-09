@@ -24,20 +24,12 @@
   \node[bartarget] at (108,0) {};
 
   % --- label waktu, tepat di bawah bar ---
-  \node[font=\small] at (72,6) {$t$};
-  \node[font=\small] at (108,6) {$t+h$};
+  \node[align=center] at (72,8) {\textit{candle} $t$\\(sekarang)};
+  \node[align=center] at (108,8) {\textit{candle}\\$t+h$};
 
   % --- panah target, di bawah label waktu ---
-  \draw[panah] (72,12) .. controls (84,22) and (96,22) .. (107,13);
-  \node[anchor=north,align=center] at (90,23)
+  \draw[panah] (72,16) .. controls (84,27) and (96,27) .. (107,17);
+  \node[anchor=north,align=center] at (90,28)
     {\textbf{target}\quad $r_{t,h} = \ln(P_{t+h}/P_t)$};
-
-  % --- legenda, satu baris ---
-  \node[barlalu] at (4,38) {};
-  \node[anchor=west] at (9,38) {\textit{candle} masa lalu};
-  \node[bar,fill=black!35] at (44,38) {};
-  \node[anchor=west] at (49,38) {\textit{candle} sekarang ($t$)};
-  \node[bartarget] at (92,38) {};
-  \node[anchor=west] at (97,38) {\textit{candle} target};
 
 \end{tikzpicture}
