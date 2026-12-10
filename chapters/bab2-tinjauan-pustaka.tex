@@ -710,8 +710,7 @@ Optimasi \textit{hyperparameter} merupakan proses mencari nilai
 percobaan satu konfigurasi \textit{hyperparameter} disebut \textit{trial}.
 Setiap \textit{trial} dinilai dengan validasi pada data latih, dan cara memilih
 konfigurasi yang dicoba disebut metode optimasi. Subbab ini membahas TPE
-sebagai metode utama, lalu metode pembanding dan \textit{framework} yang
-dipakai.
+sebagai metode utama, lalu metode pembanding yang dipakai.
 
 \subsection{\textit{Tree-structured Parzen Estimator}}
 \label{subsec:tpe}
@@ -843,20 +842,6 @@ kelompok \cite{kennedy1995}. Setiap partikel mewakili satu konfigurasi dan
 bergerak menuju posisi terbaiknya sendiri serta posisi terbaik seluruh
 kelompok. Pada pustaka Nevergrad, setiap partikel juga memiliki inersia
 \cite{nevergradoptimizers}.
-
-\subsection{\textit{Framework} Optimasi}
-\label{subsec:framework}
-% [kartu F3, F7, F14, F19, F20, F16]
-\textit{Framework} optimasi merupakan pustaka perangkat lunak yang menyediakan
-satu atau beberapa metode optimasi. Penelitian ini memakai tiga
-\textit{framework}. Optuna menyediakan Grid Search, Random Search, TPE,
-CMA-ES, dan NSGA-II, dan ruang pencariannya ditulis langsung di dalam program
-\cite{akiba2019,optunadocs}. Scikit-optimize menjalankan Bayesian Optimization dengan GP
-\cite{skopt2024,bischl2023}. Nevergrad merupakan pustaka optimasi tanpa gradien
-yang menyediakan PSO \cite{nevergrad2018}. Ketiga \textit{framework} tersebut
-memakai cara penulisan ruang pencarian yang berbeda. Karena itu, perbandingan
-metode optimasi hanya adil bila setiap metode diberi ruang pencarian, fungsi
-objektif, dan jumlah \textit{trial} yang sama.
 
 
 \section{Validasi Deret Waktu dan Kebocoran Data}

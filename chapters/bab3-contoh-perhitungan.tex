@@ -2,80 +2,35 @@
 % v2 (7 Des 2026): hanya XGBoost (brief sinkron Bab II-III v1); harga acuan =
 % harga penutupan; akurasi arah dihapus. Bagian LightGBM, CatBoost, dan
 % AdaBoost.R2 ada di riwayat git (588b8c6).
+% v3 (10 Des 2026): contoh agregasi candle 5 menit, contoh return, dan contoh
+% pembagian data + purging dihapus (brief pangkas isi); ada di riwayat git
+% (0f4efbd).
 % Angka dirancang agar mudah dihitung dengan tangan; bukan data dan bukan hasil
 % penelitian. Hasil XGBoost, LightGBM, dan CatBoost (mode Plain) sudah dicocokkan
 % dengan pustaka aslinya. Contoh dengan data asli dibuat oleh
 % scripts/contoh_manual.py (lihat chapters/lampiran-contoh-data-asli.tex).
 \section{Contoh Perhitungan Manual}
 \label{sec:manual}
-Subbab ini memberi contoh perhitungan untuk setiap tahap pada
-Subbab~\ref{sec:praproses} sampai Subbab~\ref{sec:evaluasi}, khusus untuk
-XGBoost dan \textit{naive forecast}. Contoh memakai angka
-permisalan yang kecil dan bulat supaya setiap langkah dapat dihitung dengan
-tangan. Angka tersebut bukan data penelitian dan bukan hasil penelitian.
+Subbab ini memberi contoh perhitungan XGBoost dan \textit{naive forecast}
+dengan angka permisalan, mulai dari data latih sampai metrik evaluasi. Angka
+tersebut dipilih kecil dan bulat supaya setiap langkah dapat dihitung dengan
+tangan, dan bukan data penelitian maupun hasil penelitian.
 Contoh memakai horizon 1 menit, dua fitur, yaitu \texttt{ret\_lag1} ($x_1$)
 dan \texttt{ret\_lag2} ($x_2$), serta \textit{learning rate} $\nu = 0{,}5$.
 
-\subsection{Agregasi \textit{Candle} 5 Menit dan Harga yang Dipakai}
-Tabel~\ref{tab:man-agregasi} memuat lima \textit{candle} 1 menit permisalan dan
-\textit{candle} 5 menit yang dibentuk dengan Persamaan~\eqref{eq:agregasi}.
-Supaya ringkas, harga ditulis dalam juta rupiah.
-
-\begin{table}[htbp]
-  \caption{Contoh Agregasi \textit{Candle} 1 Menit menjadi 5 Menit}
-  \label{tab:man-agregasi}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{|l|r|r|r|r|r|}
-    \hline
-    \textbf{Waktu} & \textbf{Open} & \textbf{High} & \textbf{Low} & \textbf{Close} & \textbf{Volume} \\
-    \hline
-    10.00 & $1.000{,}0$ & $1.000{,}3$ & $999{,}9$ & $1.000{,}1$ & $0{,}1$ \\
-    10.01 & $1.000{,}1$ & $1.000{,}5$ & $1.000{,}0$ & $1.000{,}4$ & $0{,}2$ \\
-    10.02 & $1.000{,}4$ & $1.000{,}4$ & $999{,}8$ & $999{,}9$ & $0{,}1$ \\
-    10.03 & $999{,}9$ & $1.000{,}2$ & $999{,}7$ & $1.000{,}0$ & $0{,}3$ \\
-    10.04 & $1.000{,}0$ & $1.000{,}6$ & $1.000{,}0$ & $1.000{,}3$ & $0{,}3$ \\
-    \textbf{\textit{Candle} 5 menit} & $1.000{,}0$ & $1.000{,}6$ & $999{,}7$ & $1.000{,}3$ & $1{,}0$ \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:man-agregasi}, harga \textit{open} \textit{candle}
-5 menit diambil dari menit pertama, \textit{high} merupakan nilai terbesar,
-\textit{low} merupakan nilai terkecil, \textit{close} diambil dari menit
-terakhir, dan volume merupakan jumlah kelima menit. Harga yang dipakai
-menurut Persamaan~\eqref{eq:harga} merupakan harga penutupan, yaitu
-$P = 1.000{,}3$ juta rupiah.
-
-\subsection{\textit{Return}, Fitur, dan Target}
-\textit{Return} dihitung dengan Persamaan~\eqref{eq:return} dan ditulis dalam
-basis poin (bp), dengan 1~bp $= 10^{-4}$. Misalkan harga penutupan naik
-dari Rp1.000.000.000 menjadi Rp1.000.100.000. \textit{Return}-nya merupakan
-\begin{equation*}
-  r = \ln\!\left(\frac{1.000.100.000}{1.000.000.000}\right) \times 10^{4}
-    = 0{,}99995~\text{bp} \approx 1~\text{bp}.
-\end{equation*}
-Jadi, pada harga sekitar Rp1 miliar, 1~bp setara dengan sekitar Rp100.000.
-Pada contoh berikutnya, \textit{return} dibulatkan ke bilangan bulat bp.
+\subsection{Data Permisalan}
+\textit{Return} ditulis dalam basis poin (bp), dengan 1~bp $= 10^{-4}$,
+sehingga pada harga sekitar Rp1 miliar 1~bp setara dengan sekitar Rp100.000.
+Nilai \textit{return} pada contoh ini dibulatkan ke bilangan bulat bp.
 
 Pada baris ke-$j$, fitur $x_1$ merupakan \textit{return} menit ke-$j$, fitur
 $x_2$ merupakan \textit{return} menit ke-$(j-1)$, dan target $y$ merupakan
 \textit{return} menit ke-$(j+1)$. Fitur hanya memakai harga sampai menit
 ke-$j$, sedangkan target memakai harga satu menit sesudahnya.
 
-\subsection{Pembagian Data dan \textit{Purging}}
-Misalkan terdapat 10 baris data dengan horizon 1 menit. Menurut
-Persamaan~\eqref{eq:split}, data uji dimulai pada baris ke-$(\lfloor 0{,}8
-\times 10 \rfloor + 1) = 9$, sehingga data uji berisi baris 9 dan 10. Baris 8
-memiliki target pada menit ke-9, yaitu tepat pada awal data uji, sehingga
-baris tersebut dibuang. Data latih berisi baris 1--7.
-
-Supaya perhitungan model tetap singkat, contoh model berikut memakai data latih
-yang lebih kecil, yaitu enam baris pada Tabel~\ref{tab:man-latih}, dan tiga
-baris data uji pada Tabel~\ref{tab:man-uji}.
+Supaya perhitungan model tetap singkat, contoh ini memakai enam baris data
+latih pada Tabel~\ref{tab:man-latih} dan tiga baris data uji pada
+Tabel~\ref{tab:man-uji}.
 
 \begin{table}[htbp]
   \caption{Data Latih Permisalan}
@@ -238,7 +193,9 @@ Hasilnya dimuat pada Tabel~\ref{tab:man-galat}.
 \end{table}
 
 Berdasarkan Tabel~\ref{tab:man-galat}, galat positif berarti harga sebenarnya
-lebih tinggi daripada prediksi, sedangkan galat negatif berarti sebaliknya.
+lebih tinggi daripada prediksi, sedangkan galat negatif berarti harga
+sebenarnya lebih rendah daripada prediksi. Nilai mutlak setiap galat tersebut
+dipakai pada perhitungan metrik berikutnya.
 
 \subsection{Perhitungan Metrik Evaluasi}
 MAE \textit{naive forecast} dan MAE XGBoost menurut Persamaan~\eqref{eq:mae} merupakan

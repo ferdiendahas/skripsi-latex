@@ -143,26 +143,20 @@ program tersebut menyimpan data ke basis data SQLite.
 \textit{Candle} 1 menit diambil dari \textit{endpoint}
 \texttt{tradingview/history\_v2} dengan parameter \texttt{tf=1}, lalu disimpan
 pada tabel \texttt{ohlc\_1m}. Waktu setiap \textit{candle} menandai awal
-\textit{candle} dalam zona waktu UTC. Sebagai contoh, \textit{candle} 10.04
-mencakup transaksi pukul 10.04.00 sampai 10.04.59, sehingga nilai
+\textit{candle} dalam zona waktu UTC. Setiap \textit{candle} memuat nilai
 \textit{open}, \textit{high}, \textit{low}, \textit{close}, dan volume
-(OHLCV)-nya baru lengkap pada pukul 10.05. Lama satu \textit{candle} disebut
+(OHLCV). Lama satu \textit{candle} disebut
 \textit{time frame}. Indodax hanya menyediakan \textit{candle} dengan
 \textit{time frame} 1, 15, 30, 60, dan 240 menit, serta harian, 3 harian, dan
 mingguan. Karena itu, \textit{candle} 1 menit dipakai sebagai \textit{time
-frame} terkecil yang tersedia.
-
-Program \textit{collector} mengambil ulang data 5 menit terakhir setiap kali
-berjalan. Dengan cara itu, \textit{candle} yang belum selesai terbentuk saat
-diambil akan terkoreksi pada menit berikutnya. Menit yang terlewat juga dapat
-ditambal sampai 6 jam ke belakang. Setiap permintaan ke API dicoba ulang
-sampai tiga kali bila gagal.
+frame} terkecil yang tersedia. Setiap kali berjalan, program
+\textit{collector} juga mengambil ulang beberapa menit terakhir supaya
+\textit{candle} yang belum lengkap terkoreksi dan menit yang terlewat dapat
+ditambal.
 
 Selain \textit{candle}, program tersebut juga menyimpan \textit{snapshot}
 ticker pada tabel \texttt{ticker\_snapshots}. Data ticker tidak dipakai sebagai
-fitur, karena fitur penelitian ini dibatasi pada data harga dan volume
-\textit{candle}. Data tersebut hanya dipakai untuk menghitung selisih harga
-jual dan harga beli terbaik pada Subbab~\ref{subsec:harga}.
+fitur.
 
 Tabel~\ref{tab:data} merangkum kedua dataset yang dipakai.
 
@@ -212,32 +206,9 @@ transaksi.
 % CEK: perbarui persentase candle bervolume nol (2.979 dari 44.640) dan jumlah
 % menit hilang dengan data final.
 
-Gambaran umum data dapat dilihat dari pergerakan harga dan sebaran
-\textit{return}-nya. Keduanya ditunjukkan pada Gambar~\ref{fig:statdata}, yang
-dibuat dari data 10 Oktober sampai 9 November 2026.
-% CEK: ganti periode grafik dan narasinya dengan data final 10 Okt 2026 -
-% 10 Feb 2027 (jalankan ulang scripts/grafik_data.py).
-
-\begin{figure}[!htbp]
-  \centering
-  \gambartikz{assets/tikz-v3/g3-statistik-data}
-  \caption[Statistik Data \textit{Candle} 1 Menit BTC/IDR]{Statistik Data
-    \textit{Candle} 1 Menit BTC/IDR, 10 Oktober -- 9 November 2026}
-  \label{fig:statdata}
-\end{figure}
-
-Bagian (a) gambar tersebut menunjukkan bahwa harga BTC/IDR pada periode
-tersebut bergerak antara sekitar Rp1,34 miliar dan Rp1,52 miliar, dengan pola
-naik turun yang tidak teratur. Bagian (b) menunjukkan bahwa \textit{return}
-1 menit berpusat di sekitar nol. Sekitar 35\% \textit{return} bernilai tepat
-nol, karena harga penutupan tidak berubah dari menit sebelumnya. Sebagian
-kecil \textit{return} berada jauh dari nol, sehingga ekor sebarannya lebih
-tebal daripada sebaran normal. Batang paling kiri dan paling kanan memuat
-seluruh \textit{return} di luar $\pm$20 bp. Sumbu tegak bagian (b) dipotong
-pada 20\%, dan batang pada nol yang mencapai 56\% diberi angka di atasnya,
-supaya bentuk ekor sebarannya tetap terlihat.
-% Angka dari assets/data/ringkasan_data.txt (harga close): harga 1.335,5 -
-% 1.524,5 juta, return nol 34,8%, kurtosis berlebih 50,4.
+% Dipindah ke Bab IV (deskripsi data): grafik pergerakan harga dan sebaran
+% return (assets/tikz-v3/g3-statistik-data.tex, assets/data/*.dat,
+% scripts/grafik_data.py) beserta angkanya.
 
 \section{Praproses Data}
 \label{sec:praproses}
@@ -295,31 +266,16 @@ harga penutupan pada kedua dataset, yaitu
 \end{keterangan}
 Harga penutupan dipilih karena merupakan harga transaksi yang benar-benar
 tercatat pada akhir \textit{candle}. Harga \textit{typical}, yaitu rata-rata
-harga tertinggi, terendah, dan penutupan, tidak dipakai. Harga yang
+harga tertinggi, terendah, dan penutupan, tidak dipakai, karena harga yang
 dirata-ratakan dapat memunculkan autokorelasi semu pada selisihnya
-\cite{working1960}. Pada data \textit{candle} 5 menit 10 Oktober sampai
-9 November 2026, autokorelasi lag 1 \textit{return} harga \textit{typical}
-bernilai positif, yaitu $0{,}11$, sedangkan \textit{return} harga penutupan
-bernilai $-0{,}27$. Autokorelasi semu tersebut dapat membuat model tampak
-lebih baik daripada \textit{naive forecast}, padahal harganya tidak
-benar-benar lebih mudah diprediksi.
+\cite{working1960}. Autokorelasi semu tersebut dapat membuat model tampak
+lebih baik daripada \textit{naive forecast}.
 
 Harga penutupan juga memiliki kelemahan. Pada data 1 menit, harga penutupan
-dapat berpindah-pindah antara harga beli dan harga jual terbaik. Pada data
-\textit{snapshot} ticker 10 Oktober sampai 12 November 2026, median selisih
-harga jual dan harga beli terbaik merupakan Rp395.000, atau sekitar 0,028\%
-dari harga. Di antara menit yang memiliki transaksi, sebanyak 24,8\%
-\textit{candle} hanya memuat satu harga, yaitu \textit{high}, \textit{low},
-dan \textit{close} bernilai sama. Perpindahan harga tersebut membuat
-\textit{return} penutupan antar-\textit{candle} berautokorelasi negatif, yaitu
-$-0{,}36$ pada \textit{candle} 1 menit dan $-0{,}27$ pada \textit{candle}
-5 menit. Sebagian pola tersebut dapat ditebak oleh model, tetapi berasal dari
-selisih harga jual dan harga beli, bukan dari arah pergerakan pasar. Hal ini
-menjadi keterbatasan penelitian.
-% CEK: perbarui angka selisih harga jual-beli, proporsi candle satu harga, dan
-% autokorelasi dengan data final. Autokorelasi dihitung dari CSV 10 Okt -
-% 9 Nov 2026; selisih jual-beli dan candle satu harga dari data 10 Okt -
-% 12 Nov 2026 (belum dihitung ulang).
+dapat berpindah-pindah antara harga beli dan harga jual terbaik, yang disebut
+\textit{bid-ask bounce}. Perpindahan tersebut membuat \textit{return}
+antar-\textit{candle} cenderung berbalik arah, sehingga sebagian polanya dapat
+ditebak model walaupun tidak berasal dari arah pergerakan pasar.
 
 Pada \textit{candle} tanpa transaksi (volume nol), harga penutupan sama
 dengan harga penutupan \textit{candle} sebelumnya, seperti dijelaskan pada
@@ -452,7 +408,7 @@ dilakukan di bagian ini. Bagian kedua merupakan data uji, yaitu 20\% data
 akhir. Data uji tidak dipakai untuk memilih apa pun dan baru dipakai setelah
 seluruh pilihan ditetapkan. Data uji hanya mencakup satu periode, sehingga
 hasilnya dapat dipengaruhi kondisi pasar pada periode tersebut
-\cite{tashman2000}. Hal ini menjadi keterbatasan penelitian. Pembagian
+\cite{tashman2000}. Pembagian
 tersebut ditunjukkan pada Gambar~\ref{fig:bagi}.
 
 \begin{figure}[!htbp]
@@ -524,6 +480,9 @@ Penelitian pendahuluan dijalankan dalam tiga tahap berikut.
   \item Tahap ketiga memilih panjang data latih, yaitu 80\%, 70\%, dan 60\%,
         pada keempat model, sehingga jumlahnya 12 \textit{run}.
 \end{enumerate}
+Pada setiap model, Grid Search mencoba tiga parameter yang setara, yaitu
+jumlah pohon, ukuran pohon, dan \textit{learning rate}, masing-masing dengan
+tiga nilai.
 
 Skor setiap pilihan pada tahap pertama dan kedua merupakan median MAE
 validasi terhadap \textit{naive forecast} dari keempat model, yaitu rata-rata
@@ -540,54 +499,7 @@ Penelitian pendahuluan masih memakai harga \textit{typical}, karena
 dijalankan sebelum harga penutupan ditetapkan sebagai harga yang dipakai pada
 Subbab~\ref{subsec:harga}. Eksperimen final memakai harga penutupan. Dengan
 demikian, model dan metode optimasi yang menjadi fokus dipilih dengan harga
-yang berbeda dari eksperimen final. Hal ini menjadi keterbatasan penelitian.
-
-Grid Search pada penelitian pendahuluan memakai daftar nilai tetap untuk
-tiga parameter pada setiap model. Daftar nilai tersebut dimuat pada
-Tabel~\ref{tab:grid}.
-
-\begin{table}[htbp]
-  \caption{Nilai Parameter Grid Search}
-  \label{tab:grid}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{|>{\raggedright\arraybackslash}p{0.13\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.25\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.22\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.26\textwidth}|}
-    \hline
-    \textbf{Model} & \textbf{Parameter 1} & \textbf{Parameter 2} &
-    \textbf{Parameter 3} \\
-    \hline
-    XGBoost & \texttt{n\_estimators} \{50, 200, 500\} &
-    \texttt{max\_depth} \{2, 4, 6\} &
-    \texttt{learning\_rate} \{0,001; 0,01; 0,1\} \\
-    \hline
-    LightGBM & \texttt{n\_estimators} \{50, 200, 500\} &
-    \texttt{num\_leaves} \{4, 15, 31\} &
-    \texttt{learning\_rate} \{0,001; 0,01; 0,1\} \\
-    \hline
-    CatBoost & \texttt{iterations} \{50, 200, 500\} &
-    \texttt{depth} \{2, 4, 6\} &
-    \texttt{learning\_rate} \{0,001; 0,01; 0,1\} \\
-    \hline
-    AdaBoost & \texttt{n\_estimators} \{50, 150, 300\} &
-    \texttt{max\_depth} \{2, 3, 5\} &
-    \texttt{learning\_rate} \{0,01; 0,1; 1,0\} \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:grid}, jenis ketiga parameter tersebut sama untuk
-keempat model, yaitu jumlah pohon, ukuran pohon, dan \textit{learning rate},
-sehingga jumlah kombinasinya $3 \times 3 \times 3 = 27$ per model. Parameter
-lain dibiarkan pada nilai \textit{default}-nya. Nilai yang dipakai AdaBoost
-berbeda dari ketiga model lain karena \textit{learning rate}
-\textit{default} AdaBoost bernilai 1,0 \cite{sklearnadaboost}. Pada eksperimen
-final, hanya baris XGBoost yang dipakai.
+yang berbeda dari eksperimen final.
 
 Keluaran penelitian pendahuluan merupakan model dan metode optimasi yang
 menjadi fokus. Pilihan tersebut juga mempertimbangkan literatur pada Bab~II.
@@ -765,7 +677,7 @@ lalu \textit{candle} 1 menit. Pemilihan ini hanya memakai data latih, dan
 pilihannya dicatat sebelum data uji dipakai. Bila kombinasi terpilih memiliki
 horizon terpendek pada \textit{time frame}-nya, yaitu 1 menit pada
 \textit{candle} 1 menit atau 5 menit pada \textit{candle} 5 menit, hasilnya
-ditafsirkan bersama efek \textit{bid-ask bounce} pada
+ditafsirkan bersama efek bid-ask bounce pada
 Subbab~\ref{subsec:harga}. Pada kombinasi
 tersebut, sebagian keunggulan terhadap \textit{naive forecast} dapat berasal
 dari pantulan harga, bukan dari arah pergerakan pasar.
@@ -821,8 +733,9 @@ Subbab~\ref{sec:optimasi}.
     1 & TPE (utama) & Optuna, \texttt{TPESampler} & 30 \textit{trial}, 10
     \textit{trial} awal acak, \textit{seed} 42 \\
     \hline
-    2 & Grid Search & Optuna, \texttt{GridSampler} & 27 kombinasi
-    (Tabel~\ref{tab:grid}) \\
+    2 & Grid Search & Optuna, \texttt{GridSampler} & 27 kombinasi:
+    \texttt{n\_estimators} \{50, 200, 500\}, \texttt{max\_depth}
+    \{2, 4, 6\}, \texttt{learning\_rate} \{0,001; 0,01; 0,1\} \\
     \hline
     3 & Random Search & Optuna, \texttt{RandomSampler} & 30 \textit{trial},
     \textit{seed} 42 \\
@@ -845,80 +758,30 @@ Subbab~\ref{sec:optimasi}.
   \endgroup
 \end{table}
 
+Metode optimasi dijalankan dengan tiga \textit{framework}, yaitu Optuna untuk
+TPE, Grid Search, Random Search, CMA-ES, dan NSGA-II \cite{akiba2019},
+scikit-optimize untuk GP \cite{skopt2024}, dan Nevergrad untuk PSO
+\cite{nevergrad2018}. Ruang pencarian pada Tabel~\ref{tab:ruang}
+diterjemahkan ke format setiap \textit{framework}, sehingga semua metode
+memakai ruang pencarian, fungsi objektif, dan jumlah \textit{trial} yang
+sama.
+
 Berdasarkan Tabel~\ref{tab:optimasi}, semua metode kecuali Grid Search
 memakai 30 \textit{trial} dan \textit{seed} 42. Ada beberapa hal yang perlu
 diperhatikan dari pengaturan tersebut. Pertama, Grid Search hanya mencari tiga
 parameter dengan 27 kombinasi, sedangkan metode lain memakai ruang pencarian
 pada Tabel~\ref{tab:ruang} dengan 30 \textit{trial}. Karena itu, perbandingan
 metode optimasi membandingkan metode secara utuh, bukan hanya algoritme
-pencariannya. Kedua, GA dijalankan dengan Non-dominated Sorting Genetic
-Algorithm II (NSGA-II). NSGA-II dipakai untuk satu tujuan saja, yaitu nilai pada
-Persamaan~\eqref{eq:objektif}, karena \texttt{NSGAIISampler} merupakan
-implementasi algoritme genetika yang tersedia pada Optuna \cite{optunadocs}.
+pencariannya. Kedua, dengan 10 partikel dan 30 \textit{trial}, PSO hanya
+berjalan sekitar tiga iterasi. Konstanta PSO memakai nilai bawaan Nevergrad
+yang dibahas pada Subbab~\ref{subsec:pso}, kecuali jumlah partikel. Jumlah
+\textit{trial} tetap 30 supaya sama dengan metode lain.
 
-Ketiga, scikit-optimize dan Nevergrad memakai cara penulisan ruang pencarian
-yang berbeda dari Optuna. Supaya setara, ruang pencarian pada
-Tabel~\ref{tab:ruang} diterjemahkan ke format setiap \textit{framework},
-termasuk skala logaritmik dan jenis bilangan bulat. Fungsi objektif dan
-pembagian \textit{fold}-nya juga sama. GP memakai
-pengaturan bawaan \texttt{gp\_minimize}, yaitu kernel Matérn dan fungsi
-akuisisi \texttt{gp\_hedge}, seperti dibahas pada Subbab~\ref{subsec:gp}.
-Keempat, dengan 10 partikel dan 30 \textit{trial}, PSO hanya berjalan sekitar tiga iterasi. Konstanta PSO memakai
-nilai bawaan Nevergrad yang dibahas pada Subbab~\ref{subsec:pso}, kecuali
-jumlah partikel. Jumlah \textit{trial} tetap 30 supaya sama dengan metode
-lain, dan hal ini menjadi keterbatasan penelitian.
-
-Ruang pencarian ketiga model boosting pembanding dimuat pada
-Tabel~\ref{tab:ruang2}. Ketiganya dijalankan dengan TPE dan pengaturan yang
-sama dengan XGBoost.
-
-\begin{table}[htbp]
-  \caption{Ruang Pencarian \textit{Hyperparameter} Model Pembanding}
-  \label{tab:ruang2}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \begin{tabular}{|>{\raggedright\arraybackslash}p{0.16\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.32\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.36\textwidth}|}
-    \hline
-    \textbf{Model} & \textbf{\textit{Hyperparameter}} & \textbf{Rentang} \\
-    \hline
-    LightGBM & \texttt{n\_estimators} & 10--1000 (log) \\
-    \cline{2-3} & \texttt{num\_leaves} & 2--63 (log) \\
-    \cline{2-3} & \texttt{max\_depth} & 1--8 \\
-    \cline{2-3} & \texttt{learning\_rate} & 0,001--0,3 (log) \\
-    \cline{2-3} & \texttt{min\_child\_samples} & 5--300 (log) \\
-    \cline{2-3} & \texttt{subsample} & 0,5--1,0 (\texttt{subsample\_freq} = 1) \\
-    \cline{2-3} & \texttt{colsample\_bytree} & 0,3--1,0 \\
-    \cline{2-3} & \texttt{reg\_lambda} & 0,001--100 (log) \\
-    \cline{2-3} & \texttt{reg\_alpha} & 0,001--10 (log) \\
-    \hline
-    CatBoost & \texttt{iterations} & 10--1000 (log) \\
-    \cline{2-3} & \texttt{depth} & 1--8 \\
-    \cline{2-3} & \texttt{learning\_rate} & 0,001--0,3 (log) \\
-    \cline{2-3} & \texttt{l2\_leaf\_reg} & 0,1--100 (log) \\
-    \cline{2-3} & \texttt{random\_strength} & 0,001--10 (log) \\
-    \cline{2-3} & \texttt{bagging\_temperature} & 0--1 \\
-    \hline
-    AdaBoost.R2 & \texttt{n\_estimators} & 10--500 (log) \\
-    \cline{2-3} & \texttt{learning\_rate} & 0,001--1,0 (log) \\
-    \cline{2-3} & \texttt{loss} & linear, square, exponential \\
-    \cline{2-3} & \texttt{max\_depth} (pohon dasar) & 1--6 \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:ruang2}, LightGBM memakai \textit{hyperparameter}
-yang mirip dengan XGBoost, ditambah \texttt{num\_leaves} karena pohonnya
-tumbuh secara \textit{leaf-wise}. CatBoost memakai nama parameter yang
-berbeda, yaitu \texttt{iterations} untuk jumlah pohon dan \texttt{depth} untuk
-kedalaman pohon. CatBoost dijalankan dalam mode Plain, karena mode Ordered
-paling bermanfaat pada data berukuran kecil (Subbab~\ref{subsec:catboost}).
-AdaBoost.R2 memakai \texttt{DecisionTreeRegressor} sebagai pohon dasar,
-dengan parameter kategorikal \texttt{loss} dan kedalaman pohon dasar
-\texttt{max\_depth}.
+LightGBM, CatBoost, dan AdaBoost.R2 dijalankan dengan TPE dan pengaturan yang
+sama dengan XGBoost. Ruang pencariannya memuat jenis \textit{hyperparameter}
+yang setara, yaitu jumlah pohon, ukuran pohon, \textit{learning rate}, dan
+regularisasi. CatBoost dijalankan dalam mode Plain
+(Subbab~\ref{subsec:catboost}).
 
 Tabel~\ref{tab:petaRM} memetakan skenario tersebut ke rumusan masalah pada
 Subbab~\ref{sec:rumusan}.
@@ -987,10 +850,15 @@ lebih besar. Perbandingan antarhorizon memakai MAE validasi terhadap
 Penelitian ini tidak memakai uji signifikansi statistik. Akibatnya, selisih
 yang kecil antara model dan \textit{naive forecast}, atau antara dua metode
 optimasi, belum tentu menunjukkan perbedaan akurasi yang nyata, karena dapat
-dipengaruhi kondisi pasar pada periode data uji. Hal ini menjadi keterbatasan
-penelitian, sehingga selisih yang kecil ditafsirkan dengan hati-hati.
-Penelitian ini juga tidak mengevaluasi biaya transaksi maupun keuntungan
-\textit{trading}, sesuai batasan masalah pada Subbab~\ref{sec:batasan}.
+dipengaruhi kondisi pasar pada periode data uji. Penelitian ini juga tidak
+mengevaluasi biaya transaksi maupun keuntungan \textit{trading}, sesuai
+batasan masalah pada Subbab~\ref{sec:batasan}.
+
+Penelitian ini memiliki beberapa keterbatasan. Pertama, harga penutupan
+mengandung efek bid-ask bounce. Kedua, data uji hanya mencakup satu periode.
+Ketiga, penelitian pendahuluan memakai harga \textit{typical}. Keempat, PSO
+hanya berjalan sekitar tiga iterasi. Kelima, tidak ada uji signifikansi
+statistik, sehingga selisih yang kecil ditafsirkan dengan hati-hati.
 
 \input{chapters/bab3-contoh-perhitungan}
 
