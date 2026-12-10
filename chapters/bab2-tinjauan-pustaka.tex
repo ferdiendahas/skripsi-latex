@@ -1025,6 +1025,11 @@ tersebut tidak menjadi masalah pada penelitian ini, karena harga BTC/IDR jauh
 dari nol.
 
 
+% Tabel simbol ISO dipaksa [H] (brief audit 10 Des 2026 butir 1) supaya tidak
+% terdorong melewati judul 2.11. Tabelnya tidak muat di sisa halaman 2.9.3,
+% jadi 2.10 dimulai di halaman baru agar judul, pengantar, tabel, dan kalimat
+% penjelasnya tetap satu halaman.
+\clearpage
 \section{Diagram Alir}
 \label{sec:diagramalir}
 % Panduan Bab II: subbab dan tabel simbol ISO 5807:1985 sebagai rujukan
@@ -1034,7 +1039,7 @@ dengan simbol dan garis alir. Simbol diagram alir dibakukan dalam standar ISO
 5807:1985 \cite{iso5807}. Diagram alir pada Bab~III memakai simbol yang
 disajikan pada Tabel~\ref{tab:simbol}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Simbol Diagram Alir ISO 5807:1985 \cite{iso5807}}
   \label{tab:simbol}
   \centering
@@ -1046,6 +1051,7 @@ Proses terdefinisi dipakai bila langkah rincinya digambar pada diagram lain,
 sedangkan penghubung dipakai untuk menyambung diagram yang terbagi menjadi
 dua kolom.
 
+\FloatBarrier
 
 \section{\textit{Research Gap} dan Kerangka Pemikiran}
 \label{sec:gap}
@@ -1141,6 +1147,6 @@ lain, serta XGBoost dengan data latih yang lebih pendek. Semua model diukur
 dengan MAE, RMSE, dan MAPE pada data uji yang sama.
 
 Lajur keempat merupakan hasil yang diharapkan, yaitu \textit{time frame} dan
-horizon yang memberi prediksi XGBoost dengan TPE paling unggul, serta besar
+horizon dengan MAE validasi terbaik bagi XGBoost dengan TPE, serta besar
 keunggulan atau kekalahannya terhadap \textit{naive forecast} dan pembanding
 lain.

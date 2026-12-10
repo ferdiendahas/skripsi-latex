@@ -40,13 +40,12 @@ Penelitian ini tidak membuat sistem prediksi untuk platform tertentu. Karena
 data berasal dari satu sumber, hasil penelitian berlaku untuk data harga dari
 sumber tersebut.
 
-Pengguna yang disasar merupakan \textit{trader} jangka pendek, terutama
-\textit{scalper}, yang membuka dan menutup posisi dalam hitungan menit
-\cite{silber1984}. Karena itu, horizon prediksi dibatasi antara 1 dan 60
-menit, sesuai batasan masalah pada Subbab~\ref{sec:batasan}.
+Sesuai Subbab~\ref{sec:latar}, pengguna yang disasar merupakan
+\textit{trader} jangka pendek \cite{silber1984}, sehingga horizon prediksi
+dibatasi antara 1 dan 60 menit.
 
-Pada data \textit{candle} 1 menit 10 Oktober sampai 9 November 2026, harga
-BTC/IDR rata-rata sekitar Rp1,45 miliar. Median besar perubahan harga dalam
+Sebagai eksplorasi data awal, pada data \textit{candle} 1 menit 10 Oktober
+sampai 9 November 2026, harga BTC/IDR rata-rata sekitar Rp1,45 miliar. Median besar perubahan harga dalam
 5 menit merupakan Rp406.000 atau 0,028\%. Dalam 15 menit, mediannya menjadi
 Rp955.000 atau 0,066\%, dan dalam 60 menit menjadi sekitar Rp2,2 juta atau
 0,152\%. Pada 10\% kejadian, perubahan harga dalam 60 menit melebihi 0,516\%
@@ -56,9 +55,7 @@ terendah memiliki median 2,26\% dan pernah mencapai 7,28\%.
 % candle). Perbarui dengan data final 10 Okt 2026 - 10 Feb 2027.
 
 Angka tersebut menunjukkan bahwa harga BTC/IDR dapat berubah jutaan rupiah
-dalam waktu satu jam. Bagi \textit{trader} jangka pendek,
-perkiraan harga beberapa menit ke depan dapat membantu sebelum membuka atau
-menutup posisi. Namun, perubahan harga dalam beberapa menit umumnya kecil,
+dalam waktu satu jam. Namun, perubahan harga dalam beberapa menit umumnya kecil,
 sehingga model prediksi belum tentu lebih baik daripada menganggap harga tidak
 berubah. Karena itu, setiap model pada penelitian ini dibandingkan dengan
 \textit{naive forecast} pada Persamaan~\eqref{eq:naive}.
@@ -77,7 +74,7 @@ simbol baku pada Tabel~\ref{tab:simbol}.
 
 Berdasarkan Gambar~\ref{fig:alur}, langkah pertama merupakan studi literatur
 untuk menemukan celah penelitian dan landasan metode
-(Subbab~\ref{sec:literatur}). Langkah kedua merupakan pengumpulan
+(Bab~II). Langkah kedua merupakan pengumpulan
 \textit{candle} 1 menit dari API publik Indodax ke basis data SQLite
 (Subbab~\ref{sec:kumpul}). Langkah ketiga merupakan penelitian pendahuluan
 dengan data 10 Oktober sampai 9 November 2026 untuk memilih model dan metode
@@ -106,17 +103,13 @@ dengan \textit{Mean Absolute Error} (MAE), \textit{Root Mean Squared Error}
 (Subbab~\ref{sec:evaluasi}). Hasil evaluasi kemudian disusun menjadi laporan
 penelitian.
 
-\section{Studi Literatur}
-\label{sec:literatur}
-Studi literatur dilakukan untuk menemukan celah penelitian dan landasan
-metode. Paper dikumpulkan dari jurnal dan prosiding, lalu dibaca dan dicatat
-isinya dalam bentuk ringkasan terstruktur. Paper yang dipakai untuk menyusun
-celah penelitian pada Tabel~\ref{tab:gap} dibatasi lima tahun terakhir, yaitu
-terbit tahun 2022 sampai 2026. Paper pendukung dan paper sumber metode boleh
-berasal dari tahun berapa pun. Data setiap referensi, seperti judul, penulis,
-dan DOI, dicocokkan dengan Crossref atau doi.org. Hasil studi literatur
-disajikan pada Bab~II, mulai dari penelitian terdahulu pada
-Subbab~\ref{sec:terdahulu} sampai celah penelitian pada Subbab~\ref{sec:gap}.
+Studi literatur pada langkah pertama dilakukan dengan mengumpulkan paper dari
+jurnal dan prosiding, lalu mencatat isinya dalam ringkasan terstruktur. Paper
+untuk celah penelitian pada Tabel~\ref{tab:gap} dibatasi terbitan 2022 sampai
+2026, sedangkan paper sumber metode boleh berasal dari tahun berapa pun. Data
+setiap referensi dicocokkan dengan Crossref atau doi.org. Hasilnya disajikan
+pada Bab~II, mulai dari penelitian terdahulu pada Subbab~\ref{sec:terdahulu}
+sampai celah penelitian pada Subbab~\ref{sec:gap}.
 
 \section{Pengumpulan Data}
 \label{sec:kumpul}
@@ -175,7 +168,8 @@ Tabel~\ref{tab:data} merangkum kedua dataset yang dipakai.
                   |>{\raggedright\arraybackslash}p{0.10\textwidth}|}
     \hline
     \textbf{Dataset} & \textbf{\textit{Time frame}} & \textbf{Sumber} &
-    \textbf{Kolom data} & \textbf{Periode} & \textbf{Jumlah baris} \\
+    \textbf{Kolom data} & \textbf{Periode (rencana)} &
+    \textbf{Jumlah baris (rencana)} \\
     \hline
     \textit{Candle} 1 menit & 1 menit & API publik Indodax &
     waktu, \textit{open}, \textit{high}, \textit{low}, \textit{close}, volume &
@@ -190,12 +184,15 @@ Tabel~\ref{tab:data} merangkum kedua dataset yang dipakai.
 \end{table}
 Tabel~\ref{tab:data} menunjukkan bahwa kedua dataset memiliki kolom yang sama,
 yaitu waktu dan OHLCV. Perbedaannya terletak pada \textit{time frame} dan
-sumbernya. Kedua dataset mencakup periode yang sama, yaitu 124 hari. Jumlah
-baris \textit{candle} 1 menit sama dengan banyaknya menit dalam periode
-tersebut, sedangkan jumlah baris \textit{candle} 5 menit merupakan
-seperlimanya.
+sumbernya. Kedua dataset direncanakan mencakup periode yang sama, yaitu
+124 hari. Jumlah baris pada Tabel~\ref{tab:data} merupakan jumlah
+\textit{candle} bila tidak ada menit yang hilang. Jumlah sebenarnya
+dilaporkan setelah pengumpulan data selesai pada 10 Februari 2027. Sampai
+proposal ini ditulis, data yang sudah terkumpul dan dipakai pada penelitian
+pendahuluan mencakup 10 Oktober sampai 9 November 2026, yaitu 44.640
+\textit{candle} 1 menit tanpa menit yang hilang.
 % CEK: 178.560 dan 35.712 = jumlah bar penuh 10 Okt 00.00 - 10 Feb 23.59 UTC.
-% Cocokkan dengan data final Februari 2027 (berkurang bila ada menit hilang).
+% Ganti angka rencana dengan jumlah sebenarnya setelah 10 Feb 2027.
 
 Menit tanpa transaksi tetap muncul sebagai \textit{candle} dengan volume nol
 dan harga yang sama dengan harga penutupan menit sebelumnya. Pada data
@@ -456,7 +453,10 @@ dan metode optimasi yang menjadi fokus penelitian. Dengan cara itu, penelitian
 dapat berfokus pada satu model dan satu metode optimasi, sedangkan model dan
 metode lain menjadi pembanding. Penelitian pendahuluan memakai data
 \textit{candle} 1 menit 10 Oktober sampai 9 November 2026, yaitu 44.640
-\textit{candle}, beserta \textit{candle} 5 menit hasil agregasinya.
+\textit{candle}, beserta \textit{candle} 5 menit hasil agregasinya. Ruang
+pencarian, fitur, pembagian data, dan validasinya sama dengan eksperimen
+final, seperti dijelaskan pada Subbab~\ref{sec:fitur} sampai
+Subbab~\ref{sec:skenario}, kecuali harga yang dipakai.
 % Keputusan Ferdi 7 Des 2026: penelitian pendahuluan (1 Des 2026, harga
 % typical) tidak dijalankan ulang; perbedaan harga ditulis sebagai keterbatasan.
 
@@ -464,42 +464,28 @@ Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost,
 LightGBM, CatBoost, dan AdaBoost.R2. Metode optimasi yang dibandingkan
 merupakan tujuh metode pada Tabel~\ref{tab:optimasi}, ditambah pengaturan
 \textit{default} dan TPE dari Hyperopt. TPE dari Hyperopt hanya dipakai untuk
-memeriksa apakah hasil TPE bergantung pada \textit{framework} yang
-menjalankannya, sehingga tidak ikut dipilih. Ruang pencarian, fitur,
-pembagian data, dan validasinya sama dengan eksperimen final, seperti
-dijelaskan pada Subbab~\ref{sec:fitur} sampai Subbab~\ref{sec:skenario},
-kecuali harga yang dipakai.
-Penelitian pendahuluan dijalankan dalam tiga tahap berikut.
+memeriksa hasil TPE, sehingga tidak ikut dipilih. Pada setiap model, Grid
+Search mencoba tiga parameter yang setara, yaitu jumlah pohon, ukuran pohon,
+dan \textit{learning rate}, masing-masing dengan tiga nilai. Penelitian
+pendahuluan dijalankan dalam tiga tahap berikut.
 \begin{enumerate}
-  \item Tahap pertama memilih kombinasi \textit{time frame} dan horizon.
-        Kesembilan kombinasi dijalankan pada keempat model dengan TPE,
-        sehingga jumlahnya 36 \textit{run}.
-  \item Tahap kedua memilih metode optimasi pada kombinasi terpilih. Tujuh
-        metode, pengaturan \textit{default}, dan TPE Hyperopt dijalankan pada
-        keempat model, sehingga jumlahnya 36 \textit{run}.
+  \item Tahap pertama memilih kombinasi \textit{time frame} dan horizon pada
+        keempat model dengan TPE, yaitu 36 \textit{run}.
+  \item Tahap kedua memilih metode optimasi pada kombinasi terpilih, yaitu
+        36 \textit{run}.
   \item Tahap ketiga memilih panjang data latih, yaitu 80\%, 70\%, dan 60\%,
-        pada keempat model, sehingga jumlahnya 12 \textit{run}.
+        sehingga jumlahnya 12 \textit{run}.
 \end{enumerate}
-Pada setiap model, Grid Search mencoba tiga parameter yang setara, yaitu
-jumlah pohon, ukuran pohon, dan \textit{learning rate}, masing-masing dengan
-tiga nilai.
 
 Skor setiap pilihan pada tahap pertama dan kedua merupakan median MAE
 validasi terhadap \textit{naive forecast} dari keempat model, yaitu rata-rata
-dua nilai tengah setelah keempat nilai diurutkan. Median dipakai agar pilihan
-tidak ditentukan oleh satu model yang hasilnya jauh berbeda dari tiga model
-lainnya. Pada tahap ketiga, data validasi ketiga panjang data latih berbeda,
-sehingga pilihannya memakai 20\% data terakhir penelitian pendahuluan. Model
-yang menjadi fokus juga dipilih dari bagian data tersebut. Bagian data itu
-berakhir pada 9 November 2026, sehingga berada jauh sebelum data uji
-eksperimen final dan tidak ikut dipakai untuk memilih apa pun pada eksperimen
-final.
-
-Penelitian pendahuluan masih memakai harga \textit{typical}, karena
-dijalankan sebelum harga penutupan ditetapkan sebagai harga yang dipakai pada
-Subbab~\ref{subsec:harga}. Eksperimen final memakai harga penutupan. Dengan
-demikian, model dan metode optimasi yang menjadi fokus dipilih dengan harga
-yang berbeda dari eksperimen final.
+dua nilai tengah setelah keempat nilai diurutkan, supaya pilihan tidak
+ditentukan oleh satu model yang hasilnya jauh berbeda dari tiga model lainnya.
+Pada tahap ketiga, data validasi ketiga panjang data latih berbeda, sehingga
+pilihannya memakai 20\% data terakhir penelitian pendahuluan. Model yang
+menjadi fokus juga dipilih dari bagian data tersebut. Bagian data itu berakhir
+pada 9 November 2026, sehingga berada jauh sebelum data uji eksperimen final
+dan tidak ikut dipakai untuk memilih apa pun pada eksperimen final.
 
 Keluaran penelitian pendahuluan merupakan model dan metode optimasi yang
 menjadi fokus. Pilihan tersebut juga mempertimbangkan literatur pada Bab~II.
@@ -507,7 +493,11 @@ Tahap pertama dan ketiga hanya dipakai supaya model dan metode optimasi
 dibandingkan pada kombinasi dan panjang data latih yang sudah ditetapkan. Pada
 eksperimen final, kombinasi dan panjang data latih diuji ulang dengan data
 yang lebih panjang, seperti dijelaskan pada Subbab~\ref{sec:skenario}.
-Rincian hasilnya tidak dimuat pada proposal ini.
+Penelitian pendahuluan masih memakai harga \textit{typical}, karena
+dijalankan sebelum harga penutupan ditetapkan sebagai harga yang dipakai pada
+Subbab~\ref{subsec:harga}, sehingga model dan metode optimasi yang menjadi
+fokus dipilih dengan harga yang berbeda dari eksperimen final. Rincian
+hasilnya tidak dimuat pada proposal ini.
 % CEK: butir 10a -- hasil penelitian pendahuluan (angka MAE, kombinasi,
 % metode, panjang data latih terpilih) ditulis hanya bila dosen mengizinkan.
 
@@ -672,7 +662,10 @@ eksperimen final. XGBoost dengan TPE dijalankan pada sembilan kombinasi, yaitu
 lima horizon pada \textit{candle} 1 menit dan empat horizon pada
 \textit{candle} 5 menit, sehingga jumlahnya 9 \textit{run}. Kombinasi yang
 dipilih merupakan kombinasi dengan MAE validasi terhadap \textit{naive
-forecast} terkecil. Bila hasilnya seri, dipilih horizon yang lebih pendek,
+forecast} terkecil. Kombinasi inilah yang dimaksud sebagai kombinasi dengan
+prediksi paling baik pada rumusan masalah kedua. Artinya, kombinasi tersebut
+terbaik di antara sembilan kombinasi yang diuji pada data validasi, bukan
+terbaik secara umum. Bila hasilnya seri, dipilih horizon yang lebih pendek,
 lalu \textit{candle} 1 menit. Pemilihan ini hanya memakai data latih, dan
 pilihannya dicatat sebelum data uji dipakai. Bila kombinasi terpilih memiliki
 horizon terpendek pada \textit{time frame}-nya, yaitu 1 menit pada

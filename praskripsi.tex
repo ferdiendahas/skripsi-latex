@@ -8,6 +8,10 @@
 \usepackage{pgfplots}
 % Gambar dan tabel tidak pernah muncul sebelum paragraf yang merujuknya.
 \usepackage{flafter}
+% [H] untuk tabel yang wajib tampil tepat di tempatnya (Tabel simbol ISO di
+% Bab II 2.10), dan \FloatBarrier supaya float tidak melewati batas subbab.
+\usepackage{float}
+\usepackage{placeins}
 \pgfplotsset{compat=1.18}
 % Library TikZ untuk gambar Bab II-III (arsir purging dan kurung kurawal).
 % Dimuat di preambul supaya gambar Bab II juga bisa memakainya.
