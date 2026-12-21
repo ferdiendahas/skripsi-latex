@@ -592,8 +592,14 @@ pemecahan yang dicoba, lalu memilih pemecahan dengan Gain terbesar.
 % Definisi dari dokumentasi XGBoost (E12): Python API untuk n_estimators,
 % halaman Parameters untuk sisanya dan untuk objective reg:squarederror.
 \textit{Hyperparameter} merupakan pengaturan model yang ditetapkan sebelum
-pelatihan dan tidak dipelajari dari data. Beberapa \textit{hyperparameter}
-XGBoost berhubungan langsung dengan rumus pada subbab sebelumnya. Daftar
+pelatihan dan tidak dipelajari dari data. Nilainya menentukan seberapa rumit
+model yang dibentuk. Model yang terlalu rumit dapat mengikuti derau pada data
+latih, sedangkan model yang terlalu sederhana dapat melewatkan pola yang ada.
+Karena itu, nilai \textit{hyperparameter} perlu dicari lebih dahulu, bukan
+ditetapkan begitu saja. Beberapa \textit{hyperparameter}
+XGBoost berhubungan langsung dengan rumus pada subbab sebelumnya, yaitu suku
+regularisasi pada Persamaan~\eqref{eq:xgbreg} dan skor pemecahan pada
+Persamaan~\eqref{eq:xgbgain}. Daftar
 \textit{hyperparameter} yang diatur pada penelitian ini disajikan pada
 Tabel~\ref{tab:xgbhyper}.
 
@@ -799,7 +805,13 @@ Random Search mencoba kombinasi yang diambil secara acak dari ruang pencarian.
 Dengan jumlah \textit{trial} yang sama, Random Search dapat menemukan model yang
 sama baik atau lebih baik daripada Grid Search, karena biasanya hanya sedikit
 \textit{hyperparameter} yang benar-benar berpengaruh \cite{bergstra2012}.
-Perbedaan keduanya ditunjukkan pada Gambar~\ref{fig:grid-random}.
+Kedua metode tersebut tidak memakai hasil \textit{trial} sebelumnya untuk
+menentukan konfigurasi berikutnya. Setiap \textit{trial} dijalankan terlepas
+dari hasil \textit{trial} lain, sehingga keduanya tidak menjadi lebih terarah
+ketika jumlah \textit{trial} bertambah. Hal ini membedakan keduanya dari TPE
+pada Subbab~\ref{subsec:tpe}.
+Perbedaan Grid Search dan Random Search ditunjukkan pada
+Gambar~\ref{fig:grid-random}.
 
 \begin{figure}[H]
   \centering

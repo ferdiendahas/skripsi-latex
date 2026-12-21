@@ -704,9 +704,13 @@ fungsi objektif yang sama dengan XGBoost dengan TPE.
 Ketujuh metode optimasi merupakan TPE, Grid Search, Random Search,
 Covariance Matrix Adaptation Evolution Strategy (CMA-ES), Genetic Algorithm
 (GA), Gaussian Process (GP), dan Particle Swarm Optimization (PSO).
-Pengaturannya dimuat pada Tabel~\ref{tab:optimasi}. Teori
-setiap metode dan \textit{framework} sudah dibahas pada
-Subbab~\ref{sec:optimasi}.
+Teori setiap metode sudah dibahas pada Subbab~\ref{sec:optimasi}. Ketujuh
+metode tersebut dijalankan pada kombinasi terpilih saja, bukan pada
+kesembilan kombinasi, supaya jumlah \textit{run} tetap terkendali.
+Perbandingannya bertujuan melihat apakah pilihan metode optimasi berpengaruh
+pada akurasi ketika jumlah \textit{trial}-nya dibatasi sama. Pengaturan
+\textit{default} ikut dijalankan sebagai titik acuan tanpa optimasi.
+Pengaturan setiap metode dimuat pada Tabel~\ref{tab:optimasi}.
 
 \begin{table}[H]
   \caption{Metode Optimasi \textit{Hyperparameter}}
