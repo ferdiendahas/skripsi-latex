@@ -115,10 +115,14 @@ pengolahan data hanya memakai informasi dari data latih.
 
 % Tahap 4 -- hipotesis
 Berdasarkan uraian tersebut, penelitian ini menduga bahwa optimasi TPE dapat
-membuat XGBoost lebih akurat daripada pengaturan \textit{default}. Meskipun
-demikian, karena pasar Bitcoin mendekati efisien, keunggulan XGBoost terhadap
-\textit{naive forecast} diduga kecil dan hanya muncul pada \textit{time frame}
-dan horizon tertentu.
+membuat XGBoost lebih akurat daripada pengaturan \textit{default}. Dugaan
+tersebut muncul karena nilai \textit{hyperparameter} bawaan pustaka tidak
+disesuaikan dengan data harga per menit, sedangkan TPE memilih nilainya dari
+hasil \textit{trial} pada data latih. Meskipun demikian, karena pasar Bitcoin
+mendekati efisien, keunggulan XGBoost terhadap \textit{naive forecast} diduga
+kecil. Keunggulan tersebut juga diduga tidak merata dan hanya muncul pada
+\textit{time frame} dan horizon tertentu, sehingga beberapa kombinasi keduanya
+perlu diuji.
 
 % Tahap 5 -- penutup; sumber data dari context/konteks_collector_data_v3.2.md
 % (Bagian 3, 6) dan context/konteks_skripsi_v3.9.md (ARAH BARU butir 1--4, 9).
