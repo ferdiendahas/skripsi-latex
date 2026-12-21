@@ -6,46 +6,60 @@
 % pada 5 fold walk-forward). Gambar Bab III, tanpa sitasi.
 % CEK: butir 10e (tuning ulang di eksperimen final) menunggu dosen.
 % v2 (9 Des 2026): catatan samping dipindah ke narasi; huruf footnotesize.
+% v3 (21 Des 2026): dibuat dua kolom dengan penghubung A, dan jarak
+% antarkotak dipadatkan, supaya gambar muat satu halaman bersama paragraf
+% yang merujuk dan menjelaskannya. Ukuran huruf tidak diubah. Versi satu
+% kolom ada di riwayat git (99e5c57).
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
     terminal/.style={draw,rectangle,rounded corners=3mm,minimum width=24mm,
-      minimum height=6.5mm,align=center},
-    proses/.style={draw,rectangle,text width=60mm,align=center,inner sep=2pt,
-      minimum height=9mm},
+      minimum height=5.5mm,align=center},
+    proses/.style={draw,rectangle,text width=52mm,align=center,inner sep=2pt,
+      minimum height=7mm},
     data/.style={draw,trapezium,trapezium left angle=72,trapezium right angle=108,
-      trapezium stretches body,text width=50mm,align=center,inner sep=1.5pt,
-      minimum height=6.5mm},
-    putusan/.style={draw,diamond,aspect=3.4,align=center,inner sep=0pt,
-      text width=32mm},
+      trapezium stretches body,text width=46mm,align=center,inner sep=1.5pt,
+      minimum height=5.5mm},
+    putusan/.style={draw,diamond,aspect=3,align=center,inner sep=0pt,
+      text width=28mm},
+    konektor/.style={draw,circle,minimum size=6mm,inner sep=0pt},
     ket/.style={},
     panah/.style={-{Stealth[length=2mm]}}]
 
-  \node[terminal] (mulai) at (40,0) {Mulai};
-  \node[data,below=4mm of mulai] (masuk)
+  % ===================== kolom kiri: trial berulang =====================
+  \node[terminal] (mulai) at (38,0) {Mulai};
+  \node[data,below=2.5mm of mulai] (masuk)
     {data latih satu kombinasi\\\textit{time frame} dan horizon};
-  \node[proses,below=4mm of masuk] (ruang)
+  \node[proses,below=2.5mm of masuk] (ruang)
     {a. Tetapkan ruang pencarian \textit{hyperparameter}};
-  \node[proses,below=4mm of ruang] (usul)
+  \node[proses,below=2.5mm of ruang] (usul)
     {b. TPE mengusulkan satu konfigurasi};
-  \node[proses,below=4mm of usul] (latih)
+  \node[proses,below=2.5mm of usul] (latih)
     {c. Latih dan validasi XGBoost\\\textit{walk-forward} 5 \textit{fold}};
-  \node[proses,below=4mm of latih] (mae)
+  \node[proses,below=2.5mm of latih] (mae)
     {d. Hitung rata-rata MAE validasi};
-  \node[proses,below=4mm of mae] (catat)
+  \node[proses,below=2.5mm of mae] (catat)
     {e. Catat hasil \textit{trial} dan perbarui $\ell(\theta)$ dan $g(\theta)$};
-  \node[putusan,below=4mm of catat] (cek) {30 \textit{trial}\\sudah selesai?};
-  \node[proses,below=5mm of cek] (terbaik)
-    {f. Ambil konfigurasi dengan MAE validasi terkecil};
-  \node[proses,below=4mm of terbaik] (ulang)
-    {g. Latih ulang XGBoost pada seluruh data latih};
-  \node[data,below=4mm of ulang] (keluar)
-    {model terlatih dan MAE validasi};
-  \node[terminal,below=4mm of keluar] (selesai) {Selesai};
+  \node[putusan,below=2.5mm of catat] (cek) {30 \textit{trial}\\sudah selesai?};
+  \node[konektor,below=3.5mm of cek] (a1) {A};
 
-  \foreach \a/\b in {mulai/masuk,masuk/ruang,ruang/usul,usul/latih,latih/mae,
-                     mae/catat,catat/cek,terbaik/ulang,ulang/keluar,keluar/selesai}{
+  \foreach \a/\b in {mulai/masuk,masuk/ruang,ruang/usul,usul/latih,
+                     latih/mae,mae/catat,catat/cek}{
     \draw[panah] (\a) -- (\b);
   }
-  \draw[panah] (cek.south) -- node[ket,anchor=west] {ya} (terbaik.north);
+  \draw[panah] (cek.south) -- node[ket,anchor=west] {ya} (a1.north);
   \draw[panah] (cek.west) -- node[ket,anchor=south,pos=0.5] {tidak}
     ++(-10,0) |- (usul.west);
+
+  % ===================== kolom kanan: hasil akhir =====================
+  \node[konektor] (a2) at (104,0) {A};
+  \node[proses,below=3.5mm of a2] (terbaik)
+    {f. Ambil konfigurasi dengan MAE validasi terkecil};
+  \node[proses,below=2.5mm of terbaik] (ulang)
+    {g. Latih ulang XGBoost pada seluruh data latih};
+  \node[data,below=2.5mm of ulang] (keluar)
+    {model terlatih dan MAE validasi};
+  \node[terminal,below=2.5mm of keluar] (selesai) {Selesai};
+
+  \foreach \a/\b in {a2/terbaik,terbaik/ulang,ulang/keluar,keluar/selesai}{
+    \draw[panah] (\a) -- (\b);
+  }
 \end{tikzpicture}

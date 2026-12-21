@@ -32,7 +32,7 @@ Supaya perhitungan model tetap singkat, contoh ini memakai enam baris data
 latih pada Tabel~\ref{tab:man-latih} dan tiga baris data uji pada
 Tabel~\ref{tab:man-uji}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Data Latih Permisalan}
   \label{tab:man-latih}
   \centering
@@ -68,7 +68,7 @@ berurutan diuji sebagai titik pemecahan. Data dengan nilai fitur lebih kecil
 dari titik pemecahan masuk ke daun kiri. \textit{Gain} setiap titik dihitung
 dengan Persamaan~\eqref{eq:xgbgain} dan dimuat pada Tabel~\ref{tab:man-gain}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{\textit{Gain} Setiap Titik Pemecahan pada XGBoost}
   \label{tab:man-gain}
   \centering
@@ -116,7 +116,7 @@ Prediksi setelah satu pohon dihitung dengan Persamaan~\eqref{eq:boosting},
 Data uji permisalan dimuat pada Tabel~\ref{tab:man-uji}. Nilai $x_1$, $x_2$,
 dan $y$ ditulis dalam bp.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Data Uji Permisalan}
   \label{tab:man-uji}
   \centering
@@ -141,7 +141,7 @@ baris U2 masuk ke daun lainnya. Prediksi \textit{return} dimuat pada
 Tabel~\ref{tab:man-pred}. \textit{Naive forecast} selalu memprediksi
 \textit{return} 0, karena harga dianggap tidak berubah.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Prediksi \textit{Return} pada Data Uji (bp)}
   \label{tab:man-pred}
   \centering
@@ -173,7 +173,7 @@ sederhana, galat pada contoh ini dihitung dengan pembulatan 1~bp
 $\approx$ Rp100.000, yaitu $e = (y - \hat{r}) \times \text{Rp}100.000$.
 Hasilnya dimuat pada Tabel~\ref{tab:man-galat}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Galat Prediksi pada Data Uji (Rp)}
   \label{tab:man-galat}
   \centering
@@ -225,7 +225,7 @@ sebenarnya $P_{t+1}$, yaitu
 \end{equation*}
 Tabel~\ref{tab:man-metrik} merangkum seluruh metrik.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Rangkuman Metrik pada Contoh}
   \label{tab:man-metrik}
   \centering

@@ -18,3 +18,7 @@ __pycache__/
 *.pyc
 .DS_Store
 assets/tikz-v3/preview.pdf
+
+# Folder paper referensi: PDF-nya tidak ikut repo, hanya DAFTAR.md
+referensi/*.pdf
+referensi/_sumber/

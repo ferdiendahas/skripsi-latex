@@ -62,12 +62,11 @@ berubah. Karena itu, setiap model pada penelitian ini dibandingkan dengan
 
 \section{Tahapan Penelitian}
 Tahapan penelitian ini terdiri atas sepuluh langkah. Alurnya ditunjukkan dalam
-bentuk diagram alir pada Gambar~\ref{fig:alur}. Simbol yang dipakai mengikuti
-simbol baku pada Tabel~\ref{tab:simbol}.
+bentuk diagram alir pada Gambar~\ref{fig:alur}.
 
-\begin{figure}[p]
+\begin{figure}[H]
   \centering
-  \gambartikz{assets/tikz-v3/g3-alur-penelitian}
+  \gambartikz[0.9]{assets/tikz-v3/g3-alur-penelitian}
   \caption{Diagram Alir Penelitian}
   \label{fig:alur}
 \end{figure}
@@ -116,9 +115,9 @@ sampai celah penelitian pada Subbab~\ref{sec:gap}.
 Data penelitian ini merupakan data primer yang dikumpulkan sendiri dari API
 publik Indodax. Skema pengumpulannya ditunjukkan pada Gambar~\ref{fig:kumpul}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \gambartikz{assets/tikz-v3/g3-pengumpulan-data}
+  \gambartikz[0.9]{assets/tikz-v3/g3-pengumpulan-data}
   \caption{Skema Pengumpulan Data}
   \label{fig:kumpul}
 \end{figure}
@@ -153,7 +152,7 @@ fitur.
 
 Tabel~\ref{tab:data} merangkum kedua dataset yang dipakai.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Deskripsi Data Penelitian}
   \label{tab:data}
   \centering
@@ -309,7 +308,7 @@ waktu $t$. Jenis fitur yang dipakai sudah dibahas pada
 Subbab~\ref{subsec:teorifitur}. Hubungan antara jendela fitur dan target
 ditunjukkan pada Gambar~\ref{fig:fitur}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \gambartikz{assets/tikz-v3/g3-fitur-target}
   \caption{Pembentukan Fitur dan Target}
@@ -322,7 +321,7 @@ belum terjadi.
 
 Tabel~\ref{tab:fitur} merinci keempat puluh dua fitur yang dibentuk.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Daftar Fitur}
   \label{tab:fitur}
   \centering
@@ -408,9 +407,9 @@ hasilnya dapat dipengaruhi kondisi pasar pada periode tersebut
 \cite{tashman2000}. Pembagian
 tersebut ditunjukkan pada Gambar~\ref{fig:bagi}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \gambartikz{assets/tikz-v3/g3-split-purging}
+  \gambartikz[0.9]{assets/tikz-v3/g3-split-purging}
   \caption{Pembagian Data dan \textit{Purging}}
   \label{fig:bagi}
 \end{figure}
@@ -462,8 +461,8 @@ Subbab~\ref{sec:skenario}, kecuali harga yang dipakai.
 
 Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost,
 LightGBM, CatBoost, dan AdaBoost.R2. Metode optimasi yang dibandingkan
-merupakan tujuh metode pada Tabel~\ref{tab:optimasi}, ditambah pengaturan
-\textit{default} dan TPE dari Hyperopt. TPE dari Hyperopt hanya dipakai untuk
+merupakan tujuh metode optimasi yang dirinci pada Subbab~\ref{sec:skenario},
+ditambah pengaturan \textit{default} dan TPE dari Hyperopt. TPE dari Hyperopt hanya dipakai untuk
 memeriksa hasil TPE, sehingga tidak ikut dipilih. Pada setiap model, Grid
 Search mencoba tiga parameter yang setara, yaitu jumlah pohon, ukuran pohon,
 dan \textit{learning rate}, masing-masing dengan tiga nilai. Penelitian
@@ -522,7 +521,7 @@ Delapan \textit{hyperparameter} XGBoost pada Tabel~\ref{tab:xgbhyper}
 dicari nilainya. Rentang pencariannya dimuat pada Tabel~\ref{tab:ruang}.
 Keterangan ``log'' berarti nilainya diambil pada skala logaritmik.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Ruang Pencarian \textit{Hyperparameter} XGBoost}
   \label{tab:ruang}
   \centering
@@ -569,9 +568,9 @@ $g(\theta)$ pada Persamaan~\eqref{eq:tpedensitas}. \textit{Seed} acaknya
 bernilai 42, sedangkan pengaturan lain memakai nilai bawaan Optuna. Alur
 optimasi untuk satu kombinasi ditunjukkan pada Gambar~\ref{fig:alurtpe}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \gambartikz{assets/tikz-v3/g3-alur-tpe}
+  \gambartikz[0.8]{assets/tikz-v3/g3-alur-tpe}
   \caption{Diagram Alir Optimasi XGBoost dengan TPE}
   \label{fig:alurtpe}
 \end{figure}
@@ -593,9 +592,9 @@ Pencarian \textit{hyperparameter} hanya memakai data latih. Data uji tidak
 disentuh sama sekali pada tahap ini. Skema validasinya ditunjukkan pada
 Gambar~\ref{fig:walk}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \gambartikz{assets/tikz-v3/g3-walk-forward}
+  \gambartikz[0.9]{assets/tikz-v3/g3-walk-forward}
   \caption{Validasi \textit{Walk-Forward} untuk Optimasi
     \textit{Hyperparameter}}
   \label{fig:walk}
@@ -649,9 +648,9 @@ Skenario pengujian terdiri atas penelitian pendahuluan, eksperimen final pada
 sembilan kombinasi, dan pengujian pembanding pada kombinasi terpilih.
 Ketiganya ditunjukkan pada Gambar~\ref{fig:skenario}.
 
-\begin{figure}[!t]
+\begin{figure}[H]
   \centering
-  \gambartikz{assets/tikz-v3/g3-skenario}
+  \gambartikz[0.75]{assets/tikz-v3/g3-skenario}
   \caption{Skenario Pengujian}
   \label{fig:skenario}
 \end{figure}
@@ -709,7 +708,7 @@ Pengaturannya dimuat pada Tabel~\ref{tab:optimasi}. Teori
 setiap metode dan \textit{framework} sudah dibahas pada
 Subbab~\ref{sec:optimasi}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Metode Optimasi \textit{Hyperparameter}}
   \label{tab:optimasi}
   \centering
@@ -779,7 +778,7 @@ regularisasi. CatBoost dijalankan dalam mode Plain
 Tabel~\ref{tab:petaRM} memetakan skenario tersebut ke rumusan masalah pada
 Subbab~\ref{sec:rumusan}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Pemetaan Skenario ke Rumusan Masalah}
   \label{tab:petaRM}
   \centering
@@ -859,7 +858,7 @@ statistik, sehingga selisih yang kecil ditafsirkan dengan hati-hati.
 \label{sec:lingkungan}
 Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \caption{Lingkungan Penelitian}
   \label{tab:lingkungan}
   \centering

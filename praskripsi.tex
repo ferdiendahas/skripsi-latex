@@ -6,12 +6,16 @@
 \captionsetup[table]{justification=centering,singlelinecheck=true}
 % Grafik data (Gambar statistik data di Bab III) digambar dengan pgfplots.
 \usepackage{pgfplots}
+% [H] memaksa gambar tampil tepat sesudah paragraf yang merujuknya.
+% float harus dimuat sebelum flafter, dan tanpa \restylefloat opsi [H] tidak
+% berpengaruh. Bentuk berbintang hanya mengaktifkan [H], tanpa mengubah gaya
+% caption bawaan kelas.
+\usepackage{float}
+\restylefloat*{figure}
+\restylefloat*{table}
+\usepackage{placeins}
 % Gambar dan tabel tidak pernah muncul sebelum paragraf yang merujuknya.
 \usepackage{flafter}
-% [H] untuk tabel yang wajib tampil tepat di tempatnya (Tabel simbol ISO di
-% Bab II 2.10), dan \FloatBarrier supaya float tidak melewati batas subbab.
-\usepackage{float}
-\usepackage{placeins}
 \pgfplotsset{compat=1.18}
 % Library TikZ untuk gambar Bab II-III (arsir purging dan kurung kurawal).
 % Dimuat di preambul supaya gambar Bab II juga bisa memakainya.
@@ -37,11 +41,13 @@
 
 % Setiap gambar TikZ dibungkus bingkai tipis supaya batas gambar terlihat
 % jelas dan tidak tercampur dengan teks di sekitarnya.
-\newcommand{\gambartikz}[1]{%
+% Argumen opsional = faktor perkecil, misalnya \gambartikz[0.85]{...}, dipakai
+% supaya gambar muat satu halaman bersama narasinya.
+\newcommand{\gambartikz}[2][1]{%
   \begingroup
   \setlength{\fboxsep}{6pt}%
   \setlength{\fboxrule}{0.4pt}%
-  \fbox{\input{#1}}%
+  \fbox{\scalebox{#1}{\input{#2}}}%
   \endgroup}
 
 \begin{document}
