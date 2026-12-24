@@ -1,0 +1,161 @@
+diff --git a/assets/tikz-v3/g2-tpe.tex b/assets/tikz-v3/g2-tpe.tex
+index e648144..390bed5 100644
+--- a/assets/tikz-v3/g2-tpe.tex
++++ b/assets/tikz-v3/g2-tpe.tex
+@@ -25,7 +25,7 @@
+     \foreach \x/\y in {5/30, 10/22, 15/35, 20/18, 42/26, 47/33, 24/27, 45/20}
+       {\node[lain] at (\x,\y) {};}
+     \node[anchor=north,font=\small\bfseries] at (27,-8)
+-      {(a) Hasil percobaan};
++      {(a) Riwayat \textit{trial}};
+   \end{scope}
+ 
+   % ===================== panel (b) dua densitas =====================
+@@ -50,7 +50,7 @@
+ 
+   % legenda
+   \node[baik] at (14,-22) {};
+-  \node[anchor=west] at (16,-22) {percobaan berhasil baik};
++  \node[anchor=west] at (16,-22) {\textit{trial} berhasil baik};
+   \node[lain] at (62,-22) {};
+-  \node[anchor=west] at (64,-22) {percobaan lainnya};
++  \node[anchor=west] at (64,-22) {\textit{trial} lainnya};
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g3-alur-tpe.tex b/assets/tikz-v3/g3-alur-tpe.tex
+index 83071a0..444bf2b 100644
+--- a/assets/tikz-v3/g3-alur-tpe.tex
++++ b/assets/tikz-v3/g3-alur-tpe.tex
+@@ -32,14 +32,14 @@
+   \node[proses,below=2.5mm of masuk] (ruang)
+     {a. Tetapkan ruang pencarian \textit{hyperparameter}};
+   \node[proses,below=2.5mm of ruang] (usul)
+-    {b. TPE mengusulkan satu pengaturan};
++    {b. TPE mengusulkan satu konfigurasi};
+   \node[proses,below=2.5mm of usul] (latih)
+     {c. Latih dan nilai XGBoost\\pada lima \textit{fold}};
+   \node[proses,below=2.5mm of latih] (mae)
+     {d. Hitung rata-rata kesalahan (MAE)};
+   \node[proses,below=2.5mm of mae] (catat)
+     {e. Catat hasil supaya usulan berikutnya lebih baik};
+-  \node[putusan,below=2.5mm of catat] (cek) {30 percobaan\\sudah selesai?};
++  \node[putusan,below=2.5mm of catat] (cek) {30 \textit{trial}\\sudah selesai?};
+   \node[konektor,below=3.5mm of cek] (a1) {A};
+ 
+   \foreach \a/\b in {mulai/masuk,masuk/ruang,ruang/usul,usul/latih,
+@@ -53,7 +53,7 @@
+   % ===================== kolom kanan: hasil akhir =====================
+   \node[konektor] (a2) at (104,0) {A};
+   \node[proses,below=3.5mm of a2] (terbaik)
+-    {f. Ambil pengaturan dengan kesalahan terkecil};
++    {f. Ambil konfigurasi dengan kesalahan terkecil};
+   \node[proses,below=2.5mm of terbaik] (ulang)
+     {g. Latih ulang XGBoost pada seluruh data latih};
+   \node[data,below=2.5mm of ulang] (keluar)
+diff --git a/chapters/bab2-tinjauan-pustaka.tex b/chapters/bab2-tinjauan-pustaka.tex
+index d5d0c7f..1e932d1 100644
+--- a/chapters/bab2-tinjauan-pustaka.tex
++++ b/chapters/bab2-tinjauan-pustaka.tex
+@@ -210,7 +210,7 @@ sebelum blok baru ditambahkan, dan rantai terpanjang menjadi bukti urutan transa
+ \cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
+ sebagai aset, termasuk dalam mata uang rupiah (BTC/IDR). Perdagangan Bitcoin
+ berlangsung setiap hari tanpa jam buka dan jam tutup.
+-% CEK: butuh sumber (perdagangan 24 jam). Kartu H3 tidak memuatnya.
++% Pengetahuan umum, tanpa sitasi (keputusan Ferdi 25 Des 2026).
+ 
+ % [kartu D4, D3, D2]
+ Harga Bitcoin sulit ditebak. Menurut teori pasar efisien bentuk lemah, harga
+@@ -229,9 +229,8 @@ sama dengan hasil pada periode lain.
+ % [kartu H3] Public REST API: base endpoint, batas 180 request/menit, OHLC
+ % History /tradingview/history_v2 (tf 1, 15, 30, 60, 240 menit, 1D, 3D, 1W),
+ % field Time, Open, High, Low, Close, Volume; price_increments btc_idr 1000.
+-% CEK: satuan Time (detik atau milidetik) dicocokkan dengan collector.
+-% CEK: nama parameter permintaan (pasangan, rentang waktu) tidak tercatat di
+-% kartu H3; yang tercatat hanya tf. Cocokkan dengan dokumentasi dan collector.
++% Parameter permintaan = symbol, tf, from, to; waktu dalam detik (cocok dengan
++% collector dan dokumentasi Indodax, dicek 25 Des 2026).
+ Harga BTC/IDR pada penelitian ini diambil dari \textit{Application Programming
+ Interface} (API) publik Indodax. API merupakan layanan yang memungkinkan sebuah
+ program meminta data dari sistem lain secara otomatis. API tersebut dapat dipakai tanpa kunci akses,
+@@ -695,8 +694,9 @@ Cara mencarinya dibahas pada Subbab~\ref{sec:optimasi}.
+ \label{sec:optimasi}
+ % [kartu F16, F7]
+ Optimasi \textit{hyperparameter} merupakan proses mencari nilai
+-\textit{hyperparameter} yang membuat kesalahan model sekecil mungkin. Satu kali
+-percobaan satu konfigurasi \textit{hyperparameter} disebut \textit{trial}.
++\textit{hyperparameter} yang membuat kesalahan model sekecil mungkin. Satu
++susunan nilai \textit{hyperparameter} disebut konfigurasi, dan satu kali
++percobaan suatu konfigurasi disebut \textit{trial}.
+ Setiap \textit{trial} dinilai dengan validasi pada data latih, dan cara memilih
+ konfigurasi yang dicoba disebut metode optimasi.
+ 
+@@ -715,8 +715,8 @@ pada penelitian ini.
+ Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu
+ metode yang memakai hasil \textit{trial} sebelumnya untuk memilih
+ \textit{trial} berikutnya \cite{bergstra2011}. Secara sederhana, TPE belajar
+-dari percobaan yang sudah dilakukan. Pengaturan yang mirip dengan percobaan
+-berhasil baik lebih sering dicoba lagi. TPE mengurutkan
++dari \textit{trial} yang sudah dilakukan. Konfigurasi yang mirip dengan
++\textit{trial} berhasil baik lebih sering dicoba lagi. TPE mengurutkan
+ \textit{trial} yang sudah dijalankan menurut nilai \textit{loss}-nya, lalu
+ membaginya menjadi dua kelompok. Batas kedua kelompok merupakan nilai $y^{*}$,
+ yaitu kuantil $\gamma_{\text{TPE}}$ dari \textit{loss} yang sudah teramati.
+@@ -1039,9 +1039,9 @@ Keempat hal tersebut saling berkaitan. Prediksi nilai harga pada beberapa
+ acuan yang sulit dikalahkan, yaitu \textit{naive forecast} pada
+ Subbab~\ref{subsec:naive}. Optimasi \textit{hyperparameter} diperlukan supaya
+ kemampuan XGBoost tidak dinilai dari pengaturan bawaan pustaka, seperti
+-dibahas pada Subbab~\ref{subsec:xgbhyper}. Data juga perlu dikumpulkan
+-sendiri, karena API publik Indodax tidak menyediakan \textit{candle} 5 menit,
+-seperti dibahas pada Subbab~\ref{subsec:sumberdata}.
++dibahas pada Subbab~\ref{subsec:xgbhyper}. \textit{Candle} 5 menit juga
++perlu dibentuk sendiri dari \textit{candle} 1 menit, karena API publik Indodax
++tidak menyediakannya, seperti dibahas pada Subbab~\ref{subsec:sumberdata}.
+ 
+ Seluruh uraian pada bab ini dirangkum dalam kerangka pemikiran pada
+ Gambar~\ref{fig:kerangka}.
+@@ -1059,9 +1059,10 @@ yang dibaca dari atas ke bawah.
+ Lajur pertama merupakan masalah. Harga BTC/IDR berfluktuasi besar dalam waktu
+ singkat, sedangkan \textit{trader} jangka pendek membutuhkan perkiraan harga
+ beberapa menit ke depan. Di sisi lain, \textit{naive forecast} sulit
+-dikalahkan, XGBoost dengan pengaturan \textit{default} lebih lemah daripada
+-yang dioptimasi, dan TPE belum diuji pada harga kripto per menit, seperti
+-dibahas pada Subbab~\ref{sec:terdahulu} dan Subbab~\ref{subsec:naive}.
++dikalahkan (Subbab~\ref{subsec:naive}), dan pengaturan \textit{default}
++XGBoost belum tentu baik (Subbab~\ref{subsec:xgbhyper}). Selain itu, pada
++penelitian yang ditinjau, belum ditemukan penelitian yang memakai TPE untuk
++memprediksi nilai harga kripto per menit (Subbab~\ref{sec:terdahulu}).
+ 
+ Lajur kedua merupakan pendekatan untuk menjawab rumusan masalah pertama dan
+ kedua. Rumusan masalah pertama dijawab dengan menerapkan XGBoost yang
+diff --git a/chapters/bab3-metodologi.tex b/chapters/bab3-metodologi.tex
+index 8287d12..b755209 100644
+--- a/chapters/bab3-metodologi.tex
++++ b/chapters/bab3-metodologi.tex
+@@ -452,7 +452,7 @@ membandingkan empat model boosting dan beberapa metode optimasi. Karena memakai
+ harga \textit{typical}, bukan harga penutupan, hasilnya hanya menjadi dasar awal
+ pemilihan. Data percobaan awal termasuk dalam data latih dan tidak termasuk
+ dalam data uji.
+-% CEK: butir 10a -- hasil percobaan awal ditulis hanya bila dosen mengizinkan.
++% Hasil percobaan awal cukup disinggung di sini tanpa angka (25 Des 2026).
+ 
+ \subsection{Pengaturan Model}
+ XGBoost dijalankan dengan kelas \texttt{XGBRegressor} dari pustaka
+@@ -529,7 +529,8 @@ $\ell(\theta)$ dan $g(\theta)$. Langkah kedua sampai kelima diulang sampai
+ 30 \textit{trial} selesai. Setelah itu, konfigurasi dengan MAE validasi
+ terkecil diambil, lalu XGBoost dilatih ulang pada seluruh data latih.
+ Keluarannya merupakan model terlatih beserta MAE validasinya.
+-% CEK: butir 10e -- tuning ulang di eksperimen final menunggu dosen.
++% Pencarian dijalankan ulang pada data 100.000 candle, tidak memakai nilai dari
++% percobaan awal (25 Des 2026).
+ 
+ \subsection{Validasi \textit{Walk-Forward}}
+ Pencarian \textit{hyperparameter} hanya memakai data latih. Data uji tidak
+@@ -756,8 +757,7 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
+ \end{table}
+ 
+ Berdasarkan Tabel~\ref{tab:lingkungan}, seluruh eksperimen dijalankan pada
+-satu perangkat yang sama. Pengumpulan data berjalan terpisah di VPS, sehingga proses
+-pengumpulan tetap berjalan ketika eksperimen dijalankan.
++satu perangkat yang sama, sedangkan pengumpulan data dijalankan terpisah di VPS.
+ % CEK: perbarui versi bila berubah sebelum eksperimen final.
+ % CEK: isi versi pustaka dari hasil/lingkungan.txt yang dibuat pada
+ % eksperimen final (brief kode, bagian K9).

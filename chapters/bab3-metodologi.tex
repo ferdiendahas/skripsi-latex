@@ -452,7 +452,7 @@ membandingkan empat model boosting dan beberapa metode optimasi. Karena memakai
 harga \textit{typical}, bukan harga penutupan, hasilnya hanya menjadi dasar awal
 pemilihan. Data percobaan awal termasuk dalam data latih dan tidak termasuk
 dalam data uji.
-% CEK: butir 10a -- hasil percobaan awal ditulis hanya bila dosen mengizinkan.
+% Hasil percobaan awal cukup disinggung di sini tanpa angka (25 Des 2026).
 
 \subsection{Pengaturan Model}
 XGBoost dijalankan dengan kelas \texttt{XGBRegressor} dari pustaka
@@ -529,7 +529,8 @@ $\ell(\theta)$ dan $g(\theta)$. Langkah kedua sampai kelima diulang sampai
 30 \textit{trial} selesai. Setelah itu, konfigurasi dengan MAE validasi
 terkecil diambil, lalu XGBoost dilatih ulang pada seluruh data latih.
 Keluarannya merupakan model terlatih beserta MAE validasinya.
-% CEK: butir 10e -- tuning ulang di eksperimen final menunggu dosen.
+% Pencarian dijalankan ulang pada data 100.000 candle, tidak memakai nilai dari
+% percobaan awal (25 Des 2026).
 
 \subsection{Validasi \textit{Walk-Forward}}
 Pencarian \textit{hyperparameter} hanya memakai data latih. Data uji tidak
@@ -756,8 +757,7 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
 \end{table}
 
 Berdasarkan Tabel~\ref{tab:lingkungan}, seluruh eksperimen dijalankan pada
-satu perangkat yang sama. Pengumpulan data berjalan terpisah di VPS, sehingga proses
-pengumpulan tetap berjalan ketika eksperimen dijalankan.
+satu perangkat yang sama, sedangkan pengumpulan data dijalankan terpisah di VPS.
 % CEK: perbarui versi bila berubah sebelum eksperimen final.
 % CEK: isi versi pustaka dari hasil/lingkungan.txt yang dibuat pada
 % eksperimen final (brief kode, bagian K9).

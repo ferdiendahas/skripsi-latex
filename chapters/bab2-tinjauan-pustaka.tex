@@ -210,7 +210,7 @@ sebelum blok baru ditambahkan, dan rantai terpanjang menjadi bukti urutan transa
 \cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
 sebagai aset, termasuk dalam mata uang rupiah (BTC/IDR). Perdagangan Bitcoin
 berlangsung setiap hari tanpa jam buka dan jam tutup.
-% CEK: butuh sumber (perdagangan 24 jam). Kartu H3 tidak memuatnya.
+% Pengetahuan umum, tanpa sitasi (keputusan Ferdi 25 Des 2026).
 
 % [kartu D4, D3, D2]
 Harga Bitcoin sulit ditebak. Menurut teori pasar efisien bentuk lemah, harga
@@ -229,9 +229,8 @@ sama dengan hasil pada periode lain.
 % [kartu H3] Public REST API: base endpoint, batas 180 request/menit, OHLC
 % History /tradingview/history_v2 (tf 1, 15, 30, 60, 240 menit, 1D, 3D, 1W),
 % field Time, Open, High, Low, Close, Volume; price_increments btc_idr 1000.
-% CEK: satuan Time (detik atau milidetik) dicocokkan dengan collector.
-% CEK: nama parameter permintaan (pasangan, rentang waktu) tidak tercatat di
-% kartu H3; yang tercatat hanya tf. Cocokkan dengan dokumentasi dan collector.
+% Parameter permintaan = symbol, tf, from, to; waktu dalam detik (cocok dengan
+% collector dan dokumentasi Indodax, dicek 25 Des 2026).
 Harga BTC/IDR pada penelitian ini diambil dari \textit{Application Programming
 Interface} (API) publik Indodax. API merupakan layanan yang memungkinkan sebuah
 program meminta data dari sistem lain secara otomatis. API tersebut dapat dipakai tanpa kunci akses,
@@ -695,8 +694,9 @@ Cara mencarinya dibahas pada Subbab~\ref{sec:optimasi}.
 \label{sec:optimasi}
 % [kartu F16, F7]
 Optimasi \textit{hyperparameter} merupakan proses mencari nilai
-\textit{hyperparameter} yang membuat kesalahan model sekecil mungkin. Satu kali
-percobaan satu konfigurasi \textit{hyperparameter} disebut \textit{trial}.
+\textit{hyperparameter} yang membuat kesalahan model sekecil mungkin. Satu
+susunan nilai \textit{hyperparameter} disebut konfigurasi, dan satu kali
+percobaan suatu konfigurasi disebut \textit{trial}.
 Setiap \textit{trial} dinilai dengan validasi pada data latih, dan cara memilih
 konfigurasi yang dicoba disebut metode optimasi.
 
@@ -715,8 +715,8 @@ pada penelitian ini.
 Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu
 metode yang memakai hasil \textit{trial} sebelumnya untuk memilih
 \textit{trial} berikutnya \cite{bergstra2011}. Secara sederhana, TPE belajar
-dari percobaan yang sudah dilakukan. Pengaturan yang mirip dengan percobaan
-berhasil baik lebih sering dicoba lagi. TPE mengurutkan
+dari \textit{trial} yang sudah dilakukan. Konfigurasi yang mirip dengan
+\textit{trial} berhasil baik lebih sering dicoba lagi. TPE mengurutkan
 \textit{trial} yang sudah dijalankan menurut nilai \textit{loss}-nya, lalu
 membaginya menjadi dua kelompok. Batas kedua kelompok merupakan nilai $y^{*}$,
 yaitu kuantil $\gamma_{\text{TPE}}$ dari \textit{loss} yang sudah teramati.
@@ -1039,9 +1039,9 @@ Keempat hal tersebut saling berkaitan. Prediksi nilai harga pada beberapa
 acuan yang sulit dikalahkan, yaitu \textit{naive forecast} pada
 Subbab~\ref{subsec:naive}. Optimasi \textit{hyperparameter} diperlukan supaya
 kemampuan XGBoost tidak dinilai dari pengaturan bawaan pustaka, seperti
-dibahas pada Subbab~\ref{subsec:xgbhyper}. Data juga perlu dikumpulkan
-sendiri, karena API publik Indodax tidak menyediakan \textit{candle} 5 menit,
-seperti dibahas pada Subbab~\ref{subsec:sumberdata}.
+dibahas pada Subbab~\ref{subsec:xgbhyper}. \textit{Candle} 5 menit juga
+perlu dibentuk sendiri dari \textit{candle} 1 menit, karena API publik Indodax
+tidak menyediakannya, seperti dibahas pada Subbab~\ref{subsec:sumberdata}.
 
 Seluruh uraian pada bab ini dirangkum dalam kerangka pemikiran pada
 Gambar~\ref{fig:kerangka}.
@@ -1059,9 +1059,10 @@ yang dibaca dari atas ke bawah.
 Lajur pertama merupakan masalah. Harga BTC/IDR berfluktuasi besar dalam waktu
 singkat, sedangkan \textit{trader} jangka pendek membutuhkan perkiraan harga
 beberapa menit ke depan. Di sisi lain, \textit{naive forecast} sulit
-dikalahkan, XGBoost dengan pengaturan \textit{default} lebih lemah daripada
-yang dioptimasi, dan TPE belum diuji pada harga kripto per menit, seperti
-dibahas pada Subbab~\ref{sec:terdahulu} dan Subbab~\ref{subsec:naive}.
+dikalahkan (Subbab~\ref{subsec:naive}), dan pengaturan \textit{default}
+XGBoost belum tentu baik (Subbab~\ref{subsec:xgbhyper}). Selain itu, pada
+penelitian yang ditinjau, belum ditemukan penelitian yang memakai TPE untuk
+memprediksi nilai harga kripto per menit (Subbab~\ref{sec:terdahulu}).
 
 Lajur kedua merupakan pendekatan untuk menjawab rumusan masalah pertama dan
 kedua. Rumusan masalah pertama dijawab dengan menerapkan XGBoost yang
