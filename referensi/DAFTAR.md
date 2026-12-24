@@ -2,7 +2,7 @@
 
 Dibuat otomatis oleh `scripts/daftar_referensi.py`. Jangan diedit tangan, karena akan ditimpa.
 
-Jumlah referensi: 61. Nomor mengikuti Daftar Pustaka.
+Jumlah referensi: 57. Nomor mengikuti Daftar Pustaka.
 
 Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini supaya salinannya dinomori.
 
@@ -187,7 +187,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Berkas:** belum ada (taruh di `referensi/_sumber/bergstra2011.pdf`)
 - **Dipakai untuk:**
   - (BAB1) TPE memakai hasil trial sebelumnya untuk memilih konfigurasi berikutnya yang lebih mungkin menghasilkan kesalahan kecil [*], dan ditemukan kuat pada model gradient boosting [*].
-  - (BAB2) Tree-structured Parzen Estimator Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu metode yang memakai hasil trial sebelumnya untuk memilih trial berikutnya [*].
+  - (BAB2) Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu metode yang memakai hasil trial sebelumnya untuk memilih trial berikutnya [*].
   - (BAB2) keterangan Konfigurasi berikutnya dipilih dari kandidat yang rasionya paling kecil [*], equation _berikutnya = _\; g()() .
   - (BAB2) figure[H] [0.8]assets/tikz-v3/g2-tpe [Cara Kerja Tree-structured Parzen Estimator]Cara Kerja Tree-structured Parzen Estimator [*] figure Gambar tersebut bagian (a) menunjukkan riwayat trial.
 
@@ -418,47 +418,17 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) Cara ini dapat menyebabkan overfitting pada data kecil, sehingga kedalaman pohon perlu dibatasi [*].
 
-## [36] prokhorenkova2018
+## [36] bergstra2012
 
-- **Judul:** CatBoost: unbiased boosting with categorical features
-- **Penulis:** Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr and Dorogush, Anna Veronika and Gulin, Andrey
-- **Terbit:** Advances in Neural Information Processing Systems 2018
-- **Kartu:** E3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/prokhorenkova2018.pdf`)
+- **Judul:** Random Search for Hyper-Parameter Optimization
+- **Penulis:** Bergstra, James and Bengio, Yoshua
+- **Terbit:** Journal of Machine Learning Research 2012
+- **Kartu:** F1 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
+- **Berkas:** belum ada (taruh di `referensi/_sumber/bergstra2012.pdf`)
 - **Dipakai untuk:**
-  - (BAB2) CatBoost merupakan implementasi gradient boosting yang dirancang untuk mengatasi prediction shift, yaitu sejenis kebocoran target pada pelatihan gradient boosting [*].
+  - (BAB2) Random Search mencoba kombinasi yang diambil secara acak dari ruang pencarian [*].
 
-## [37] freund1997
-
-- **Judul:** A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting
-- **Penulis:** Freund, Yoav and Schapire, Robert E.
-- **Terbit:** Journal of Computer and System Sciences 1997
-- **Kartu:** E2 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/freund1997.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) AdaBoost merupakan algoritme boosting yang menaikkan bobot contoh yang salah diprediksi, sehingga model berikutnya lebih fokus pada contoh yang sulit [*].
-
-## [38] drucker1997
-
-- **Judul:** Improving Regressors using Boosting Techniques
-- **Penulis:** Drucker, Harris
-- **Terbit:** Proceedings of the Fourteenth International Conference on Machine Learning (ICML 1997) 1997
-- **Kartu:** E9 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/drucker1997.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Untuk regresi, penelitian ini memakai AdaBoost.R2 [*], sesuai implementasi AdaBoostRegressor pada pustaka scikit-learn [*].
-
-## [39] sklearnadaboost
-
-- **Judul:** sklearn.ensemble.AdaBoostRegressor
-- **Penulis:** scikit-learn developers
-- **Terbit:**  2026
-- **Kartu:** E10 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/sklearnadaboost.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Untuk regresi, penelitian ini memakai AdaBoost.R2 [*], sesuai implementasi AdaBoostRegressor pada pustaka scikit-learn [*].
-
-## [40] bergstra2013
+## [37] bergstra2013
 
 - **Judul:** Making a Science of Model Search: Hyperparameter Optimization in Hundreds of Dimensions for Vision Architectures
 - **Penulis:** Bergstra, James and Yamins, Daniel and Cox, David D.
@@ -468,7 +438,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) TPE ditemukan lebih efisien daripada Random Search pada ruang pencarian yang besar [*].
 
-## [41] optunadocs
+## [38] optunadocs
 
 - **Judul:** optuna.samplers
 - **Penulis:** Optuna Developers
@@ -477,91 +447,8 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Berkas:** belum ada (taruh di `referensi/_sumber/optunadocs.pdf`)
 - **Dipakai untuk:**
   - (BAB2) Pencarian diawali 10 trial acak sebelum TPE mulai memilih trial berikutnya [*].
-  - (BAB2) CMA-ES pada Optuna tidak dapat menangani hyperparameter kategorikal [*].
 
-## [42] bergstra2015hyperopt
-
-- **Judul:** Hyperopt: A Python Library for Model Selection and Hyperparameter Optimization
-- **Penulis:** Bergstra, James and Komer, Brent and Eliasmith, Chris and Yamins, Dan and Cox, David D.
-- **Terbit:** Computational Science \& Discovery 2015
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/bergstra2015hyperopt.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) TPE juga tersedia pada pustaka Hyperopt melalui fungsi tpe.suggest [*].
-
-## [43] bergstra2012
-
-- **Judul:** Random Search for Hyper-Parameter Optimization
-- **Penulis:** Bergstra, James and Bengio, Yoshua
-- **Terbit:** Journal of Machine Learning Research 2012
-- **Kartu:** F1 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/bergstra2012.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Jumlah trial-nya merupakan hasil kali banyaknya nilai pada setiap hyperparameter, sehingga cepat membengkak ketika hyperparameter-nya bertambah [*].
-  - (BAB2) Dengan jumlah trial yang sama, Random Search dapat menemukan model yang sama baik atau lebih baik daripada Grid Search, karena biasanya hanya sedikit hyperparameter yang benar-benar berpengaruh [*].
-  - (BAB2) figure[H] assets/tikz-v3/g2-grid-random [Perbandingan Grid Search dan Random Search]Perbandingan Grid Search dan Random Search [*] figure Pada Gambar tersebut, titik trial Grid Search tersusun dalam baris dan kolom, sehingga hyperparameter yang penting hanya dicoba pada sedikit nilai yang berulang.
-
-## [44] snoek2012
-
-- **Judul:** Practical Bayesian Optimization of Machine Learning Algorithms
-- **Penulis:** Snoek, Jasper and Larochelle, Hugo and Adams, Ryan P.
-- **Terbit:** Advances in Neural Information Processing Systems 2012
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/snoek2012.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Konfigurasi berikutnya dipilih dengan fungsi akuisisi, misalnya expected improvement [*].
-
-## [45] skoptgpminimize
-
-- **Judul:** skopt.gp\_minimize
-- **Penulis:** scikit-optimize developers
-- **Terbit:**  2024
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/skoptgpminimize.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Pada pustaka scikit-optimize, metode ini dijalankan melalui fungsi gp\_minimize [*].
-
-## [46] hansen2001
-
-- **Judul:** Completely Derandomized Self-Adaptation in Evolution Strategies
-- **Penulis:** Hansen, Nikolaus and Ostermeier, Andreas
-- **Terbit:** Evolutionary Computation 2001
-- **Kartu:** F4 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/hansen2001.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Covariance Matrix Adaptation Evolution Strategy (CMA-ES) membangkitkan kandidat baru dari distribusi normal, lalu menyesuaikan bentuk distribusi tersebut berdasarkan arah perbaikan pada generasi sebelumnya [*].
-
-## [47] deb2002
-
-- **Judul:** A fast and elitist multiobjective genetic algorithm: NSGA-II
-- **Penulis:** Deb, K. and Pratap, A. and Agarwal, S. and Meyarivan, T.
-- **Terbit:** IEEE Transactions on Evolutionary Computation 2002
-- **Kartu:** F5 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/deb2002.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) NSGA-II merupakan algoritme genetika yang selalu menyimpan solusi terbaik dari populasi induk dan populasi anak [*].
-
-## [48] kennedy1995
-
-- **Judul:** Particle Swarm Optimization
-- **Penulis:** Kennedy, James and Eberhart, Russell
-- **Terbit:** Proceedings of ICNN'95 - International Conference on Neural Networks 1995
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/kennedy1995.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Particle Swarm Optimization (PSO) berasal dari simulasi perilaku sosial suatu kelompok [*].
-
-## [49] nevergradoptimizers
-
-- **Judul:** Optimizers API Reference
-- **Penulis:** Nevergrad developers
-- **Terbit:**  2026
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/nevergradoptimizers.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Pada pustaka Nevergrad, setiap partikel juga memiliki inersia [*].
-
-## [50] cerqueira2020
+## [39] cerqueira2020
 
 - **Judul:** Evaluating time series forecasting models: an empirical study on performance estimation methods
 - **Penulis:** Cerqueira, Vitor and Torgo, Luis and Mozeti\vc, Igor
@@ -572,7 +459,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) Validasi silang biasa mengacak data, sehingga urutan waktunya rusak [*].
   - (BAB2) figure[H] assets/tikz-v3/g2-validasi-asal [Evaluasi dengan Satu dan Beberapa Titik Asal]Evaluasi dengan Satu dan Beberapa Titik Asal [*] figure Pada Gambar tersebut, evaluasi dengan satu titik asal hanya menghasilkan satu periode uji.
 
-## [51] tashman2000
+## [40] tashman2000
 
 - **Judul:** Out-of-sample tests of forecasting accuracy: an analysis and review
 - **Penulis:** Tashman, Leonard J.
@@ -582,9 +469,9 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) figure[H] assets/tikz-v3/g2-validasi-asal [Evaluasi dengan Satu dan Beberapa Titik Asal]Evaluasi dengan Satu dan Beberapa Titik Asal [*] figure Pada Gambar tersebut, evaluasi dengan satu titik asal hanya menghasilkan satu periode uji.
   - (BAB2) Evaluasi yang hanya memakai satu periode uji rentan terhadap kejadian unik pada periode tersebut, dan urutan akurasi antarmetode dapat berubah ketika periode ujinya diganti [*].
-  - (BAB3) Data uji hanya mencakup satu periode, sehingga hasilnya dapat dipengaruhi kondisi pasar pada periode tersebut [*].
+  - (BAB3) Karena hanya satu periode, hasilnya dapat dipengaruhi kondisi pasar pada periode tersebut [*].
 
-## [52] lopezdeprado2018
+## [41] lopezdeprado2018
 
 - **Judul:** Advances in Financial Machine Learning
 - **Penulis:** Lopez de Prado, Marcos
@@ -597,7 +484,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) figure[H] assets/tikz-v3/g2-purging [Purging pada Data Latih]Purging pada Data Latih [*] figure Pada Gambar tersebut, setiap garis menunjukkan rentang label satu baris latih, yaitu dari waktu fitur $t$ sampai waktu target $t+h$.
   - (BAB2) Embargo hanya diperlukan untuk data latih yang berada sesudah data uji [*].
 
-## [53] willmott2005
+## [42] willmott2005
 
 - **Judul:** Advantages of the mean absolute error (MAE) over the root mean square error (RMSE) in assessing average model performance
 - **Penulis:** Willmott, Cort J. and Matsuura, Kenji
@@ -608,7 +495,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) keterangan Satuan MAE sama dengan satuan variabel yang diukur [*], sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan.
   - (BAB2) Nilai RMSE selalu lebih besar atau sama dengan MAE [*].
 
-## [54] hodson2022
+## [43] hodson2022
 
 - **Judul:** Root-mean-square error (RMSE) or mean absolute error (MAE): when to use them or not
 - **Penulis:** Hodson, Timothy O.
@@ -618,7 +505,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) MAE juga lebih robust terhadap pencilan dibandingkan ukuran yang berbasis kuadrat [*].
 
-## [55] gneiting2011
+## [44] gneiting2011
 
 - **Judul:** Making and Evaluating Point Forecasts
 - **Penulis:** Gneiting, Tilmann
@@ -629,7 +516,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) Prediksi yang meminimalkan loss absolut merupakan median, sedangkan prediksi yang meminimalkan loss kuadrat merupakan rata-rata [*].
   - (BAB2) Ukuran galat juga sebaiknya ditetapkan sejak awal serta selaras dengan tugas prediksinya [*].
 
-## [56] chai2014
+## [45] chai2014
 
 - **Judul:** Root mean square error (RMSE) or mean absolute error (MAE)? - Arguments against avoiding RMSE in the literature
 - **Penulis:** Chai, T. and Draxler, R. R.
@@ -640,7 +527,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) keterangan Karena galat dikuadratkan lebih dahulu, RMSE memberi bobot yang lebih besar pada galat berukuran besar dan lebih sensitif terhadap pencilan [*].
   - (BAB2) Kedua metrik sebaiknya dipakai bersama, karena satu metrik saja belum cukup menggambarkan sebaran galat [*].
 
-## [57] kim2016
+## [46] kim2016
 
 - **Judul:** A new metric of absolute percentage error for intermittent demand forecasts
 - **Penulis:** Kim, Sungil and Kim, Heeyoung
@@ -650,7 +537,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) keterangan MAPE bebas skala dan mudah ditafsirkan [*].
 
-## [58] working1960
+## [47] working1960
 
 - **Judul:** Note on the Correlation of First Differences of Averages in a Random Chain
 - **Penulis:** Working, Holbrook
@@ -660,18 +547,67 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB3) Harga typical, yaitu rata-rata harga tertinggi, terendah, dan penutupan, tidak dipakai, karena harga yang dirata-ratakan dapat memunculkan autokorelasi semu pada selisihnya [*].
 
-## [59] akiba2019
+## [48] prokhorenkova2018
 
-- **Judul:** Optuna: A Next-generation Hyperparameter Optimization Framework
-- **Penulis:** Akiba, Takuya and Sano, Shotaro and Yanase, Toshihiko and Ohta, Takeru and Koyama, Masanori
-- **Terbit:** Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining 2019
-- **Kartu:** F3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/akiba2019.pdf`)
+- **Judul:** CatBoost: unbiased boosting with categorical features
+- **Penulis:** Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr and Dorogush, Anna Veronika and Gulin, Andrey
+- **Terbit:** Advances in Neural Information Processing Systems 2018
+- **Kartu:** E3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
+- **Berkas:** belum ada (taruh di `referensi/_sumber/prokhorenkova2018.pdf`)
 - **Dipakai untuk:**
-  - (BAB3) TPE dijalankan dengan TPESampler dari Optuna [*].
-  - (BAB3) table[H] Metode Optimasi Hyperparameter 1 tabular|>p0.04 |>p0.2 |>p0.28 |>p0.34| No & Metode & Framework dan implementasi & Pengaturan \\ 1 & TPE (utama) & Optuna, TPESampler & 30 trial, 10 trial awal acak, seed 42 \\ 2 & Grid Search & Optuna, GridSampler & 27 kombinasi: n\_estimators \50, 200, 500\, max\_depth \2, 4, 6\, learning\_rate \0,001; 0,01; 0,1\ \\ 3 & Random Search & Optuna, RandomSampler & 30 trial, seed 42 \\ 4 & CMA-ES & Optuna, CmaEsSampler & 30 trial, 5 trial awal acak, seed 42 \\ 5 & Genetic Algorithm & Optuna, NSGAIISampler & 30 trial, populasi 10, seed 42 \\ 6 & Gaussian Process & scikit-optimize, gp\_minimize & 30 trial, 10 trial awal acak, seed 42 \\ 7 & PSO & Nevergrad, ConfiguredPSO & 30 trial, 10 partikel, seed 42 \\ -- & Default & --- & tanpa optimasi \\ tabular table Metode optimasi dijalankan dengan tiga framework, yaitu Optuna untuk TPE, Grid Search, Random Search, CMA-ES, dan NSGA-II [*], scikit-optimize untuk GP [*], dan Nevergrad untuk PSO [*].
+  - (BAB3) Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost, LightGBM, CatBoost [*], dan AdaBoost.R2 [*].
 
-## [60] skopt2024
+## [49] drucker1997
+
+- **Judul:** Improving Regressors using Boosting Techniques
+- **Penulis:** Drucker, Harris
+- **Terbit:** Proceedings of the Fourteenth International Conference on Machine Learning (ICML 1997) 1997
+- **Kartu:** E9 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
+- **Berkas:** belum ada (taruh di `referensi/_sumber/drucker1997.pdf`)
+- **Dipakai untuk:**
+  - (BAB3) Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost, LightGBM, CatBoost [*], dan AdaBoost.R2 [*].
+
+## [50] hansen2001
+
+- **Judul:** Completely Derandomized Self-Adaptation in Evolution Strategies
+- **Penulis:** Hansen, Nikolaus and Ostermeier, Andreas
+- **Terbit:** Evolutionary Computation 2001
+- **Kartu:** F4 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
+- **Berkas:** belum ada (taruh di `referensi/_sumber/hansen2001.pdf`)
+- **Dipakai untuk:**
+  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
+
+## [51] deb2002
+
+- **Judul:** A fast and elitist multiobjective genetic algorithm: NSGA-II
+- **Penulis:** Deb, K. and Pratap, A. and Agarwal, S. and Meyarivan, T.
+- **Terbit:** IEEE Transactions on Evolutionary Computation 2002
+- **Kartu:** F5 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
+- **Berkas:** belum ada (taruh di `referensi/_sumber/deb2002.pdf`)
+- **Dipakai untuk:**
+  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
+
+## [52] snoek2012
+
+- **Judul:** Practical Bayesian Optimization of Machine Learning Algorithms
+- **Penulis:** Snoek, Jasper and Larochelle, Hugo and Adams, Ryan P.
+- **Terbit:** Advances in Neural Information Processing Systems 2012
+- **Kartu:** tidak ada
+- **Berkas:** belum ada (taruh di `referensi/_sumber/snoek2012.pdf`)
+- **Dipakai untuk:**
+  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
+
+## [53] kennedy1995
+
+- **Judul:** Particle Swarm Optimization
+- **Penulis:** Kennedy, James and Eberhart, Russell
+- **Terbit:** Proceedings of ICNN'95 - International Conference on Neural Networks 1995
+- **Kartu:** tidak ada
+- **Berkas:** belum ada (taruh di `referensi/_sumber/kennedy1995.pdf`)
+- **Dipakai untuk:**
+  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
+
+## [54] skopt2024
 
 - **Judul:** holgern/scikit-optimize (versi v0.10.2)
 - **Penulis:** Head, Tim and Kumar, Manoj and Nahrstaedt, Holger and Louppe, Gilles and Shcherbatyi, Iaroslav
@@ -679,9 +615,9 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** tidak ada
 - **Berkas:** belum ada (taruh di `referensi/_sumber/skopt2024.pdf`)
 - **Dipakai untuk:**
-  - (BAB3) table[H] Metode Optimasi Hyperparameter 1 tabular|>p0.04 |>p0.2 |>p0.28 |>p0.34| No & Metode & Framework dan implementasi & Pengaturan \\ 1 & TPE (utama) & Optuna, TPESampler & 30 trial, 10 trial awal acak, seed 42 \\ 2 & Grid Search & Optuna, GridSampler & 27 kombinasi: n\_estimators \50, 200, 500\, max\_depth \2, 4, 6\, learning\_rate \0,001; 0,01; 0,1\ \\ 3 & Random Search & Optuna, RandomSampler & 30 trial, seed 42 \\ 4 & CMA-ES & Optuna, CmaEsSampler & 30 trial, 5 trial awal acak, seed 42 \\ 5 & Genetic Algorithm & Optuna, NSGAIISampler & 30 trial, populasi 10, seed 42 \\ 6 & Gaussian Process & scikit-optimize, gp\_minimize & 30 trial, 10 trial awal acak, seed 42 \\ 7 & PSO & Nevergrad, ConfiguredPSO & 30 trial, 10 partikel, seed 42 \\ -- & Default & --- & tanpa optimasi \\ tabular table Metode optimasi dijalankan dengan tiga framework, yaitu Optuna untuk TPE, Grid Search, Random Search, CMA-ES, dan NSGA-II [*], scikit-optimize untuk GP [*], dan Nevergrad untuk PSO [*].
+  - (BAB3) Gaussian Process dijalankan dengan scikit-optimize [*], Particle Swarm Optimization dengan Nevergrad [*], dan metode lainnya dengan Optuna [*].
 
-## [61] nevergrad2018
+## [55] nevergrad2018
 
 - **Judul:** Nevergrad - A Gradient-Free Optimization Platform
 - **Penulis:** Rapin, J. and Teytaud, O.
@@ -689,5 +625,26 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** tidak ada
 - **Berkas:** belum ada (taruh di `referensi/_sumber/nevergrad2018.pdf`)
 - **Dipakai untuk:**
-  - (BAB3) table[H] Metode Optimasi Hyperparameter 1 tabular|>p0.04 |>p0.2 |>p0.28 |>p0.34| No & Metode & Framework dan implementasi & Pengaturan \\ 1 & TPE (utama) & Optuna, TPESampler & 30 trial, 10 trial awal acak, seed 42 \\ 2 & Grid Search & Optuna, GridSampler & 27 kombinasi: n\_estimators \50, 200, 500\, max\_depth \2, 4, 6\, learning\_rate \0,001; 0,01; 0,1\ \\ 3 & Random Search & Optuna, RandomSampler & 30 trial, seed 42 \\ 4 & CMA-ES & Optuna, CmaEsSampler & 30 trial, 5 trial awal acak, seed 42 \\ 5 & Genetic Algorithm & Optuna, NSGAIISampler & 30 trial, populasi 10, seed 42 \\ 6 & Gaussian Process & scikit-optimize, gp\_minimize & 30 trial, 10 trial awal acak, seed 42 \\ 7 & PSO & Nevergrad, ConfiguredPSO & 30 trial, 10 partikel, seed 42 \\ -- & Default & --- & tanpa optimasi \\ tabular table Metode optimasi dijalankan dengan tiga framework, yaitu Optuna untuk TPE, Grid Search, Random Search, CMA-ES, dan NSGA-II [*], scikit-optimize untuk GP [*], dan Nevergrad untuk PSO [*].
+  - (BAB3) Gaussian Process dijalankan dengan scikit-optimize [*], Particle Swarm Optimization dengan Nevergrad [*], dan metode lainnya dengan Optuna [*].
+
+## [56] akiba2019
+
+- **Judul:** Optuna: A Next-generation Hyperparameter Optimization Framework
+- **Penulis:** Akiba, Takuya and Sano, Shotaro and Yanase, Toshihiko and Ohta, Takeru and Koyama, Masanori
+- **Terbit:** Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining 2019
+- **Kartu:** F3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
+- **Berkas:** belum ada (taruh di `referensi/_sumber/akiba2019.pdf`)
+- **Dipakai untuk:**
+  - (BAB3) Gaussian Process dijalankan dengan scikit-optimize [*], Particle Swarm Optimization dengan Nevergrad [*], dan metode lainnya dengan Optuna [*].
+  - (BAB3) TPE dijalankan dengan TPESampler dari Optuna [*].
+
+## [57] bergstra2015hyperopt
+
+- **Judul:** Hyperopt: A Python Library for Model Selection and Hyperparameter Optimization
+- **Penulis:** Bergstra, James and Komer, Brent and Eliasmith, Chris and Yamins, Dan and Cox, David D.
+- **Terbit:** Computational Science \& Discovery 2015
+- **Kartu:** tidak ada
+- **Berkas:** belum ada (taruh di `referensi/_sumber/bergstra2015hyperopt.pdf`)
+- **Dipakai untuk:**
+  - (BAB3) TPE dari Hyperopt [*] hanya dipakai untuk memeriksa hasil TPE, sehingga tidak ikut dipilih.
 

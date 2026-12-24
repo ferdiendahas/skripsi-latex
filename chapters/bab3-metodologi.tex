@@ -44,15 +44,17 @@ Sesuai Subbab~\ref{sec:latar}, pengguna yang disasar merupakan
 \textit{trader} jangka pendek \cite{silber1984}, sehingga horizon prediksi
 dibatasi antara 1 dan 60 menit.
 
-Sebagai eksplorasi data awal, pada data \textit{candle} 1 menit 10 Oktober
-sampai 9 November 2026, harga BTC/IDR rata-rata sekitar Rp1,45 miliar. Median besar perubahan harga dalam
-5 menit merupakan Rp406.000 atau 0,028\%. Dalam 15 menit, mediannya menjadi
-Rp955.000 atau 0,066\%, dan dalam 60 menit menjadi sekitar Rp2,2 juta atau
-0,152\%. Pada 10\% kejadian, perubahan harga dalam 60 menit melebihi 0,516\%
-atau sekitar Rp7,5 juta. Dalam satu hari, selisih harga tertinggi dan
-terendah memiliki median 2,26\% dan pernah mencapai 7,28\%.
-% CEK: angka dihitung dari harga penutupan, data 10 Okt - 9 Nov 2026 (44.640
-% candle). Perbarui dengan data final 10 Okt 2026 - 10 Feb 2027.
+Sebagai eksplorasi data awal, pada 100.000 \textit{candle} 1 menit dari
+9 Oktober sampai 17 Desember 2026, harga BTC/IDR rata-rata sekitar
+Rp1,23 miliar. Median besar perubahan harga dalam 5 menit merupakan Rp664.000
+atau 0,055\%. Dalam 15 menit, mediannya menjadi sekitar Rp1,28 juta atau
+0,105\%, dan dalam 60 menit menjadi sekitar Rp2,85 juta atau 0,230\%. Pada
+10\% kejadian, perubahan harga dalam 60 menit melebihi 0,913\%. Dalam satu
+hari, selisih harga tertinggi dan terendah memiliki median 3,26\% dan pernah
+mencapai 17,27\%, yaitu pada 4 Desember 2026.
+% Dihitung dari harga penutupan, 100.000 baris pertama CSV
+% btcidr_candle_1menit_20261218_0327.csv. Angka harian dari 68 hari yang
+% lengkap 1.440 menit (UTC), relatif terhadap harga terendah hari itu.
 
 Angka tersebut menunjukkan bahwa harga BTC/IDR dapat berubah jutaan rupiah
 dalam waktu satu jam. Namun, perubahan harga dalam beberapa menit umumnya kecil,
@@ -81,8 +83,8 @@ optimasi yang menjadi fokus (Subbab~\ref{sec:pendahuluan}). Penelitian
 pendahuluan digambar sebagai proses terdefinisi karena langkahnya dirinci pada
 subbab tersendiri.
 
-Langkah keempat merupakan praproses data 10 Oktober 2026 sampai 10 Februari
-2027, yaitu pembentukan \textit{candle} 5 menit, penetapan harga yang dipakai,
+Langkah keempat merupakan praproses 100.000 \textit{candle} 1 menit dari
+9 Oktober sampai 17 Desember 2026, yaitu pembentukan \textit{candle} 5 menit, penetapan harga yang dipakai,
 dan penanganan data hilang (Subbab~\ref{sec:praproses}). Langkah kelima
 merupakan pembentukan fitur dan target (Subbab~\ref{sec:fitur}). Langkah
 keenam merupakan pembagian data menjadi data latih dan data uji dengan
@@ -167,40 +169,35 @@ Tabel~\ref{tab:data} merangkum kedua dataset yang dipakai.
                   |>{\raggedright\arraybackslash}p{0.10\textwidth}|}
     \hline
     \textbf{Dataset} & \textbf{\textit{Time frame}} & \textbf{Sumber} &
-    \textbf{Kolom data} & \textbf{Periode (rencana)} &
-    \textbf{Jumlah baris (rencana)} \\
+    \textbf{Kolom data} & \textbf{Periode} &
+    \textbf{Jumlah baris} \\
     \hline
     \textit{Candle} 1 menit & 1 menit & API publik Indodax &
     waktu, \textit{open}, \textit{high}, \textit{low}, \textit{close}, volume &
-    10 Okt 2026 -- 10 Feb 2027 & 178.560 \\
+    9 Okt 2026 -- 17 Des 2026 & 100.000 \\
     \hline
     \textit{Candle} 5 menit & 5 menit & Agregasi \textit{candle} 1 menit &
     waktu, \textit{open}, \textit{high}, \textit{low}, \textit{close}, volume &
-    10 Okt 2026 -- 10 Feb 2027 & 35.712 \\
+    9 Okt 2026 -- 17 Des 2026 & 20.001 \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 Tabel~\ref{tab:data} menunjukkan bahwa kedua dataset memiliki kolom yang sama,
 yaitu waktu dan OHLCV. Perbedaannya terletak pada \textit{time frame} dan
-sumbernya. Kedua dataset direncanakan mencakup periode yang sama, yaitu
-124 hari. Jumlah baris pada Tabel~\ref{tab:data} merupakan jumlah
-\textit{candle} bila tidak ada menit yang hilang. Jumlah sebenarnya
-dilaporkan setelah pengumpulan data selesai pada 10 Februari 2027. Sampai
-proposal ini ditulis, data yang sudah terkumpul dan dipakai pada penelitian
-pendahuluan mencakup 10 Oktober sampai 9 November 2026, yaitu 44.640
-\textit{candle} 1 menit tanpa menit yang hilang.
-% CEK: 178.560 dan 35.712 = jumlah bar penuh 10 Okt 00.00 - 10 Feb 23.59 UTC.
-% Ganti angka rencana dengan jumlah sebenarnya setelah 10 Feb 2027.
+sumbernya. Kedua dataset mencakup periode yang sama, yaitu 9 Oktober 2026
+pukul 06.28 sampai 17 Desember 2026 pukul 17.07 UTC atau sekitar 69 hari.
+Data dibatasi pada 100.000 \textit{candle} 1 menit pertama sejak pengumpulan
+dimulai. Pada periode tersebut tidak ada menit yang hilang. Dari 20.001
+\textit{candle} 5 menit, dua di antaranya parsial, yaitu \textit{candle}
+pertama dan terakhir, karena data tidak dimulai dan tidak berakhir tepat pada
+kelipatan 5 menit.
 
 Menit tanpa transaksi tetap muncul sebagai \textit{candle} dengan volume nol
-dan harga yang sama dengan harga penutupan menit sebelumnya. Pada data
-10 Oktober sampai 9 November 2026, \textit{candle} seperti itu mencakup 6,7\%
-dari seluruh menit, dan tidak ada menit yang hilang. Karena itu, celah pada
-data berarti program \textit{collector} gagal mengambil data, bukan menit tanpa
-transaksi.
-% CEK: perbarui persentase candle bervolume nol (2.979 dari 44.640) dan jumlah
-% menit hilang dengan data final.
+dan harga yang sama dengan harga penutupan menit sebelumnya.
+\textit{Candle} seperti itu berjumlah 5.121 atau 5,1\% dari seluruh menit.
+Karena itu, celah pada data berarti program \textit{collector} gagal mengambil
+data, bukan menit tanpa transaksi.
 
 % Dipindah ke Bab IV (deskripsi data): grafik pergerakan harga dan sebaran
 % return (assets/tikz-v3/g3-statistik-data.tex, assets/data/*.dat,
@@ -401,10 +398,10 @@ Bagian pertama merupakan data latih, yaitu sekitar 80\% data awal. Jumlahnya
 sedikit kurang dari 80\% karena baris di ujungnya dibuang, seperti dijelaskan
 di bawah. Seluruh pencarian \textit{hyperparameter} dan pemilihan kombinasi
 dilakukan di bagian ini. Bagian kedua merupakan data uji, yaitu 20\% data
-akhir. Data uji tidak dipakai untuk memilih apa pun dan baru dipakai setelah
-seluruh pilihan ditetapkan. Data uji hanya mencakup satu periode, sehingga
-hasilnya dapat dipengaruhi kondisi pasar pada periode tersebut
-\cite{tashman2000}. Pembagian
+akhir. Data uji tidak dipakai untuk memilih model, \textit{hyperparameter},
+\textit{time frame}, maupun horizon. Data uji dimulai sekitar 3 Desember 2026
+dan mencakup sekitar 14 hari. Karena hanya satu periode, hasilnya dapat
+dipengaruhi kondisi pasar pada periode tersebut \cite{tashman2000}. Pembagian
 tersebut ditunjukkan pada Gambar~\ref{fig:bagi}.
 
 \begin{figure}[H]
@@ -414,11 +411,8 @@ tersebut ditunjukkan pada Gambar~\ref{fig:bagi}.
   \label{fig:bagi}
 \end{figure}
 
-Pada Gambar~\ref{fig:bagi} bagian (a), data latih berada sebelum data uji, dan
-potongan yang diarsir di antara keduanya dibuang. Bagian (b) menunjukkan
-panjang data latih 80\% sebagai pengaturan utama, serta 70\% dan 60\% dari
-seluruh data sebagai pembanding. Ketiganya memakai bagian data latih yang
-paling akhir dan data uji yang sama.
+Pada Gambar~\ref{fig:bagi}, data latih berada sebelum data uji. Potongan yang
+diarsir di antara keduanya dibuang.
 
 Baris latih yang targetnya berada di dalam data uji dibuang. Langkah tersebut
 disebut \textit{purging} dan sudah dijelaskan pada Subbab~\ref{sec:validasi}.
@@ -439,18 +433,11 @@ sudah terbuang pada tahap praproses. Kedua bagian data merupakan
   \item[$\lfloor \cdot \rfloor$] pembulatan ke bawah.
 \end{keterangan}
 
-Pada pembanding panjang data latih, data latih dipotong menjadi 70\% dan 60\%
-dari seluruh data, yaitu 87,5\% dan 75\% dari data latih utama, dengan memakai
-bagian yang paling akhir. Data ujinya tetap 20\% data akhir. Dengan cara itu,
-perbedaan hasil hanya berasal dari panjang riwayat latih, bukan dari
-perbedaan periode uji.
-
 \section{Penelitian Pendahuluan}
 \label{sec:pendahuluan}
 Penelitian pendahuluan dilakukan sebelum eksperimen final untuk memilih model
 dan metode optimasi yang menjadi fokus penelitian. Dengan cara itu, penelitian
-dapat berfokus pada satu model dan satu metode optimasi, sedangkan model dan
-metode lain menjadi pembanding. Penelitian pendahuluan memakai data
+dapat berfokus pada satu model dan satu metode optimasi. Penelitian pendahuluan memakai data
 \textit{candle} 1 menit 10 Oktober sampai 9 November 2026, yaitu 44.640
 \textit{candle}, beserta \textit{candle} 5 menit hasil agregasinya. Ruang
 pencarian, fitur, pembagian data, dan validasinya sama dengan eksperimen
@@ -460,12 +447,23 @@ Subbab~\ref{sec:skenario}, kecuali harga yang dipakai.
 % typical) tidak dijalankan ulang; perbedaan harga ditulis sebagai keterbatasan.
 
 Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost,
-LightGBM, CatBoost, dan AdaBoost.R2. Metode optimasi yang dibandingkan
-merupakan tujuh metode optimasi yang dirinci pada Subbab~\ref{sec:skenario},
-ditambah pengaturan \textit{default} dan TPE dari Hyperopt. TPE dari Hyperopt hanya dipakai untuk
-memeriksa hasil TPE, sehingga tidak ikut dipilih. Pada setiap model, Grid
-Search mencoba tiga parameter yang setara, yaitu jumlah pohon, ukuran pohon,
-dan \textit{learning rate}, masing-masing dengan tiga nilai. Penelitian
+LightGBM, CatBoost \cite{prokhorenkova2018}, dan AdaBoost.R2
+\cite{drucker1997}. Tujuh metode optimasi yang dibandingkan merupakan TPE,
+Grid Search, Random Search, \textit{Covariance Matrix Adaptation Evolution
+Strategy} (CMA-ES) \cite{hansen2001}, algoritme genetika NSGA-II
+\cite{deb2002}, Gaussian Process \cite{snoek2012}, dan Particle Swarm
+Optimization \cite{kennedy1995}. Gaussian Process dijalankan dengan
+scikit-optimize \cite{skopt2024}, Particle Swarm Optimization dengan Nevergrad
+\cite{nevergrad2018}, dan metode lainnya dengan Optuna \cite{akiba2019}.
+Pengaturan \textit{default} ikut dijalankan sebagai acuan tanpa optimasi. TPE
+dari Hyperopt \cite{bergstra2015hyperopt} hanya dipakai untuk memeriksa hasil
+TPE, sehingga tidak ikut dipilih.
+
+Setiap metode memakai 30 \textit{trial}, kecuali Grid Search. Pada setiap
+model, Grid Search mencoba 27 kombinasi dari tiga parameter, yaitu jumlah
+pohon, ukuran pohon, dan \textit{learning rate}, masing-masing dengan tiga
+nilai. Karena itu, perbandingan metode optimasi pada penelitian pendahuluan
+tidak sepenuhnya setara. Penelitian
 pendahuluan dijalankan dalam tiga tahap berikut.
 \begin{enumerate}
   \item Tahap pertama memilih kombinasi \textit{time frame} dan horizon pada
@@ -483,20 +481,23 @@ ditentukan oleh satu model yang hasilnya jauh berbeda dari tiga model lainnya.
 Pada tahap ketiga, data validasi ketiga panjang data latih berbeda, sehingga
 pilihannya memakai 20\% data terakhir penelitian pendahuluan. Model yang
 menjadi fokus juga dipilih dari bagian data tersebut. Bagian data itu berakhir
-pada 9 November 2026, sehingga berada jauh sebelum data uji eksperimen final
-dan tidak ikut dipakai untuk memilih apa pun pada eksperimen final.
+pada 9 November 2026, sehingga berada sebelum data uji eksperimen final dan
+tidak termasuk di dalamnya. Pada eksperimen final, data penelitian pendahuluan
+menjadi bagian dari data latih.
 
 Keluaran penelitian pendahuluan merupakan model dan metode optimasi yang
 menjadi fokus. Pilihan tersebut juga mempertimbangkan literatur pada Bab~II.
 Tahap pertama dan ketiga hanya dipakai supaya model dan metode optimasi
 dibandingkan pada kombinasi dan panjang data latih yang sudah ditetapkan. Pada
-eksperimen final, kombinasi dan panjang data latih diuji ulang dengan data
-yang lebih panjang, seperti dijelaskan pada Subbab~\ref{sec:skenario}.
+eksperimen final, kombinasi dipilih ulang dengan data yang lebih panjang,
+seperti dijelaskan pada Subbab~\ref{sec:skenario}, sedangkan data latihnya
+ditetapkan 80\%.
 Penelitian pendahuluan masih memakai harga \textit{typical}, karena
 dijalankan sebelum harga penutupan ditetapkan sebagai harga yang dipakai pada
 Subbab~\ref{subsec:harga}, sehingga model dan metode optimasi yang menjadi
-fokus dipilih dengan harga yang berbeda dari eksperimen final. Rincian
-hasilnya tidak dimuat pada proposal ini.
+fokus dipilih dengan harga yang berbeda dari eksperimen final. Karena itu,
+penelitian pendahuluan hanya menjadi dasar awal pemilihan, bukan bukti bahwa
+XGBoost paling akurat pada harga penutupan. Rincian hasilnya tidak dimuat pada proposal ini.
 % CEK: butir 10a -- hasil penelitian pendahuluan (angka MAE, kombinasi,
 % metode, panjang data latih terpilih) ditulis hanya bila dosen mengizinkan.
 
@@ -557,8 +558,6 @@ Berdasarkan Tabel~\ref{tab:ruang}, skala logaritmik dipakai pada
 \textit{hyperparameter} yang rentangnya mencakup beberapa orde besaran,
 misalnya \texttt{learning\_rate} dan \texttt{reg\_lambda}. Dengan skala ini,
 nilai kecil dan nilai besar mendapat peluang yang seimbang untuk dicoba.
-Ruang pencarian yang sama dipakai oleh semua metode optimasi kecuali Grid
-Search.
 
 \subsection{Optimasi dengan TPE}
 TPE dijalankan dengan \texttt{TPESampler} dari Optuna \cite{akiba2019}.
@@ -648,13 +647,6 @@ Skenario pengujian terdiri atas penelitian pendahuluan, eksperimen final pada
 sembilan kombinasi, dan pengujian pembanding pada kombinasi terpilih.
 Ketiganya ditunjukkan pada Gambar~\ref{fig:skenario}.
 
-\begin{figure}[H]
-  \centering
-  \gambartikz[0.75]{assets/tikz-v3/g3-skenario}
-  \caption{Skenario Pengujian}
-  \label{fig:skenario}
-\end{figure}
-
 Bagian (a) Gambar~\ref{fig:skenario} merupakan penelitian pendahuluan yang
 sudah dijelaskan pada Subbab~\ref{sec:pendahuluan}. Bagian (b) merupakan
 eksperimen final. XGBoost dengan TPE dijalankan pada sembilan kombinasi, yaitu
@@ -666,7 +658,9 @@ prediksi paling baik pada rumusan masalah kedua. Artinya, kombinasi tersebut
 terbaik di antara sembilan kombinasi yang diuji pada data validasi, bukan
 terbaik secara umum. Bila hasilnya seri, dipilih horizon yang lebih pendek,
 lalu \textit{candle} 1 menit. Pemilihan ini hanya memakai data latih, dan
-pilihannya dicatat sebelum data uji dipakai. Bila kombinasi terpilih memiliki
+pilihannya dicatat sebelum model dievaluasi pada data uji. MAE validasi
+kesembilan kombinasi dilaporkan seluruhnya, bukan hanya kombinasi yang
+terpilih. Bila kombinasi terpilih memiliki
 horizon terpendek pada \textit{time frame}-nya, yaitu 1 menit pada
 \textit{candle} 1 menit atau 5 menit pada \textit{candle} 5 menit, hasilnya
 ditafsirkan bersama efek bid-ask bounce pada
@@ -674,110 +668,81 @@ Subbab~\ref{subsec:harga}. Pada kombinasi
 tersebut, sebagian keunggulan terhadap \textit{naive forecast} dapat berasal
 dari pantulan harga, bukan dari arah pergerakan pasar.
 
+\begin{figure}[H]
+  \centering
+  \gambartikz[0.75]{assets/tikz-v3/g3-skenario}
+  \caption{Skenario Pengujian}
+  \label{fig:skenario}
+\end{figure}
+
 Bila tidak ada kombinasi yang lebih akurat daripada \textit{naive forecast},
 kombinasi dengan selisih terkecil tetap dipakai untuk pengujian pembanding.
 Hasil tersebut dilaporkan sebagai temuan bahwa \textit{naive forecast} belum
 dapat dikalahkan pada data penelitian ini.
 
-Bagian (c) merupakan pengujian pembanding pada kombinasi terpilih. Ada lima
-kelompok pembanding berikut.
+Bagian (c) merupakan pengujian pembanding pada kombinasi terpilih. Ada tiga
+pembanding berikut.
 \begin{enumerate}
   \item \textit{Naive forecast} pada Persamaan~\eqref{eq:naive}, yang tidak
-        memerlukan pelatihan.
+        memerlukan pelatihan. Pembanding ini merupakan pembanding utama.
   \item XGBoost dengan pengaturan \textit{default}, untuk melihat pengaruh
         optimasi \textit{hyperparameter}.
-  \item XGBoost dengan enam metode optimasi lain pada
-        Tabel~\ref{tab:optimasi}, untuk melihat apakah TPE lebih baik
-        daripada metode optimasi lain.
-  \item LightGBM, CatBoost, dan AdaBoost.R2 dengan TPE, untuk melihat
-        apakah XGBoost lebih baik daripada model boosting lain.
-  \item XGBoost dengan TPE pada data latih 70\% dan 60\%, untuk melihat
-        pengaruh panjang data latih.
+  \item LightGBM dengan TPE, untuk melihat hasil model lain dari keluarga
+        \textit{gradient boosting}.
 \end{enumerate}
-Dengan demikian, pengujian pembanding memuat $1 + 6 + 3 + 2 = 12$
-\textit{run}, ditambah \textit{naive forecast}. Seluruh pembanding dievaluasi
-pada data uji yang sama. Pembanding yang dioptimasi juga memakai fitur dan
-fungsi objektif yang sama dengan XGBoost dengan TPE.
-% CEK: butir 10c -- daftar pembanding mengikuti usulan lengkap; dipangkas bila
-% dosen memilih pembanding minimal (naive forecast + XGBoost default).
+Dengan demikian, pengujian pembanding memuat dua \textit{run}, ditambah
+\textit{naive forecast}. Seluruh pembanding dievaluasi pada data uji yang
+sama.
+% Dipangkas 25 Des 2026 (butir 10c, keputusan Ferdi). Enam metode optimasi lain
+% dan data latih 70/60% hanya ada di penelitian pendahuluan. Tabel metode
+% optimasi lama ada di riwayat git (2057787).
 
-Ketujuh metode optimasi merupakan TPE, Grid Search, Random Search,
-Covariance Matrix Adaptation Evolution Strategy (CMA-ES), Genetic Algorithm
-(GA), Gaussian Process (GP), dan Particle Swarm Optimization (PSO).
-Teori setiap metode sudah dibahas pada Subbab~\ref{sec:optimasi}. Ketujuh
-metode tersebut dijalankan pada kombinasi terpilih saja, bukan pada
-kesembilan kombinasi, supaya jumlah \textit{run} tetap terkendali.
-Perbandingannya bertujuan melihat apakah pilihan metode optimasi berpengaruh
-pada akurasi ketika jumlah \textit{trial}-nya dibatasi sama. Pengaturan
-\textit{default} ikut dijalankan sebagai titik acuan tanpa optimasi.
-Pengaturan setiap metode dimuat pada Tabel~\ref{tab:optimasi}.
+LightGBM memakai fitur, target, fungsi \textit{loss}, fungsi objektif, dan
+validasi \textit{walk-forward} yang sama dengan XGBoost. Pengaturan TPE-nya
+juga sama, yaitu 30 \textit{trial}, 10 \textit{trial} awal acak, dan
+\textit{seed} 42. Ruang pencariannya dimuat pada Tabel~\ref{tab:ruanglgbm}.
 
 \begin{table}[H]
-  \caption{Metode Optimasi \textit{Hyperparameter}}
-  \label{tab:optimasi}
+  \caption{Ruang Pencarian \textit{Hyperparameter} LightGBM}
+  \label{tab:ruanglgbm}
   \centering
   \begingroup
   \setstretch{1}\footnotesize
-  \begin{tabular}{|>{\centering\arraybackslash}p{0.04\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.2\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.28\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.34\textwidth}|}
+  \begin{tabular}{|>{\centering\arraybackslash}p{0.05\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.32\textwidth}%
+                  |>{\raggedright\arraybackslash}p{0.30\textwidth}|}
     \hline
-    \textbf{No} & \textbf{Metode} & \textbf{\textit{Framework} dan
-    implementasi} & \textbf{Pengaturan} \\
+    \textbf{No} & \textbf{\textit{Hyperparameter}} & \textbf{Rentang} \\
     \hline
-    1 & TPE (utama) & Optuna, \texttt{TPESampler} & 30 \textit{trial}, 10
-    \textit{trial} awal acak, \textit{seed} 42 \\
+    1 & \texttt{n\_estimators} & 10--1000 (log) \\
     \hline
-    2 & Grid Search & Optuna, \texttt{GridSampler} & 27 kombinasi:
-    \texttt{n\_estimators} \{50, 200, 500\}, \texttt{max\_depth}
-    \{2, 4, 6\}, \texttt{learning\_rate} \{0,001; 0,01; 0,1\} \\
+    2 & \texttt{num\_leaves} & 2--63 (log) \\
     \hline
-    3 & Random Search & Optuna, \texttt{RandomSampler} & 30 \textit{trial},
-    \textit{seed} 42 \\
+    3 & \texttt{max\_depth} & 1--8 \\
     \hline
-    4 & CMA-ES & Optuna, \texttt{CmaEsSampler} & 30 \textit{trial}, 5
-    \textit{trial} awal acak, \textit{seed} 42 \\
+    4 & \texttt{learning\_rate} & 0,001--0,3 (log) \\
     \hline
-    5 & Genetic Algorithm & Optuna, \texttt{NSGAIISampler} & 30
-    \textit{trial}, populasi 10, \textit{seed} 42 \\
+    5 & \texttt{min\_child\_samples} & 5--300 (log) \\
     \hline
-    6 & Gaussian Process & scikit-optimize, \texttt{gp\_minimize} & 30
-    \textit{trial}, 10 \textit{trial} awal acak, \textit{seed} 42 \\
+    6 & \texttt{subsample} & 0,5--1,0 \\
     \hline
-    7 & PSO & Nevergrad, \texttt{ConfiguredPSO} & 30 \textit{trial}, 10
-    partikel, \textit{seed} 42 \\
+    7 & \texttt{colsample\_bytree} & 0,3--1,0 \\
     \hline
-    -- & \textit{Default} & --- & tanpa optimasi \\
+    8 & \texttt{reg\_lambda} & 0,001--100 (log) \\
+    \hline
+    9 & \texttt{reg\_alpha} & 0,001--10 (log) \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-Metode optimasi dijalankan dengan tiga \textit{framework}, yaitu Optuna untuk
-TPE, Grid Search, Random Search, CMA-ES, dan NSGA-II \cite{akiba2019},
-scikit-optimize untuk GP \cite{skopt2024}, dan Nevergrad untuk PSO
-\cite{nevergrad2018}. Ruang pencarian pada Tabel~\ref{tab:ruang}
-diterjemahkan ke format setiap \textit{framework}, sehingga semua metode
-memakai ruang pencarian, fungsi objektif, dan jumlah \textit{trial} yang
-sama.
-
-Berdasarkan Tabel~\ref{tab:optimasi}, semua metode kecuali Grid Search
-memakai 30 \textit{trial} dan \textit{seed} 42. Ada beberapa hal yang perlu
-diperhatikan dari pengaturan tersebut. Pertama, Grid Search hanya mencari tiga
-parameter dengan 27 kombinasi, sedangkan metode lain memakai ruang pencarian
-pada Tabel~\ref{tab:ruang} dengan 30 \textit{trial}. Karena itu, perbandingan
-metode optimasi membandingkan metode secara utuh, bukan hanya algoritme
-pencariannya. Kedua, dengan 10 partikel dan 30 \textit{trial}, PSO hanya
-berjalan sekitar tiga iterasi. Konstanta PSO memakai nilai bawaan Nevergrad
-yang dibahas pada Subbab~\ref{subsec:pso}, kecuali jumlah partikel. Jumlah
-\textit{trial} tetap 30 supaya sama dengan metode lain.
-
-LightGBM, CatBoost, dan AdaBoost.R2 dijalankan dengan TPE dan pengaturan yang
-sama dengan XGBoost. Ruang pencariannya memuat jenis \textit{hyperparameter}
-yang setara, yaitu jumlah pohon, ukuran pohon, \textit{learning rate}, dan
-regularisasi. CatBoost dijalankan dalam mode Plain
-(Subbab~\ref{subsec:catboost}).
+Berdasarkan Tabel~\ref{tab:ruanglgbm}, tujuh \textit{hyperparameter} LightGBM
+memiliki nama dan rentang yang sama dengan XGBoost pada
+Tabel~\ref{tab:ruang}. Perbedaannya, LightGBM memiliki \texttt{num\_leaves}
+karena pohonnya tumbuh secara \textit{leaf-wise}, dan memakai
+\texttt{min\_child\_samples} sebagai pengganti \texttt{min\_child\_weight}.
+Karena jumlah \textit{hyperparameter}-nya berbeda, yaitu sembilan dan delapan,
+kedua ruang pencarian setara tetapi tidak identik.
 
 Tabel~\ref{tab:petaRM} memetakan skenario tersebut ke rumusan masalah pada
 Subbab~\ref{sec:rumusan}.
@@ -844,17 +809,26 @@ lebih besar. Perbandingan antarhorizon memakai MAE validasi terhadap
 \textit{naive forecast}.
 
 Penelitian ini tidak memakai uji signifikansi statistik. Akibatnya, selisih
-yang kecil antara model dan \textit{naive forecast}, atau antara dua metode
-optimasi, belum tentu menunjukkan perbedaan akurasi yang nyata, karena dapat
+yang kecil antara model dan \textit{naive forecast}, atau antara dua model,
+belum tentu menunjukkan perbedaan akurasi yang nyata, karena dapat
 dipengaruhi kondisi pasar pada periode data uji. Penelitian ini juga tidak
 mengevaluasi biaya transaksi maupun keuntungan \textit{trading}, sesuai
 batasan masalah pada Subbab~\ref{sec:batasan}.
 
 Penelitian ini memiliki beberapa keterbatasan. Pertama, harga penutupan
-mengandung efek bid-ask bounce. Kedua, data uji hanya mencakup satu periode.
-Ketiga, penelitian pendahuluan memakai harga \textit{typical}. Keempat, PSO
-hanya berjalan sekitar tiga iterasi. Kelima, tidak ada uji signifikansi
-statistik, sehingga selisih yang kecil ditafsirkan dengan hati-hati.
+mengandung efek bid-ask bounce. Kedua, data uji hanya mencakup satu periode
+sekitar 14 hari. Pada periode tersebut, harga BTC/IDR turun tajam pada awal
+Desember 2026. Median besar perubahan harga dalam 60 menit pada data uji
+sekitar 0,447\%, sedangkan pada data latih sekitar 0,200\%. Karena itu,
+hasilnya belum tentu sama pada kondisi pasar yang lebih tenang. Ketiga,
+penelitian pendahuluan memakai harga \textit{typical}. Keempat, kombinasi
+\textit{time frame} dan horizon dipilih berdasarkan hasil XGBoost, sehingga
+perbandingan dengan LightGBM hanya berlaku pada kombinasi tersebut dan tidak
+menunjukkan model mana yang lebih baik secara umum. Kelima, tidak ada uji
+signifikansi statistik, sehingga selisih yang kecil ditafsirkan dengan
+hati-hati.
+% 0,447% dan 0,200% dihitung dari 80.000 baris pertama dan 20.000 baris
+% terakhir (harga penutupan).
 
 \input{chapters/bab3-contoh-perhitungan}
 
@@ -877,11 +851,12 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
     \hline
     Pustaka pengolahan data & pandas 3.1, numpy 2.5, scipy 1.18.1 \\
     \hline
-    Pustaka model & scikit-learn 1.9, xgboost 3.4, lightgbm 4.7,
-    catboost 1.2.10 \\
+    Pustaka model & xgboost 3.4, lightgbm 4.7, scikit-learn 1.9 \\
     \hline
-    Pustaka optimasi & optuna 5.0, cmaes 0.13, scikit-optimize, nevergrad,
-    hyperopt (penelitian pendahuluan) \\
+    Pustaka optimasi & optuna 5.0 \\
+    \hline
+    Pustaka tambahan penelitian pendahuluan & catboost 1.2.10, cmaes 0.13,
+    scikit-optimize, nevergrad, hyperopt \\
     \hline
     Perangkat pemrosesan & Apple M5, 10 \textit{core}, RAM 16 GB,
     macOS 26.2 \\
@@ -894,8 +869,7 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
 \end{table}
 
 Berdasarkan Tabel~\ref{tab:lingkungan}, seluruh eksperimen dijalankan pada
-satu perangkat yang sama, sehingga waktu optimasi antarmetode dapat
-dibandingkan. Pengumpulan data berjalan terpisah di VPS, sehingga proses
+satu perangkat yang sama. Pengumpulan data berjalan terpisah di VPS, sehingga proses
 pengumpulan tetap berjalan ketika eksperimen dijalankan.
 % CEK: perbarui versi bila berubah sebelum eksperimen final.
 % CEK: isi versi pustaka dari hasil/lingkungan.txt yang dibuat pada

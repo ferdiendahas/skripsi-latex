@@ -44,10 +44,8 @@
   \node[isi,text width=32mm,minimum height=40mm,align=left] (e2) at (78,142)
     {Pembanding:\\
      $\bullet$ \textit{naive forecast}\\
-     $\bullet$ \textit{default}\\
-     $\bullet$ 6 metode optimasi\\
-     $\bullet$ 3 model boosting\\
-     $\bullet$ data latih 70/60\%};
+     $\bullet$ XGBoost \textit{default}\\
+     $\bullet$ LightGBM + TPE};
   \node[isi,text width=28mm,minimum height=40mm] (e3) at (114,142)
     {MAE, RMSE, dan MAPE};
   \draw[panah] (e1.east) -- (e2.west);

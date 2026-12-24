@@ -4,8 +4,7 @@
 % Sumber: diolah penulis dari konteks_skripsi_v3.9 ARAH BARU butir 2-4, 9
 % dan keputusan horizon 9 kombinasi (3 Des 2026). Gambar Bab III, tanpa
 % sitasi. Hasil penelitian pendahuluan sengaja tidak ditulis (butir 10a).
-% CEK: isi kotak pembanding mengikuti usulan lengkap; dipangkas bila dosen
-% memilih pembanding minimal (butir 10c).
+% v3 (25 Des 2026): pembanding dipangkas (butir 10c, keputusan Ferdi).
 % v2 (9 Des 2026): satu halaman penuh, tiga blok bertumpuk, label pendek,
 % huruf \small; keterangan kalimat dipindah ke narasi 3.10.
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\small,
@@ -44,25 +43,23 @@
     {kombinasi terpilih: MAE validasi terkecil terhadap \textit{naive forecast}};
 
   % ================= (c) pembanding =================
-  \node[blok,minimum height=46mm] (banding) at (0,110)
+  \node[blok,minimum height=34mm] (banding) at (0,110)
     {\textbf{(c) Pembanding pada kombinasi terpilih}\\[3pt]
      $\bullet$ \textit{naive forecast}\\[1pt]
      $\bullet$ XGBoost \textit{default}\\[1pt]
-     $\bullet$ enam metode optimasi lain\\[1pt]
-     $\bullet$ LightGBM, CatBoost, AdaBoost\\[1pt]
-     $\bullet$ data latih 70\% dan 60\%};
+     $\bullet$ LightGBM dengan TPE};
 
-  \node[blok,align=center,minimum height=12mm] (eval) at (0,164)
+  \node[blok,align=center,minimum height=12mm] (eval) at (0,152)
     {MAE, RMSE, dan MAPE pada data uji};
 
   % garis alir antarblok
   \draw[panah] (55,34) -- (55,42);
   \draw[panah] (55,100) -- (55,110);
-  \draw[panah] (55,156) -- (55,164);
+  \draw[panah] (55,144) -- (55,152);
 
   % ================= label rumusan masalah =================
   \draw[decorate,decoration={brace,amplitude=2mm}] (112,42) -- (112,100)
     node[ket,midway,anchor=west,xshift=2.5mm] {RM 1--2};
-  \draw[decorate,decoration={brace,amplitude=2mm}] (112,110) -- (112,176)
+  \draw[decorate,decoration={brace,amplitude=2mm}] (112,110) -- (112,164)
     node[ket,midway,anchor=west,xshift=2.5mm] {RM 3};
 \end{tikzpicture}

@@ -1,6 +1,7 @@
 % G3-4 Pembagian data berurutan waktu dan purging.
 % Sumber: diolah penulis.
 % v2 (9 Des 2026): judul panel dan label waktu dipendekkan.
+% v3 (25 Des 2026): panel (b) panjang data latih 70/60% dihapus.
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
     latih/.style={draw,minimum height=8mm,inner sep=0pt,anchor=west},
     buang/.style={draw,pattern=north east lines,minimum height=8mm,
@@ -10,45 +11,23 @@
     panah/.style={-{Stealth[length=2.2mm]}}]
 
   % --- arah waktu ---
-  \draw[panah] (14,-16) -- (124,-16);
-  \node[anchor=south] at (69,-16) {waktu};
+  \draw[panah] (14,-6) -- (124,-6);
+  \node[anchor=south] at (69,-6) {waktu};
 
-  % ===== (a) pembagian utama =====
-  % Batas data latih ada di x = 88 untuk semua baris.
-  % Panjang latih (b) = 80/70/60% dari seluruh data (lebar 74/64,75/55,5 mm).
-  \node[anchor=south west] at (14,-6) {\textbf{(a)} pembagian utama};
   \node[latih,minimum width=74mm] (a1) at (14,6) {data latih (80\%)};
   \node[buang,minimum width=6mm]  (a2) at (88,6) {};
   \node[uji,minimum width=30mm]   (a3) at (94,6) {data uji (20\%)};
 
-  % ===== (b) panjang data latih pada pembanding (70% dan 60%; 80% = utama) =====
-  \node[anchor=south west] at (14,22) {\textbf{(b)} panjang data latih};
-
-  \node[anchor=east,font=\small] at (12,30) {80\%};
-  \node[latih,minimum width=74mm] (b1) at (14,30) {data latih};
-  \node[buang,minimum width=6mm]       at (88,30) {};
-  \node[uji,minimum width=30mm]        at (94,30) {data uji};
-
-  \node[anchor=east,font=\small] at (12,44) {70\%};
-  \node[latih,minimum width=64.75mm] (c1) at (23.25,44) {data latih};
-  \node[buang,minimum width=6mm]          at (88,44)    {};
-  \node[uji,minimum width=30mm]           at (94,44)    {data uji};
-
-  \node[anchor=east,font=\small] at (12,58) {60\%};
-  \node[latih,minimum width=55.5mm] (d1) at (32.5,58) {data latih};
-  \node[buang,minimum width=6mm]  (d2) at (88,58) {};
-  \node[uji,minimum width=30mm]        at (94,58) {data uji};
-
   % --- label purging, menunjuk ke potongan yang diarsir ---
-  \draw[panah] (72,76) -- (d2.south);
-  \node[anchor=north east,align=right] at (71,74) {\textit{purging}};
+  \draw[panah] (76,20) -| (a2.south);
+  \node[anchor=east] at (76,20) {\textit{purging}};
 
   % --- legenda ---
-  \node[latih,minimum width=6mm] at (14,88) {};
-  \node[anchor=west] at (21,88) {data latih};
-  \node[buang,minimum width=6mm] at (58,88) {};
-  \node[anchor=west] at (65,88) {dibuang (\textit{purging})};
-  \node[uji,minimum width=6mm] at (100,88) {};
-  \node[anchor=west] at (107,88) {data uji};
+  \node[latih,minimum width=6mm] at (14,32) {};
+  \node[anchor=west] at (21,32) {data latih};
+  \node[buang,minimum width=6mm] at (58,32) {};
+  \node[anchor=west] at (65,32) {dibuang (\textit{purging})};
+  \node[uji,minimum width=6mm] at (100,32) {};
+  \node[anchor=west] at (107,32) {data uji};
 
 \end{tikzpicture}

@@ -673,12 +673,12 @@ Cara mencarinya dibahas pada Subbab~\ref{sec:optimasi}.
 
 \section{Model Pembanding}
 \label{sec:pembanding}
-% CEK: subbab ini dipangkas bila dosen memilih pembanding minimal
-% (butir 10c). Rumus dan gambar LightGBM, CatBoost, dan AdaBoost.R2 versi
-% lama ada di riwayat git (commit dcdbaba) bila dibutuhkan lagi.
-Selain XGBoost, penelitian ini memakai tiga model boosting lain sebagai
-pembanding, yaitu LightGBM, CatBoost, dan AdaBoost. Ketiganya dibahas secara
-ringkas karena tidak menjadi fokus penelitian.
+% CatBoost dan AdaBoost.R2 dihapus 25 Des 2026 (pembanding dipangkas, butir
+% 10c). Isi lama ada di riwayat git (2057787).
+Selain XGBoost, penelitian ini memakai LightGBM sebagai model pembanding.
+LightGBM dipilih karena sama-sama merupakan \textit{gradient boosting} dengan
+pohon keputusan. Dengan demikian, XGBoost dibandingkan dengan model yang masih
+satu keluarga.
 
 % [kartu E4, E6]
 LightGBM merupakan implementasi \textit{gradient boosting} yang dirancang agar
@@ -689,36 +689,27 @@ secara \textit{leaf-wise}, yaitu hanya memecah daun yang memberi penurunan
 \textit{loss} terbesar. Cara ini dapat menyebabkan \textit{overfitting} pada
 data kecil, sehingga kedalaman pohon perlu dibatasi \cite{lightgbmfeatures}.
 
-% [kartu E3]
-\label{subsec:catboost}
-CatBoost merupakan implementasi \textit{gradient boosting} yang dirancang untuk
-mengatasi \textit{prediction shift}, yaitu sejenis kebocoran target pada
-pelatihan \textit{gradient boosting} \cite{prokhorenkova2018}. Pohon dasar
-CatBoost berupa pohon simetris, yaitu seluruh simpul pada satu kedalaman
-memakai kondisi pemecahan yang sama. CatBoost menyediakan dua mode pelatihan,
-yaitu mode Ordered dan mode Plain.
 
-% [kartu E2, E9, E10]
-AdaBoost merupakan algoritme \textit{boosting} yang menaikkan bobot contoh
-yang salah diprediksi, sehingga model berikutnya lebih fokus pada contoh yang
-sulit \cite{freund1997}. Algoritme aslinya dirancang untuk klasifikasi. Untuk
-regresi, penelitian ini memakai AdaBoost.R2 \cite{drucker1997}, sesuai
-implementasi \texttt{AdaBoostRegressor} pada pustaka scikit-learn
-\cite{sklearnadaboost}. Prediksi akhir AdaBoost.R2 berupa median berbobot dari
-prediksi seluruh pohon.
-
-
-\section{Optimasi \textit{Hyperparameter}}
+\section{Optimasi \textit{Hyperparameter} dengan
+  \textit{Tree-structured Parzen Estimator}}
 \label{sec:optimasi}
 % [kartu F16, F7]
 Optimasi \textit{hyperparameter} merupakan proses mencari nilai
 \textit{hyperparameter} yang membuat kesalahan model sekecil mungkin. Satu kali
 percobaan satu konfigurasi \textit{hyperparameter} disebut \textit{trial}.
 Setiap \textit{trial} dinilai dengan validasi pada data latih, dan cara memilih
-konfigurasi yang dicoba disebut metode optimasi. Subbab ini membahas TPE
-sebagai metode utama, lalu metode pembanding yang dipakai.
+konfigurasi yang dicoba disebut metode optimasi.
 
-\subsection{\textit{Tree-structured Parzen Estimator}}
+% [kartu F1]
+Metode optimasi yang sederhana merupakan Grid Search dan Random Search. Grid
+Search mencoba seluruh kombinasi dari daftar nilai yang sudah ditentukan,
+sehingga jumlah \textit{trial}-nya cepat membengkak ketika
+\textit{hyperparameter}-nya bertambah. Random Search mencoba kombinasi yang
+diambil secara acak dari ruang pencarian \cite{bergstra2012}. Kedua metode
+tersebut tidak memakai hasil \textit{trial} sebelumnya untuk menentukan
+konfigurasi berikutnya. Hal ini membedakan keduanya dari metode yang dipakai
+pada penelitian ini.
+
 \label{subsec:tpe}
 % [kartu F2] bagian 4 hlm. PDF 4
 Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu
@@ -785,75 +776,12 @@ besar \cite{bergstra2013}. Kelemahannya, TPE versi awal mengoptimasi setiap
 versi multivariat bila tujuannya hanya satu, sehingga beberapa
 \textit{hyperparameter} dimodelkan bersama. Pencarian diawali 10
 \textit{trial} acak sebelum TPE mulai memilih \textit{trial} berikutnya
-\cite{optunadocs}. TPE juga tersedia pada pustaka Hyperopt melalui fungsi
-\texttt{tpe.suggest} \cite{bergstra2015hyperopt}. Pada perbandingan metode
+\cite{optunadocs}. Pada perbandingan metode
 optimasi untuk model yang mencakup XGBoost dan LightGBM, TPE ditemukan kuat
 pada kumpulan data kecil dan pada model \textit{gradient boosting}, sedangkan
 pengaturan \textit{default} memberi hasil paling jauh dari hasil terbaik
 \cite{motz2022}. Data pada penelitian tersebut berasal dari bidang manufaktur,
 bukan data harga.
-
-\subsection{Metode Optimasi Pembanding}
-\label{subsec:metodelain}
-% CEK: subbab ini dipangkas bila dosen memilih pembanding minimal (10c).
-% [kartu F1]
-Grid Search mencoba seluruh kombinasi dari daftar nilai yang sudah ditentukan
-untuk setiap \textit{hyperparameter}. Jumlah \textit{trial}-nya merupakan hasil
-kali banyaknya nilai pada setiap \textit{hyperparameter}, sehingga cepat
-membengkak ketika \textit{hyperparameter}-nya bertambah \cite{bergstra2012}.
-Random Search mencoba kombinasi yang diambil secara acak dari ruang pencarian.
-Dengan jumlah \textit{trial} yang sama, Random Search dapat menemukan model yang
-sama baik atau lebih baik daripada Grid Search, karena biasanya hanya sedikit
-\textit{hyperparameter} yang benar-benar berpengaruh \cite{bergstra2012}.
-Kedua metode tersebut tidak memakai hasil \textit{trial} sebelumnya untuk
-menentukan konfigurasi berikutnya. Setiap \textit{trial} dijalankan terlepas
-dari hasil \textit{trial} lain, sehingga keduanya tidak menjadi lebih terarah
-ketika jumlah \textit{trial} bertambah. Hal ini membedakan keduanya dari TPE
-pada Subbab~\ref{subsec:tpe}.
-Perbedaan Grid Search dan Random Search ditunjukkan pada
-Gambar~\ref{fig:grid-random}.
-
-\begin{figure}[H]
-  \centering
-  \gambartikz{assets/tikz-v3/g2-grid-random}
-  \caption[Perbandingan Grid Search dan Random Search]{Perbandingan Grid Search
-    dan Random Search \cite{bergstra2012}}
-  \label{fig:grid-random}
-\end{figure}
-
-Pada Gambar~\ref{fig:grid-random}, titik \textit{trial} Grid Search tersusun
-dalam baris dan kolom, sehingga \textit{hyperparameter} yang penting hanya
-dicoba pada sedikit nilai yang berulang. Dengan jumlah \textit{trial} yang
-sama, Random Search mencoba nilai yang berbeda pada setiap \textit{trial}.
-
-% [kartu F12] hlm. arXiv 2--4; [kartu F21]
-\label{subsec:gp}
-Gaussian Process (GP) juga termasuk Bayesian Optimization. GP memberi perkiraan
-nilai objektif beserta ketidakpastiannya untuk setiap konfigurasi yang belum
-dicoba. Konfigurasi berikutnya dipilih dengan fungsi akuisisi, misalnya
-\textit{expected improvement} \cite{snoek2012}. Pada pustaka scikit-optimize,
-metode ini dijalankan melalui fungsi \texttt{gp\_minimize} \cite{skoptgpminimize}.
-
-% [kartu F4, F7]
-\textit{Covariance Matrix Adaptation Evolution Strategy} (CMA-ES) membangkitkan
-kandidat baru dari distribusi normal, lalu menyesuaikan bentuk distribusi
-tersebut berdasarkan arah perbaikan pada generasi sebelumnya \cite{hansen2001}.
-CMA-ES pada Optuna tidak dapat menangani \textit{hyperparameter} kategorikal
-\cite{optunadocs}.
-
-% [kartu F5]
-NSGA-II merupakan algoritme genetika yang selalu menyimpan solusi terbaik dari
-populasi induk dan populasi anak \cite{deb2002}. Algoritme tersebut dirancang
-untuk masalah dengan banyak tujuan, tetapi pada penelitian ini dipakai untuk
-satu tujuan, yaitu nilai kesalahan pada data validasi.
-
-% [kartu F11, F22]
-\label{subsec:pso}
-Particle Swarm Optimization (PSO) berasal dari simulasi perilaku sosial suatu
-kelompok \cite{kennedy1995}. Setiap partikel mewakili satu konfigurasi dan
-bergerak menuju posisi terbaiknya sendiri serta posisi terbaik seluruh
-kelompok. Pada pustaka Nevergrad, setiap partikel juga memiliki inersia
-\cite{nevergradoptimizers}.
 
 
 \section{Validasi Deret Waktu dan Kebocoran Data}
@@ -1140,8 +1068,8 @@ validasi paling kecil terhadap \textit{naive forecast}.
 
 Lajur ketiga merupakan evaluasi untuk menjawab rumusan masalah ketiga. Pada
 kombinasi terpilih, XGBoost dengan TPE dibandingkan dengan \textit{naive
-forecast}, pengaturan \textit{default}, metode optimasi lain, model boosting
-lain, serta XGBoost dengan data latih yang lebih pendek. Semua model diukur
+forecast}, XGBoost dengan pengaturan \textit{default}, dan LightGBM dengan
+TPE. Semua model diukur
 dengan MAE, RMSE, dan MAPE pada data uji yang sama.
 
 Lajur keempat merupakan hasil yang diharapkan, yaitu \textit{time frame} dan

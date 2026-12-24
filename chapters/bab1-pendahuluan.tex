@@ -110,7 +110,7 @@ utama karena paling mirip dengan penelitian ini, yaitu memakai data kripto
 per menit dan memprediksi nilai harga. Kelemahan penelitian tersebut
 diperbaiki dengan empat cara. Pertama, \textit{hyperparameter} XGBoost
 dioptimasi. Kedua, \textit{naive forecast} dipakai sebagai pembanding.
-Ketiga, data yang dipakai lebih panjang, yaitu sekitar empat bulan. Keempat,
+Ketiga, data yang dipakai lebih panjang, yaitu sekitar 69 hari. Keempat,
 pengolahan data hanya memakai informasi dari data latih.
 
 % Tahap 4 -- hipotesis
@@ -129,17 +129,16 @@ perlu diuji.
 Oleh karena itu, penelitian ini memprediksi harga BTC/IDR jangka pendek
 dengan XGBoost yang dioptimasi dengan TPE melalui pustaka Optuna. Data yang
 dipakai merupakan data harga yang dikumpulkan sendiri setiap menit dari
-\textit{Application Programming Interface} (API) publik Indodax sejak
-10 Oktober 2026 sampai 10 Februari 2027, lalu diolah menjadi \textit{candle}
-1 menit dan 5 menit. Model diterapkan pada sembilan kombinasi
+\textit{Application Programming Interface} (API) publik Indodax dari
+9 Oktober sampai 17 Desember 2026, yaitu 100.000 \textit{candle} 1 menit,
+lalu diolah menjadi dataset \textit{candle} 1 menit dan 5 menit. Model diterapkan pada sembilan kombinasi
 \textit{time frame} dan horizon prediksi 1 sampai 60 menit. Dari kombinasi
 tersebut, dipilih kombinasi yang paling unggul terhadap \textit{naive
 forecast} pada data validasi. Pada kombinasi terpilih, XGBoost dengan TPE
 dibandingkan dengan \textit{naive forecast}, XGBoost dengan pengaturan
-\textit{default}, metode optimasi dan model boosting lain, serta XGBoost
-dengan data latih yang lebih pendek.
-% CEK: pembanding selain naive forecast dan default dihapus bila dosen
-% memilih pembanding minimal (butir 10c).
+\textit{default}, dan LightGBM yang juga dioptimasi dengan TPE.
+% CEK: daftar pembanding (butir 10c) diputuskan Ferdi 25 Des 2026, tinggal
+% dikonfirmasi ke dosen.
 Seluruh model diukur dengan \textit{Mean Absolute Error} (MAE),
 \textit{Root Mean Square Error} (RMSE), dan \textit{Mean Absolute Percentage
 Error} (MAPE) pada data uji yang sama.
@@ -183,8 +182,8 @@ Manfaat penelitian ini adalah sebagai berikut:
         dijadikan strategi \textit{trading}.
   \item \textbf{Bagi keilmuan.} Hasil penelitian menambah referensi
         penerapan XGBoost dengan optimasi TPE pada data harga kripto per
-        menit, dengan \textit{naive forecast} serta model dan metode optimasi
-        lain sebagai pembanding.
+        menit, dengan \textit{naive forecast} dan model lain sebagai
+        pembanding.
   \item \textbf{Bagi peneliti selanjutnya.} Alur pengumpulan data,
         pembagian data berurutan waktu, dan validasi \textit{walk-forward}
         pada penelitian ini dapat diulang untuk aset atau periode lain.
@@ -199,9 +198,9 @@ Batasan masalah penelitian ini adalah sebagai berikut:
   \item Objek penelitian berupa harga Bitcoin dalam rupiah (BTC/IDR). Data
         harga diambil dari satu sumber, yaitu API publik Indodax, sehingga
         hasil penelitian berlaku untuk data harga dari sumber tersebut.
-  \item Data dikumpulkan sejak 10 Oktober 2026 sampai 10 Februari 2027.
-  \item Data berupa \textit{candle} dengan \textit{time frame} 1 menit dan
-        5 menit. \textit{Candle} 5 menit dibentuk dari \textit{candle}
+  \item Data berupa 100.000 \textit{candle} 1 menit dari 9 Oktober sampai
+        17 Desember 2026.
+  \item \textit{Time frame} yang dipakai merupakan 1 menit dan 5 menit. \textit{Candle} 5 menit dibentuk dari \textit{candle}
         1 menit, karena Indodax tidak menyediakan \textit{time frame}
         5 menit.
   \item Horizon prediksi terbatas pada 1, 5, 15, 30, dan 60 menit, yang
@@ -210,15 +209,10 @@ Batasan masalah penelitian ini adalah sebagai berikut:
         sembilan kombinasi \textit{time frame} dan horizon.
   \item Model utama berupa XGBoost. Model pembanding berupa
         \textit{naive forecast}, XGBoost dengan pengaturan \textit{default},
-        LightGBM, CatBoost, dan AdaBoost.
-  \item Metode optimasi \textit{hyperparameter} utama berupa TPE. Metode
-        pembanding berupa Grid Search, Random Search,
-        \textit{Covariance Matrix Adaptation Evolution Strategy} (CMA-ES),
-        Genetic Algorithm (NSGA-II), Gaussian Process, dan Particle Swarm
-        Optimization (PSO).
-  \item Data latih utama sebesar 80\% dari seluruh data. Sebagai
-        pembanding, XGBoost dengan optimasi TPE juga dilatih dengan data
-        latih 70\% dan 60\%, sedangkan data uji tetap sama.
+        dan LightGBM dengan optimasi TPE.
+  \item Metode optimasi \textit{hyperparameter} yang dipakai berupa TPE.
+  \item Data dibagi berurutan menurut waktu, yaitu 80\% data awal sebagai data
+        latih dan 20\% data akhir sebagai data uji.
   \item Fitur hanya berasal dari harga pembukaan, tertinggi, terendah,
         penutupan, dan volume (OHLCV) serta waktu (\textit{timestamp})
         \textit{candle}. Penelitian ini tidak memakai data sentimen,
