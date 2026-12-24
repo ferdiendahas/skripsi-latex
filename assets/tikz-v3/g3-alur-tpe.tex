@@ -11,6 +11,7 @@
 % yang merujuk dan menjelaskannya. Ukuran huruf tidak diubah. Versi satu
 % kolom ada di riwayat git (99e5c57).
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
+    every node/.append style={execute at begin node=\setstretch{1}},
     terminal/.style={draw,rectangle,rounded corners=3mm,minimum width=24mm,
       minimum height=5.5mm,align=center},
     proses/.style={draw,rectangle,text width=52mm,align=center,inner sep=2pt,
@@ -31,14 +32,14 @@
   \node[proses,below=2.5mm of masuk] (ruang)
     {a. Tetapkan ruang pencarian \textit{hyperparameter}};
   \node[proses,below=2.5mm of ruang] (usul)
-    {b. TPE mengusulkan satu konfigurasi};
+    {b. TPE mengusulkan satu pengaturan};
   \node[proses,below=2.5mm of usul] (latih)
-    {c. Latih dan validasi XGBoost\\\textit{walk-forward} 5 \textit{fold}};
+    {c. Latih dan nilai XGBoost\\pada lima \textit{fold}};
   \node[proses,below=2.5mm of latih] (mae)
-    {d. Hitung rata-rata MAE validasi};
+    {d. Hitung rata-rata kesalahan (MAE)};
   \node[proses,below=2.5mm of mae] (catat)
-    {e. Catat hasil \textit{trial} dan perbarui $\ell(\theta)$ dan $g(\theta)$};
-  \node[putusan,below=2.5mm of catat] (cek) {30 \textit{trial}\\sudah selesai?};
+    {e. Catat hasil supaya usulan berikutnya lebih baik};
+  \node[putusan,below=2.5mm of catat] (cek) {30 percobaan\\sudah selesai?};
   \node[konektor,below=3.5mm of cek] (a1) {A};
 
   \foreach \a/\b in {mulai/masuk,masuk/ruang,ruang/usul,usul/latih,
@@ -52,11 +53,11 @@
   % ===================== kolom kanan: hasil akhir =====================
   \node[konektor] (a2) at (104,0) {A};
   \node[proses,below=3.5mm of a2] (terbaik)
-    {f. Ambil konfigurasi dengan MAE validasi terkecil};
+    {f. Ambil pengaturan dengan kesalahan terkecil};
   \node[proses,below=2.5mm of terbaik] (ulang)
     {g. Latih ulang XGBoost pada seluruh data latih};
   \node[data,below=2.5mm of ulang] (keluar)
-    {model terlatih dan MAE validasi};
+    {model siap dipakai\\beserta MAE validasinya};
   \node[terminal,below=2.5mm of keluar] (selesai) {Selesai};
 
   \foreach \a/\b in {a2/terbaik,terbaik/ulang,ulang/keluar,keluar/selesai}{

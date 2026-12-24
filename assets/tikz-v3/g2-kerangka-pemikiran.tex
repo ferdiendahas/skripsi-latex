@@ -3,9 +3,11 @@
 % diharapkan). Sumber: diolah penulis dari Bab I v5.4 (rumusan masalah opsi 1); kerangka pemikiran
 % merupakan sintesis penulis, sehingga caption tidak memakai sitasi.
 % Narasi per lajur wajib ditulis di bawah gambar (panduan Bab II).
+% v3 (25 Des 2026): tinggi dipadatkan, isi mengikuti fokus prediksi.
 % v2 (9 Des 2026): satu halaman penuh; isi kotak dipendekkan jadi label, dan
 % kalimatnya dipindah ke narasi 2.11; huruf \footnotesize.
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
+    every node/.append style={execute at begin node=\setstretch{1}},
     lajur/.style={draw,rectangle,fill=black!10,minimum width=22mm,
       text width=20mm,align=center,inner sep=1pt,font=\footnotesize\bfseries},
     isi/.style={draw,rectangle,align=center,inner sep=3pt},
@@ -14,51 +16,47 @@
     panah/.style={-{Stealth[length=2.4mm]}}]
 
   % ===================== lajur 1: masalah =====================
-  \node[lajur,minimum height=44mm] at (11,24) {Masalah};
-  \draw[bingkai] (24,0) rectangle (132,48);
-  \node[isi,text width=30mm,minimum height=34mm] at (42,24)
-    {Harga BTC/IDR berfluktuasi cepat};
-  \node[isi,text width=30mm,minimum height=34mm] at (78,24)
-    {\textit{Trader} jangka pendek butuh prediksi menit};
-  \node[isi,text width=30mm,minimum height=34mm] at (114,24)
-    {\textit{Naive forecast} sulit dikalahkan; TPE belum diuji pada kripto
-     per menit};
+  \node[lajur,minimum height=22mm] at (11,11) {Masalah};
+  \draw[bingkai] (24,0) rectangle (132,22);
+  \node[isi,text width=30mm,minimum height=16mm] at (42,11)
+    {Harga BTC/IDR berubah cepat};
+  \node[isi,text width=30mm,minimum height=16mm] at (78,11)
+    {\textit{Trader} jangka pendek butuh prediksi harga};
+  \node[isi,text width=30mm,minimum height=16mm] at (114,11)
+    {Tebakan harga tetap (\textit{naive forecast}) sulit dikalahkan};
 
   % ===================== lajur 2: pendekatan =====================
-  \node[lajur,minimum height=42mm] at (11,79) {Pendekatan};
-  \draw[bingkai] (24,56) rectangle (132,102);
-  \node[rm] at (26,57) {rumusan masalah pertama};
-  \node[rm] at (80,57) {rumusan masalah kedua};
-  \node[isi,text width=44mm,minimum height=30mm] (p1) at (52,80)
-    {XGBoost dengan TPE, \textit{candle} 1 dan 5 menit};
-  \node[isi,text width=44mm,minimum height=30mm] (p2) at (104,80)
-    {Pilih \textit{time frame} dan horizon (sembilan kombinasi)};
+  \node[lajur,minimum height=23mm] at (11,39.5) {Pendekatan};
+  \draw[bingkai] (24,28) rectangle (132,51);
+  \node[rm] at (28,28.5) {rumusan masalah pertama};
+  \node[rm] at (80,28.5) {rumusan masalah kedua};
+  \node[isi,text width=44mm,minimum height=13mm] (p1) at (52,42)
+    {XGBoost dengan TPE pada \textit{candle} 1 dan 5 menit};
+  \node[isi,text width=44mm,minimum height=13mm] (p2) at (104,42)
+    {Pilih \textit{time frame} dan horizon terbaik dari sembilan kombinasi};
   \draw[panah] (p1.east) -- (p2.west);
 
   % ===================== lajur 3: evaluasi =====================
-  \node[lajur,minimum height=54mm] at (11,140) {Evaluasi};
-  \draw[bingkai] (24,110) rectangle (132,170);
-  \node[rm] at (26,111) {rumusan masalah ketiga};
-  \node[isi,text width=28mm,minimum height=40mm] (e1) at (42,142)
-    {XGBoost dengan TPE pada kombinasi terpilih};
-  \node[isi,text width=32mm,minimum height=40mm,align=left] (e2) at (78,142)
-    {Pembanding:\\
-     $\bullet$ \textit{naive forecast}\\
-     $\bullet$ XGBoost \textit{default}\\
-     $\bullet$ LightGBM + TPE};
-  \node[isi,text width=28mm,minimum height=40mm] (e3) at (114,142)
-    {MAE, RMSE, dan MAPE};
+  \node[lajur,minimum height=25mm] at (11,69.5) {Evaluasi};
+  \draw[bingkai] (24,57) rectangle (132,82);
+  \node[rm] at (26,57.5) {rumusan masalah ketiga};
+  \node[isi,text width=27mm,minimum height=16mm] (e1) at (42,72)
+    {Prediksi harga pada data uji};
+  \node[isi,text width=28mm,minimum height=16mm] (e2) at (78,72)
+    {Ukur kesalahan: MAE, RMSE, MAPE};
+  \node[isi,text width=28mm,minimum height=16mm] (e3) at (114,72)
+    {Nilai terhadap \textit{naive forecast} dan XGBoost \textit{default}};
   \draw[panah] (e1.east) -- (e2.west);
   \draw[panah] (e2.east) -- (e3.west);
 
   % ===================== lajur 4: hasil =====================
-  \node[lajur,minimum height=26mm] at (11,191) {Hasil yang\\diharapkan};
-  \draw[bingkai] (24,178) rectangle (132,204);
-  \node[isi,text width=96mm,minimum height=18mm] at (78,191)
-    {Kombinasi dengan MAE validasi terbaik dan selisihnya terhadap pembanding};
+  \node[lajur,minimum height=12mm] at (11,94) {Hasil yang\\diharapkan};
+  \draw[bingkai] (24,88) rectangle (132,100);
+  \node[isi,text width=98mm,minimum height=8mm] at (78,94)
+    {\textit{Time frame} dan horizon terbaik, serta akurasi prediksi harganya};
 
   % ===================== panah antarlajur =====================
-  \draw[panah] (78,48) -- (78,56);
-  \draw[panah] (78,102) -- (78,110);
-  \draw[panah] (78,170) -- (78,178);
+  \draw[panah] (78,22) -- (78,28);
+  \draw[panah] (78,51) -- (78,57);
+  \draw[panah] (78,82) -- (78,88);
 \end{tikzpicture}

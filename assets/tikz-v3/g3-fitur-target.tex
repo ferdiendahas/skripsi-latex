@@ -9,7 +9,7 @@
   % --- kurung jendela fitur, di atas deret bar ---
   \draw[decorate,decoration={brace,amplitude=2mm}] (4.5,-5) -- (75.5,-5);
   \node[anchor=south,align=center] at (40,-9)
-    {\textbf{jendela masa lalu} $\rightarrow$ fitur};
+    {\textbf{data yang sudah terjadi} (dipakai membuat fitur)};
 
   % --- deret bar masa lalu sampai t ---
   \foreach \i in {0,...,7}{
@@ -19,17 +19,19 @@
   \node[bar,fill=black!35] at (72,0) {};
   \node[font=\footnotesize] at (0,0) {$\cdots$};
 
+  \draw[decorate,decoration={brace,amplitude=2mm}] (76.5,-5) -- (111.5,-5);
+  \node[anchor=south] at (94,-9) {horizon $h$};
   % --- jeda horizon lalu bar target ---
   \draw[dashed] (76,0) -- (104,0);
   \node[bartarget] at (108,0) {};
 
   % --- label waktu, tepat di bawah bar ---
   \node[align=center] at (72,8) {\textit{candle} $t$\\(sekarang)};
-  \node[align=center] at (108,8) {\textit{candle}\\$t+h$};
+  \node[align=center] at (108,8) {\textit{candle} $t+h$\\(nanti)};
 
   % --- panah target, di bawah label waktu ---
   \draw[panah] (72,16) .. controls (84,27) and (96,27) .. (107,17);
   \node[anchor=north,align=center] at (90,28)
-    {\textbf{target}\quad $r_{t,h} = \ln(P_{t+h}/P_t)$};
+    {\textbf{target}, yaitu perubahan harga\\$r_{t,h} = \ln(P_{t+h}/P_t)$};
 
 \end{tikzpicture}

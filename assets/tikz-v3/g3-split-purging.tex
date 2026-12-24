@@ -14,20 +14,15 @@
   \draw[panah] (14,-6) -- (124,-6);
   \node[anchor=south] at (69,-6) {waktu};
 
-  \node[latih,minimum width=74mm] (a1) at (14,6) {data latih (80\%)};
+  \node[latih,minimum width=74mm] (a1) at (14,6) {\textbf{data latih (80\%)}};
   \node[buang,minimum width=6mm]  (a2) at (88,6) {};
-  \node[uji,minimum width=30mm]   (a3) at (94,6) {data uji (20\%)};
+  \node[uji,minimum width=30mm]   (a3) at (94,6) {\textbf{data uji (20\%)}};
+
+  \node[anchor=north] at (45,12) {untuk melatih model};
+  \node[anchor=north,align=center] at (109,12) {untuk menilai\\prediksi};
 
   % --- label purging, menunjuk ke potongan yang diarsir ---
-  \draw[panah] (76,20) -| (a2.south);
-  \node[anchor=east] at (76,20) {\textit{purging}};
-
-  % --- legenda ---
-  \node[latih,minimum width=6mm] at (14,32) {};
-  \node[anchor=west] at (21,32) {data latih};
-  \node[buang,minimum width=6mm] at (58,32) {};
-  \node[anchor=west] at (65,32) {dibuang (\textit{purging})};
-  \node[uji,minimum width=6mm] at (100,32) {};
-  \node[anchor=west] at (107,32) {data uji};
+  \draw[panah] (82,24) -| (a2.south);
+  \node[anchor=east] at (82,24) {dibuang (\textit{purging})};
 
 \end{tikzpicture}

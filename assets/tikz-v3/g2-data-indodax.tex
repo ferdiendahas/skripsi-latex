@@ -3,6 +3,8 @@
 % endpoint /tradingview/history_v2, field Time, Open, High, Low, Close,
 % Volume; tf dalam menit. Anatomi candle digambar dengan simbol umum.
 % Caption Bab II: "... \cite{indodaxapi}".
+% v3 (25 Des 2026): nilai contoh dari baris 1 Tabel 2.2 dan label harga dalam
+% bahasa Indonesia (masukan dospem 2: gambar lebih jelas).
 % v2 (9 Des 2026): parameter dan keterangan kalimat dipindah ke narasi.
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
     every node/.append style={execute at begin node=\setstretch{1.1}},
@@ -12,34 +14,35 @@
     ket/.style={anchor=west}]
 
   % ================= (a) sumber data =================
-  \node[judul] at (16,34) {(a) Sumber data};
-  \node[kotak,text width=28mm,anchor=north west] (api) at (0,32)
-    {\textbf{API publik}\\\textbf{Indodax}\\[3pt]
-     \texttt{/tradingview/}\\\texttt{history\_v2}};
+  \node[judul] at (15,34) {(a) Sumber data};
+  \node[kotak,text width=26mm,anchor=north west] (api) at (0,32)
+    {\textbf{API publik}\\\textbf{Indodax}\\[3pt] layanan data\\harga};
 
   % ================= (b) respons =================
-  \node[judul] at (60,34) {(b) Respons (JSON)};
-  \node[kotak,text width=34mm,anchor=north west,font=\footnotesize\ttfamily]
-    (json) at (42,32)
-    {\{\ "Time",\\
-     \ \ "Open", "High",\\
-     \ \ "Low", "Close",\\
-     \ \ "Volume"\ \}};
+  \node[judul] at (61,34) {(b) Data satu menit (JSON)};
+  \node[kotak,text width=42mm,anchor=north west]
+    (json) at (38,32)
+    {\texttt{Time}\hfill 00.00\\
+     \texttt{Open}\hfill 1.476.999.000\\
+     \texttt{High}\hfill 1.476.999.000\\
+     \texttt{Low}\hfill 1.475.037.000\\
+     \texttt{Close}\hfill 1.475.037.000\\
+     \texttt{Volume}\hfill 0,00016762};
   \draw[panah] (api.east) -- (json.west);
 
   % ================= (c) satu candle =================
-  \node[judul] at (104,34) {(c) Satu \textit{candle}};
-  \draw[panah] (json.east) -- (88,17);
+  \node[judul] at (109,34) {(c) Bentuk umum \textit{candle}};
+  \draw[panah] (json.east) -- (91,17);
 
   % candle naik (C > O), badan putih
-  \draw (96,2) -- (96,30);                       % sumbu L..H
-  \draw[fill=white] (92,9) rectangle (100,24);   % badan O..C
-  \draw[densely dotted] (96,30) -- (105,30) node[ket] {$P^{H}$};
-  \draw[densely dotted] (100,24) -- (105,24) node[ket] {$P^{C}$};
-  \draw[densely dotted] (100,9)  -- (105,9)  node[ket] {$P^{O}$};
-  \draw[densely dotted] (96,2)   -- (105,2)  node[ket] {$P^{L}$};
+  \draw (98,2) -- (98,30);                       % sumbu L..H
+  \draw[fill=white] (94,9) rectangle (102,24);   % badan O..C
+  \draw[densely dotted] (98,30) -- (106,30) node[ket] {tertinggi ($P^{H}$)};
+  \draw[densely dotted] (102,24) -- (106,24) node[ket] {penutupan ($P^{C}$)};
+  \draw[densely dotted] (102,9)  -- (106,9)  node[ket] {pembukaan ($P^{O}$)};
+  \draw[densely dotted] (98,2)   -- (106,2)  node[ket] {terendah ($P^{L}$)};
 
   % lebar candle = time frame
-  \draw[|-|] (90,-3) -- (102,-3);
-  \node[anchor=north] at (96,-4) {satu \textit{time frame}};
+  \draw[|-|] (92,-3) -- (104,-3);
+  \node[anchor=north] at (98,-4) {satu \textit{time frame}};
 \end{tikzpicture}

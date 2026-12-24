@@ -26,15 +26,15 @@
 % Tahap 1 -- konteks [kartu D1, D5, D3]
 Bitcoin merupakan mata uang elektronik yang memungkinkan pembayaran dikirim
 langsung dari satu pihak ke pihak lain tanpa melalui lembaga keuangan
-\cite{nakamoto2008}. Dalam perkembangannya, Bitcoin tidak hanya dipakai untuk
-membayar, tetapi juga diperdagangkan sebagai aset investasi, termasuk dalam
-mata uang rupiah (BTC/IDR).
+\cite{nakamoto2008}. Bitcoin juga diperdagangkan sebagai aset
+investasi, termasuk dalam mata uang rupiah (BTC/IDR), dan harganya sangat
+berfluktuasi.
 % CEK: kalimat umum, tanpa sumber. Tambahkan data pasar kripto Indonesia
 % (siaran pers atau statistik OJK) bila sumbernya sudah ada.
-Sebagai aset investasi, harga Bitcoin dikenal sangat berfluktuasi.
-Pada data harian sejak tahun 2014, volatilitasnya hampir 10 kali lebih tinggi
-daripada volatilitas kurs mata uang utama \cite{baur2021}. Selain itu, \textit{return} kripto berekor tebal,
-sehingga kenaikan atau penurunan harga yang besar lebih sering terjadi
+Pada data harian sejak tahun 2014, volatilitasnya, yaitu ukuran naik turunnya
+harga, hampir 10 kali lebih tinggi daripada volatilitas kurs mata uang utama
+\cite{baur2021}. Selain itu, perubahan harga (\textit{return}) kripto berekor
+tebal, artinya kenaikan atau penurunan harga yang besar lebih sering terjadi
 daripada perkiraan distribusi normal \cite{mokni2024}.
 
 % Tahap 2 -- pengguna dan definisi [kartu C1, C7, J8 1.4]
@@ -43,14 +43,16 @@ Perubahan harga yang besar tersebut penting bagi \textit{trader} jangka
 pendek. Pelaku pasar berbeda menurut horizon waktunya, mulai dari yang
 bertransaksi dalam hitungan menit sampai yang memegang posisi selama beberapa
 hari \cite{muller1997}. Salah satunya merupakan \textit{scalper}, yang pada
-pasar \textit{futures} memegang posisinya hanya dalam hitungan menit
+pasar kontrak berjangka (\textit{futures}) memegang posisinya hanya dalam hitungan menit
 \cite{silber1984}. Bagi \textit{scalper} dan \textit{trader} jangka pendek
 lain yang memegang posisi lebih lama, perkiraan harga beberapa menit sampai
 satu jam ke depan dibutuhkan sebelum membuka atau menutup posisi. Perkiraan
 tersebut disebut prediksi, yaitu perkiraan kelanjutan suatu deret waktu
 berdasarkan data yang sudah tersedia \cite{hyndman2021fpp3}. Jarak waktu prediksi disebut horizon prediksi,
-misalnya 5 atau 15 menit ke depan, sedangkan lama satu \textit{candle}
-disebut \textit{time frame}.
+misalnya 5 atau 15 menit ke depan. Data harga yang dipakai berbentuk
+\textit{candle}, yaitu ringkasan harga pembukaan, tertinggi, terendah, dan
+penutupan dalam satu selang waktu. Lama selang waktu tersebut disebut
+\textit{time frame}.
 
 % Tahap 2 -- masalah dan urgensi [kartu D4, B2, B5, I5]
 Namun, memprediksi harga Bitcoin dalam jangka pendek bukan hal yang mudah.
@@ -70,9 +72,10 @@ kecil daripada \textit{naive forecast}.
 
 % Tahap 2 -- kecocokan metode [kartu E5, B14, A2, E11, F2, F18]
 Salah satu model yang dapat dipakai untuk tugas ini merupakan XGBoost, yaitu
-model boosting berbasis pohon keputusan yang memakai
-regularisasi, \textit{shrinkage}, dan \textit{column subsampling} untuk
-mencegah \textit{overfitting} \cite{chen2016}. Model ini sudah pernah
+model yang menggabungkan banyak pohon keputusan secara bertahap. Setiap pohon
+baru memperbaiki kesalahan pohon sebelumnya. XGBoost juga memiliki beberapa
+cara untuk mencegah \textit{overfitting}, yaitu keadaan ketika model terlalu
+mengikuti data latih sehingga buruk pada data baru \cite{chen2016}. Model ini sudah pernah
 diterapkan pada data Bitcoin 5 menit \cite{chen2020} dan memberi hasil
 terbaik ketika menggabungkan prediksi Bitcoin harian \cite{wei2023}.
 Meskipun begitu, akurasi XGBoost bergantung pada pengaturan
@@ -80,8 +83,8 @@ Meskipun begitu, akurasi XGBoost bergantung pada pengaturan
 pelatihan. Pada 28 kumpulan data klasifikasi, XGBoost dengan pengaturan
 \textit{default} memberi hasil lebih buruk daripada XGBoost yang dioptimasi
 \cite{bentejac2021}. Salah satu metode untuk mengoptimasi
-\textit{hyperparameter} merupakan Tree-structured Parzen Estimator (TPE). TPE memakai hasil \textit{trial} sebelumnya untuk
-memilih konfigurasi berikutnya yang lebih mungkin menghasilkan kesalahan
+\textit{hyperparameter} merupakan Tree-structured Parzen Estimator (TPE). TPE memakai hasil percobaan (\textit{trial}) sebelumnya untuk
+memilih pengaturan berikutnya yang lebih mungkin menghasilkan kesalahan
 kecil \cite{bergstra2011}, dan ditemukan kuat pada model
 \textit{gradient boosting} \cite{motz2022}. Namun, bukti tersebut belum
 berasal dari data harga kripto.
@@ -92,24 +95,25 @@ terdahulu. Penelitian \cite{rodrigues2025} memprediksi harga
 sepuluh mata uang kripto dengan data per menit dan horizon 60 menit. Pada
 penelitian tersebut, XGBoost dan LightGBM memakai pengaturan
 \textit{default}, dan hasilnya jauh lebih buruk daripada model terbaiknya,
-yaitu \textit{Gated Recurrent Unit} (GRU). Selain itu, penelitian tersebut
+yaitu \textit{Gated Recurrent Unit} (GRU), salah satu jenis jaringan saraf
+tiruan. Selain itu, penelitian tersebut
 hanya memakai data 30 hari, tidak memakai pembanding naive, dan melakukan
-normalisasi sebelum data dibagi, sehingga informasi data uji ikut masuk ke
+normalisasi (penyamaan skala data) sebelum data dibagi, sehingga informasi data uji ikut masuk ke
 data latih. Sementara itu, penelitian \cite{araichi2026} memprediksi harga Bitcoin satu hari ke depan
 dengan XGBoost yang dioptimasi dengan Random Search. Hasilnya,
-\textit{random walk} justru lebih akurat daripada XGBoost. Adapun penelitian
+\textit{random walk}, yaitu tebakan bahwa harga besok sama dengan harga hari
+ini, justru lebih akurat daripada XGBoost. Adapun penelitian
 \cite{liu2023ribaf} menemukan XGBoost lebih akurat daripada regresi linear
 untuk \textit{return} harian 3.703 mata uang kripto, tetapi tidak memakai
 pembanding naive.
 
-Dari ketiga penelitian tersebut terlihat bahwa XGBoost sudah dipakai pada
-data kripto, tetapi belum ditemukan penelitian yang memprediksi nilai harga
+Dengan demikian, XGBoost sudah dipakai pada data kripto, tetapi belum
+ditemukan penelitian yang memprediksi nilai harga
 BTC/IDR per menit dengan XGBoost yang dioptimasi dengan TPE dan dibandingkan
 dengan \textit{naive forecast}. Penelitian pertama dipakai sebagai acuan
-utama karena paling mirip dengan penelitian ini, yaitu memakai data kripto
-per menit dan memprediksi nilai harga. Kelemahan penelitian tersebut
+utama karena sama-sama memprediksi nilai harga kripto per menit. Kelemahan penelitian tersebut
 diperbaiki dengan empat cara. Pertama, \textit{hyperparameter} XGBoost
-dioptimasi. Kedua, \textit{naive forecast} dipakai sebagai pembanding.
+dioptimasi. Kedua, \textit{naive forecast} dipakai sebagai acuan penilaian.
 Ketiga, data yang dipakai lebih panjang, yaitu sekitar 69 hari. Keempat,
 pengolahan data hanya memakai informasi dari data latih.
 
@@ -127,21 +131,23 @@ perlu diuji.
 % Tahap 5 -- penutup; sumber data dari context/konteks_collector_data_v3.2.md
 % (Bagian 3, 6) dan context/konteks_skripsi_v3.9.md (ARAH BARU butir 1--4, 9).
 Oleh karena itu, penelitian ini memprediksi harga BTC/IDR jangka pendek
-dengan XGBoost yang dioptimasi dengan TPE melalui pustaka Optuna. Data yang
-dipakai merupakan data harga yang dikumpulkan sendiri setiap menit dari
-\textit{Application Programming Interface} (API) publik Indodax dari
+dengan XGBoost yang dioptimasi dengan TPE. Data yang
+dipakai dikumpulkan sendiri setiap menit dari
+\textit{Application Programming Interface} (API) publik Indodax, yaitu
+layanan untuk mengambil data secara otomatis. Data tersebut mencakup periode
 9 Oktober sampai 17 Desember 2026, yaitu 100.000 \textit{candle} 1 menit,
-lalu diolah menjadi dataset \textit{candle} 1 menit dan 5 menit. Model diterapkan pada sembilan kombinasi
+lalu diolah juga menjadi \textit{candle} 5 menit. Model diterapkan pada sembilan kombinasi
 \textit{time frame} dan horizon prediksi 1 sampai 60 menit. Dari kombinasi
 tersebut, dipilih kombinasi yang paling unggul terhadap \textit{naive
-forecast} pada data validasi. Pada kombinasi terpilih, XGBoost dengan TPE
-dibandingkan dengan \textit{naive forecast}, XGBoost dengan pengaturan
-\textit{default}, dan LightGBM yang juga dioptimasi dengan TPE.
-% CEK: daftar pembanding (butir 10c) diputuskan Ferdi 25 Des 2026, tinggal
-% dikonfirmasi ke dosen.
-Seluruh model diukur dengan \textit{Mean Absolute Error} (MAE),
-\textit{Root Mean Square Error} (RMSE), dan \textit{Mean Absolute Percentage
-Error} (MAPE) pada data uji yang sama.
+forecast} pada data validasi, yaitu bagian data latih yang disisihkan untuk
+menilai model. Prediksi pada kombinasi terpilih kemudian diukur dengan
+\textit{Mean Absolute Error} (MAE), \textit{Root Mean Square Error} (RMSE),
+dan \textit{Mean Absolute Percentage Error} (MAPE). Ketiganya mengukur besar
+kesalahan prediksi, sehingga nilai yang lebih kecil berarti prediksi lebih
+akurat. Hasilnya dinilai terhadap dua acuan, yaitu \textit{naive forecast} dan XGBoost dengan pengaturan
+\textit{default}.
+% Fokus prediksi sesuai judul (masukan dospem 2, 25 Des 2026): LightGBM dan
+% kata "pembanding" pada RM3 dihapus. Versi lama ada di riwayat git (3c07229).
 
 \section{Rumusan Masalah}
 \label{sec:rumusan}
@@ -152,9 +158,9 @@ sebagai berikut:
         untuk memprediksi harga BTC/IDR jangka pendek?
   \item\label{rm:2} Pada \textit{time frame} dan horizon prediksi berapa
         model XGBoost dengan optimasi TPE memberi prediksi paling baik?
-  \item\label{rm:3} Bagaimana kinerja model XGBoost dengan optimasi TPE
-        dibandingkan dengan \textit{naive forecast} dan model pembanding
-        lain berdasarkan nilai MAE, RMSE, dan MAPE?
+  \item\label{rm:3} Seberapa akurat prediksi harga BTC/IDR yang dihasilkan
+        model XGBoost dengan optimasi TPE berdasarkan nilai MAE, RMSE, dan
+        MAPE?
 \end{enumerate}
 
 \section{Tujuan Penelitian}
@@ -165,9 +171,9 @@ Tujuan penelitian ini adalah sebagai berikut:
   \item\label{tujuan:2} Menentukan \textit{time frame} dan horizon prediksi
         yang membuat model XGBoost dengan optimasi TPE memberi prediksi
         paling baik.
-  \item\label{tujuan:3} Mengevaluasi kinerja model XGBoost dengan optimasi
-        TPE dibandingkan dengan \textit{naive forecast} dan model pembanding
-        lain berdasarkan nilai MAE, RMSE, dan MAPE.
+  \item\label{tujuan:3} Mengukur akurasi prediksi harga BTC/IDR yang
+        dihasilkan model XGBoost dengan optimasi TPE berdasarkan nilai MAE,
+        RMSE, dan MAPE.
 \end{enumerate}
 
 \section{Manfaat Penelitian}
@@ -182,11 +188,11 @@ Manfaat penelitian ini adalah sebagai berikut:
         dijadikan strategi \textit{trading}.
   \item \textbf{Bagi keilmuan.} Hasil penelitian menambah referensi
         penerapan XGBoost dengan optimasi TPE pada data harga kripto per
-        menit, dengan \textit{naive forecast} dan model lain sebagai
-        pembanding.
+        menit, dengan \textit{naive forecast} sebagai acuan penilaian.
   \item \textbf{Bagi peneliti selanjutnya.} Alur pengumpulan data,
-        pembagian data berurutan waktu, dan validasi \textit{walk-forward}
-        pada penelitian ini dapat diulang untuk aset atau periode lain.
+        pembagian data berurutan waktu, dan validasi \textit{walk-forward},
+        yaitu penilaian model pada data yang waktunya selalu sesudah data
+        latih, pada penelitian ini dapat diulang untuk aset atau periode lain.
 \end{enumerate}
 % CEK: apakah ada output aplikasi/dashboard? Bila ada, manfaat ditulis ulang
 % sebagai manfaat setelah aplikasi selesai dibuat. Menunggu keputusan dosen.
@@ -207,18 +213,20 @@ Batasan masalah penelitian ini adalah sebagai berikut:
         pada penelitian ini disebut prediksi jangka pendek. Horizon 1 menit
         hanya dipakai pada \textit{candle} 1 menit, sehingga terdapat
         sembilan kombinasi \textit{time frame} dan horizon.
-  \item Model utama berupa XGBoost. Model pembanding berupa
-        \textit{naive forecast}, XGBoost dengan pengaturan \textit{default},
-        dan LightGBM dengan optimasi TPE.
-  \item Metode optimasi \textit{hyperparameter} yang dipakai berupa TPE.
+  \item Model yang dipakai berupa XGBoost dengan metode optimasi
+        \textit{hyperparameter} TPE.
+  \item Akurasi prediksi dinilai terhadap dua acuan, yaitu \textit{naive
+        forecast} dan XGBoost dengan pengaturan \textit{default}. Penelitian
+        ini tidak membandingkan XGBoost dengan model \textit{machine
+        learning} lain.
   \item Data dibagi berurutan menurut waktu, yaitu 80\% data awal sebagai data
         latih dan 20\% data akhir sebagai data uji.
   \item Fitur hanya berasal dari harga pembukaan, tertinggi, terendah,
         penutupan, dan volume (OHLCV) serta waktu (\textit{timestamp})
         \textit{candle}. Penelitian ini tidak memakai data sentimen,
-        berita, \textit{on-chain}, maupun \textit{order book}.
-  \item Semua model dievaluasi pada data uji yang sama dengan MAE, RMSE,
-        dan MAPE.
+        berita, transaksi pada jaringan Bitcoin (\textit{on-chain}), maupun
+        daftar antrean beli dan jual (\textit{order book}).
+  \item Akurasi diukur pada data uji dengan MAE, RMSE, dan MAPE.
   \item Penelitian ini tidak menguji strategi \textit{trading}, biaya
         transaksi, atau keuntungan.
 \end{enumerate}

@@ -12,44 +12,45 @@
 
   % ===================== panel (a) riwayat trial =====================
   \begin{scope}
-    \draw[panah] (0,0) -- (54,0) node[anchor=west] {$\theta$};
-    \draw[panah] (0,0) -- (0,42) node[anchor=south]
-      {\textit{loss} validasi $y$};
+    \draw[panah] (0,0) -- (54,0);
+    \node[anchor=north] at (27,-1) {nilai \textit{hyperparameter} ($\theta$)};
+    \draw[panah] (0,0) -- (0,42) node[anchor=south west,xshift=-3mm]
+      {kesalahan ($y$)};
     % garis ambang y*
     \draw[dashed] (0,14) -- (52,14);
-    \node[anchor=south east] at (52,14) {$y^{*}$};
+    \node[anchor=west] at (52,14) {$y^{*}$};
     % kelompok baik (loss < y*)
     \foreach \x/\y in {28/9, 33/6, 36/11, 31/12}{\node[baik] at (\x,\y) {};}
     % kelompok lain
     \foreach \x/\y in {5/30, 10/22, 15/35, 20/18, 42/26, 47/33, 24/27, 45/20}
       {\node[lain] at (\x,\y) {};}
-    \node[anchor=north,font=\small\bfseries] at (27,-7)
-      {(a) Riwayat \textit{trial}};
+    \node[anchor=north,font=\small\bfseries] at (27,-8)
+      {(a) Hasil percobaan};
   \end{scope}
 
   % ===================== panel (b) dua densitas =====================
-  \begin{scope}[xshift=62mm]
-    \draw[panah] (0,0) -- (54,0) node[anchor=west] {$\theta$};
-    \draw[panah] (0,0) -- (0,42) node[anchor=south] {densitas};
+  \begin{scope}[xshift=68mm]
+    \draw[panah] (0,0) -- (54,0);
+    \draw[panah] (0,0) -- (0,42) node[anchor=south west,xshift=-3mm] {seberapa sering muncul};
     % l(x): dari trial baik, sempit
     \draw[thick,domain=0:52,samples=80,smooth]
       plot (\x,{30*exp(-((\x-32)/5.5)^2)});
     % g(x): dari trial lain, lebar
     \draw[thick,dashed,domain=0:52,samples=80,smooth]
       plot (\x,{13*exp(-((\x-24)/15)^2)});
-    \node[anchor=west] at (37,26) {$\ell(\theta)$};
-    \node[anchor=south] at (12,10) {$g(\theta)$};
+    \node[anchor=west] at (37,26) {baik $\ell(\theta)$};
+    \node[anchor=south] at (10,11) {lainnya $g(\theta)$};
     % kandidat berikutnya
     \draw[densely dotted] (33,0) -- (33,30);
     \fill (33,0) circle (0.9mm);
-    \node[anchor=north] at (33,-1) {$\theta$ berikutnya};
-    \node[anchor=north,font=\small\bfseries] at (27,-9)
-      {(b) Sebaran $\ell(\theta)$ dan $g(\theta)$};
+    \node[anchor=north] at (33,-1) {dicoba berikutnya};
+    \node[anchor=north,font=\small\bfseries] at (27,-8)
+      {(b) Pemilihan berikutnya};
   \end{scope}
 
   % legenda
   \node[baik] at (14,-22) {};
-  \node[anchor=west] at (16,-22) {\textit{trial} dengan $y < y^{*}$};
+  \node[anchor=west] at (16,-22) {percobaan berhasil baik};
   \node[lain] at (62,-22) {};
-  \node[anchor=west] at (64,-22) {\textit{trial} lain};
+  \node[anchor=west] at (64,-22) {percobaan lainnya};
 \end{tikzpicture}

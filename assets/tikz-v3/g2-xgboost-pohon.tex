@@ -6,6 +6,7 @@
 % pemecahan (pers. 7). Simbol umum, tanpa angka contoh.
 % Caption Bab II: "... \cite{chen2016}".
 % Dicocokkan dengan Gambar 2 chen2016 (kartu E5, v3.11); gambar ini adaptasi.
+% v3 (25 Des 2026): label ditulis dengan kata, simbol hanya pendamping.
 % v2 (9 Des 2026): rumus lengkap diganti label pendek yang merujuk persamaan;
 % dua baris kalimat di bawah dipindah ke narasi.
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
@@ -17,25 +18,27 @@
     panah/.style={-{Stealth[length=2mm]}}]
 
   % ================= langkah 1: gradien per baris =================
-  \node[kotak,text width=32mm,minimum height=16mm,anchor=west] (grad) at (0,34)
-    {\textbf{(1) Gradien}\\[2pt] $g_i$, $q_i$ setiap baris $i$};
+  \node[kotak,text width=34mm,minimum height=18mm,anchor=west] (grad) at (0,34)
+    {\textbf{(1) Hitung kesalahan}\\[2pt] setiap baris data\\($g_i$ dan $q_i$)};
 
   % ================= langkah 2: pohon =================
-  \node[font=\small\bfseries,anchor=south] at (90,44) {(2) Pemecahan simpul};
-  \node[simpul] (akar) at (90,34) {baris $I$:\ \ $x_a < b$\,?};
+  \node[font=\footnotesize\bfseries,anchor=south] at (90,41)
+    {(2) Coba satu pertanyaan pemisah};
+  \node[simpul] (akar) at (90,34) {apakah fitur $x_a < b$\,?};
   \node[daun,anchor=north] (kiri) at (66,18)
-    {daun kiri $I_L$\\[2pt] $G_L$, $Q_L \rightarrow w_L^{*}$\\[2pt]
+    {\textbf{daun kiri}\\[2pt] nilai prediksi $w_L^{*}$\\
      (Pers.~\eqref{eq:xgbbobot})};
   \node[daun,anchor=north] (kanan) at (114,18)
-    {daun kanan $I_R$\\[2pt] $G_R$, $Q_R \rightarrow w_R^{*}$};
-  \draw[panah] (akar.south) -- node[anchor=east] {ya} (kiri.north);
-  \draw[panah] (akar.south) -- node[anchor=west] {tidak} (kanan.north);
+    {\textbf{daun kanan}\\[2pt] nilai prediksi $w_R^{*}$\\
+     (Pers.~\eqref{eq:xgbbobot})};
+  \draw[panah] (akar.south) -- node[anchor=east,xshift=-1mm] {ya} (kiri.north);
+  \draw[panah] (akar.south) -- node[anchor=west,xshift=1mm] {tidak} (kanan.north);
   \draw[panah] (grad.east) -- (akar.west);
 
   % ================= langkah 3: skor pemecahan =================
-  \node[kotak,text width=60mm,minimum height=13mm,anchor=north] (gain) at (90,-8)
-    {\textbf{(3) Skor pemecahan}\\[2pt]
-     Gain (Pers.~\eqref{eq:xgbgain})};
+  \node[kotak,text width=76mm,minimum height=13mm,anchor=north] (gain) at (90,-9)
+    {\textbf{(3) Hitung Gain} (Pers.~\eqref{eq:xgbgain})\\[2pt]
+     pertanyaan dengan Gain terbesar dipilih};
   \draw[panah] (kiri.south) -- (kiri.south |- gain.north);
   \draw[panah] (kanan.south) -- (kanan.south |- gain.north);
 \end{tikzpicture}

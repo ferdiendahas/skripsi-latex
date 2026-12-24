@@ -2,7 +2,7 @@
 
 Dibuat otomatis oleh `scripts/daftar_referensi.py`. Jangan diedit tangan, karena akan ditimpa.
 
-Jumlah referensi: 57. Nomor mengikuti Daftar Pustaka.
+Jumlah referensi: 46. Nomor mengikuti Daftar Pustaka.
 
 Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini supaya salinannya dinomori.
 
@@ -15,7 +15,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Berkas:** belum ada (taruh di `referensi/_sumber/nakamoto2008.pdf`)
 - **Dipakai untuk:**
   - (BAB1) Bitcoin merupakan mata uang elektronik yang memungkinkan pembayaran dikirim langsung dari satu pihak ke pihak lain tanpa melalui lembaga keuangan [*].
-  - (BAB2) Transaksi dicatat berurutan dalam rantai blok yang diamankan dengan proof-of-work, dan rantai terpanjang menjadi bukti urutan transaksi [*].
+  - (BAB2) Transaksi dicatat berurutan dalam rantai blok yang diamankan dengan proof-of-work, yaitu perhitungan komputer yang harus diselesaikan sebelum blok baru ditambahkan, dan rantai terpanjang menjadi bukti urutan transaksi [*].
 
 ## [2] baur2021
 
@@ -25,7 +25,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** D5 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/baur2021.pdf`)
 - **Dipakai untuk:**
-  - (BAB1) Pada data harian sejak tahun 2014, volatilitasnya hampir 10 kali lebih tinggi daripada volatilitas kurs mata uang utama [*].
+  - (BAB1) Pada data harian sejak tahun 2014, volatilitasnya, yaitu ukuran naik turunnya harga, hampir 10 kali lebih tinggi daripada volatilitas kurs mata uang utama [*].
 
 ## [3] mokni2024
 
@@ -35,7 +35,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** D3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/mokni2024.pdf`)
 - **Dipakai untuk:**
-  - (BAB1) Selain itu, return kripto berekor tebal, sehingga kenaikan atau penurunan harga yang besar lebih sering terjadi daripada perkiraan distribusi normal [*].
+  - (BAB1) Selain itu, perubahan harga (return) kripto berekor tebal, artinya kenaikan atau penurunan harga yang besar lebih sering terjadi daripada perkiraan distribusi normal [*].
   - (BAB2) Tingkat efisiensi itu juga berubah dari waktu ke waktu, antara lain karena pengaruh likuiditas dan tekanan keuangan [*].
 
 ## [4] muller1997
@@ -57,7 +57,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** C7 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/silber1984.pdf`)
 - **Dipakai untuk:**
-  - (BAB1) Salah satunya merupakan scalper, yang pada pasar futures memegang posisinya hanya dalam hitungan menit [*].
+  - (BAB1) Salah satunya merupakan scalper, yang pada pasar kontrak berjangka (futures) memegang posisinya hanya dalam hitungan menit [*].
   - (BAB2) Salah satu pelaku pasar jangka sangat pendek merupakan scalper, yang pada pasar futures memegang posisinya rata-rata kurang dari 2 menit [*].
   - (BAB3) Sesuai Subbab tersebut, pengguna yang disasar merupakan trader jangka pendek [*], sehingga horizon prediksi dibatasi antara 1 dan 60 menit.
 
@@ -108,7 +108,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB1) Pada data harian, model naive bahkan lebih akurat daripada XGBoost [*].
   - (BAB2) Penelitian Puoti dkk.\ [*] memprediksi harga harian lima mata uang kripto dengan berbagai model statistik, machine learning, dan deep learning.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
   - (BAB2) Naive forecast memiliki beberapa varian, misalnya naive musiman (seasonal naive) dan naive dengan drift [*].
   - (BAB2) Pada data harga kripto harian, model naive dilaporkan sulit dikalahkan oleh model machine learning maupun deep learning [*].
   - (BAB2) table[H] Checklist Posisi Penelitian terhadap Penelitian Terdahulu 1 4pt=50=50 tabular|>p0.04 |>p0.19 |>p0.31 |>p0.31| No & Penelitian & Sudah dilakukan & Belum dilakukan \\ 1 & Rodrigues dan Machado [*] & Prediksi harga kripto per menit, XGBoost dan LightGBM, horizon pendek & Optimasi model boosting, pembanding naive, normalisasi sesudah data dibagi \\ 2 & Araichi dan Saket [*] & Prediksi harga Bitcoin dengan XGBoost yang dioptimasi, pembanding random walk & Data per menit, optimasi dengan TPE \\ 3 & Liu dkk.\ [*] & XGBoost untuk banyak kripto dengan pemilihan hyperparameter & Data per menit, target harga, pembanding naive \\ 4 & Puoti dkk.\ [*] & Pembanding naive untuk harga kripto & Data per menit, optimasi hyperparameter \\ 5 & Akyildirim dkk.\ [*] & Data Bitcoin per menit dengan XGBoost & Target nilai harga, pasar spot, pembanding naive harga \\ tabular table Berdasarkan Tabel tersebut, belum ditemukan penelitian yang sekaligus memenuhi empat hal berikut.
@@ -136,7 +136,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** E5 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/chen2016.pdf`)
 - **Dipakai untuk:**
-  - (BAB1) Salah satu model yang dapat dipakai untuk tugas ini merupakan XGBoost, yaitu model boosting berbasis pohon keputusan yang memakai regularisasi, shrinkage, dan column subsampling untuk mencegah overfitting [*].
+  - (BAB1) XGBoost juga memiliki beberapa cara untuk mencegah overfitting, yaitu keadaan ketika model terlalu mengikuti data latih sehingga buruk pada data baru [*].
   - (BAB2) XGBoost merupakan implementasi gradient boosting yang menambahkan penalti pada fungsi objektifnya agar pohon tidak terlalu rumit [*].
   - (BAB2) Selain itu, XGBoost memakai shrinkage dan column subsampling [*].
   - (BAB2) keterangan Untuk memilih pemecahan, XGBoost menghitung penurunan loss bila satu simpul dipecah menjadi daun kiri dan daun kanan [*], equation Gain = 12[ G_L^2Q_L + + G_R^2Q_R + - (G_L + G_R)^2Q_L + Q_R + ] - .
@@ -165,7 +165,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB1) Model ini sudah pernah diterapkan pada data Bitcoin 5 menit [*] dan memberi hasil terbaik ketika menggabungkan prediksi Bitcoin harian [*].
   - (BAB2) Penelitian Wei dkk.\ [*] memakai XGBoost dan LightGBM untuk menggabungkan prediksi dari banyak model linear pada data Bitcoin harian.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
 
 ## [14] bentejac2021
 
@@ -186,7 +186,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** F2 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/bergstra2011.pdf`)
 - **Dipakai untuk:**
-  - (BAB1) TPE memakai hasil trial sebelumnya untuk memilih konfigurasi berikutnya yang lebih mungkin menghasilkan kesalahan kecil [*], dan ditemukan kuat pada model gradient boosting [*].
+  - (BAB1) TPE memakai hasil percobaan (trial) sebelumnya untuk memilih pengaturan berikutnya yang lebih mungkin menghasilkan kesalahan kecil [*], dan ditemukan kuat pada model gradient boosting [*].
   - (BAB2) Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu metode yang memakai hasil trial sebelumnya untuk memilih trial berikutnya [*].
   - (BAB2) keterangan Konfigurasi berikutnya dipilih dari kandidat yang rasionya paling kecil [*], equation _berikutnya = _\; g()() .
   - (BAB2) figure[H] [0.8]assets/tikz-v3/g2-tpe [Cara Kerja Tree-structured Parzen Estimator]Cara Kerja Tree-structured Parzen Estimator [*] figure Gambar tersebut bagian (a) menunjukkan riwayat trial.
@@ -199,7 +199,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** tidak ada
 - **Berkas:** belum ada (taruh di `referensi/_sumber/motz2022.pdf`)
 - **Dipakai untuk:**
-  - (BAB1) TPE memakai hasil trial sebelumnya untuk memilih konfigurasi berikutnya yang lebih mungkin menghasilkan kesalahan kecil [*], dan ditemukan kuat pada model gradient boosting [*].
+  - (BAB1) TPE memakai hasil percobaan (trial) sebelumnya untuk memilih pengaturan berikutnya yang lebih mungkin menghasilkan kesalahan kecil [*], dan ditemukan kuat pada model gradient boosting [*].
   - (BAB2) Pada perbandingan metode optimasi untuk model yang mencakup XGBoost dan LightGBM, TPE ditemukan kuat pada kumpulan data kecil dan pada model gradient boosting, sedangkan pengaturan default memberi hasil paling jauh dari hasil terbaik [*].
 
 ## [17] rodrigues2025
@@ -212,7 +212,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB1) Penelitian [*] memprediksi harga sepuluh mata uang kripto dengan data per menit dan horizon 60 menit.
   - (BAB2) Penelitian Rodrigues dan Machado [*] membandingkan beberapa model machine learning untuk memprediksi harga sepuluh mata uang kripto dengan data per menit.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
   - (BAB2) table[H] Checklist Posisi Penelitian terhadap Penelitian Terdahulu 1 4pt=50=50 tabular|>p0.04 |>p0.19 |>p0.31 |>p0.31| No & Penelitian & Sudah dilakukan & Belum dilakukan \\ 1 & Rodrigues dan Machado [*] & Prediksi harga kripto per menit, XGBoost dan LightGBM, horizon pendek & Optimasi model boosting, pembanding naive, normalisasi sesudah data dibagi \\ 2 & Araichi dan Saket [*] & Prediksi harga Bitcoin dengan XGBoost yang dioptimasi, pembanding random walk & Data per menit, optimasi dengan TPE \\ 3 & Liu dkk.\ [*] & XGBoost untuk banyak kripto dengan pemilihan hyperparameter & Data per menit, target harga, pembanding naive \\ 4 & Puoti dkk.\ [*] & Pembanding naive untuk harga kripto & Data per menit, optimasi hyperparameter \\ 5 & Akyildirim dkk.\ [*] & Data Bitcoin per menit dengan XGBoost & Target nilai harga, pasar spot, pembanding naive harga \\ tabular table Berdasarkan Tabel tersebut, belum ditemukan penelitian yang sekaligus memenuhi empat hal berikut.
 
 ## [18] araichi2026
@@ -225,7 +225,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB1) Sementara itu, penelitian [*] memprediksi harga Bitcoin satu hari ke depan dengan XGBoost yang dioptimasi dengan Random Search.
   - (BAB2) Penelitian Araichi dan Saket [*] memprediksi harga penutupan Bitcoin satu hari ke depan dengan data harian dari Januari 2015 sampai Mei 2024.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
   - (BAB2) table[H] Checklist Posisi Penelitian terhadap Penelitian Terdahulu 1 4pt=50=50 tabular|>p0.04 |>p0.19 |>p0.31 |>p0.31| No & Penelitian & Sudah dilakukan & Belum dilakukan \\ 1 & Rodrigues dan Machado [*] & Prediksi harga kripto per menit, XGBoost dan LightGBM, horizon pendek & Optimasi model boosting, pembanding naive, normalisasi sesudah data dibagi \\ 2 & Araichi dan Saket [*] & Prediksi harga Bitcoin dengan XGBoost yang dioptimasi, pembanding random walk & Data per menit, optimasi dengan TPE \\ 3 & Liu dkk.\ [*] & XGBoost untuk banyak kripto dengan pemilihan hyperparameter & Data per menit, target harga, pembanding naive \\ 4 & Puoti dkk.\ [*] & Pembanding naive untuk harga kripto & Data per menit, optimasi hyperparameter \\ 5 & Akyildirim dkk.\ [*] & Data Bitcoin per menit dengan XGBoost & Target nilai harga, pasar spot, pembanding naive harga \\ tabular table Berdasarkan Tabel tersebut, belum ditemukan penelitian yang sekaligus memenuhi empat hal berikut.
 
 ## [19] liu2023ribaf
@@ -238,7 +238,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB1) Adapun penelitian [*] menemukan XGBoost lebih akurat daripada regresi linear untuk return harian 3.703 mata uang kripto, tetapi tidak memakai pembanding naive.
   - (BAB2) Penelitian Liu dkk.\ [*] memprediksi return harian 3.703 mata uang kripto dari April 2013 sampai November 2021.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
   - (BAB2) table[H] Checklist Posisi Penelitian terhadap Penelitian Terdahulu 1 4pt=50=50 tabular|>p0.04 |>p0.19 |>p0.31 |>p0.31| No & Penelitian & Sudah dilakukan & Belum dilakukan \\ 1 & Rodrigues dan Machado [*] & Prediksi harga kripto per menit, XGBoost dan LightGBM, horizon pendek & Optimasi model boosting, pembanding naive, normalisasi sesudah data dibagi \\ 2 & Araichi dan Saket [*] & Prediksi harga Bitcoin dengan XGBoost yang dioptimasi, pembanding random walk & Data per menit, optimasi dengan TPE \\ 3 & Liu dkk.\ [*] & XGBoost untuk banyak kripto dengan pemilihan hyperparameter & Data per menit, target harga, pembanding naive \\ 4 & Puoti dkk.\ [*] & Pembanding naive untuk harga kripto & Data per menit, optimasi hyperparameter \\ 5 & Akyildirim dkk.\ [*] & Data Bitcoin per menit dengan XGBoost & Target nilai harga, pasar spot, pembanding naive harga \\ tabular table Berdasarkan Tabel tersebut, belum ditemukan penelitian yang sekaligus memenuhi empat hal berikut.
 
 ## [20] bouteska2024
@@ -250,7 +250,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Berkas:** belum ada (taruh di `referensi/_sumber/bouteska2024.pdf`)
 - **Dipakai untuk:**
   - (BAB2) Penelitian Bouteska dkk.\ [*] membandingkan LightGBM, AdaBoost, dan beberapa model deep learning untuk return harian empat mata uang kripto.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
 
 ## [21] akyildirim2023
 
@@ -261,7 +261,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Berkas:** belum ada (taruh di `referensi/_sumber/akyildirim2023.pdf`)
 - **Dipakai untuk:**
   - (BAB2) Penelitian Akyildirim dkk.\ [*] memakai data futures Bitcoin dengan time frame 5 sampai 60 menit.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
   - (BAB2) table[H] Checklist Posisi Penelitian terhadap Penelitian Terdahulu 1 4pt=50=50 tabular|>p0.04 |>p0.19 |>p0.31 |>p0.31| No & Penelitian & Sudah dilakukan & Belum dilakukan \\ 1 & Rodrigues dan Machado [*] & Prediksi harga kripto per menit, XGBoost dan LightGBM, horizon pendek & Optimasi model boosting, pembanding naive, normalisasi sesudah data dibagi \\ 2 & Araichi dan Saket [*] & Prediksi harga Bitcoin dengan XGBoost yang dioptimasi, pembanding random walk & Data per menit, optimasi dengan TPE \\ 3 & Liu dkk.\ [*] & XGBoost untuk banyak kripto dengan pemilihan hyperparameter & Data per menit, target harga, pembanding naive \\ 4 & Puoti dkk.\ [*] & Pembanding naive untuk harga kripto & Data per menit, optimasi hyperparameter \\ 5 & Akyildirim dkk.\ [*] & Data Bitcoin per menit dengan XGBoost & Target nilai harga, pasar spot, pembanding naive harga \\ tabular table Berdasarkan Tabel tersebut, belum ditemukan penelitian yang sekaligus memenuhi empat hal berikut.
 
 ## [22] oprea2026
@@ -273,7 +273,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Berkas:** belum ada (taruh di `referensi/_sumber/oprea2026.pdf`)
 - **Dipakai untuk:**
   - (BAB2) Penelitian Oprea dan B\^ara [*] memprediksi harga Bitcoin harian dengan model yang menyesuaikan diri terhadap kondisi pasar, lalu menggabungkan hasilnya dengan XGBoost.
-  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost, dengan model boosting lain sebagai pembanding & Tree-structured Parzen Estimator (TPE), dengan metode lain sebagai pembanding & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
+  - (BAB2) table[H] Ringkasan Penelitian Terdahulu 1 3pt=50=50 tabular|>p0.04 |>p0.16 |>p0.15 |>p0.08 |>p0.16 |>p0.13 |>p0.14| No & Peneliti & Data & Target & Model & Tuning & Pembanding naive \\ 1 & Rodrigues dan Machado (2025) [*] & Per menit, 30 hari, 10 kripto & Harga & GRU, LSTM, XGBoost, LightGBM, dan lainnya & Default untuk boosting & Tidak \\ 2 & Araichi dan Saket (2026) [*] & Harian, Bitcoin & Harga & XGBoost, Random Forest, LSTM & Random Search & Ya (random walk) \\ 3 & Liu dkk. (2023) [*] & Harian, 3.703 kripto & Return & XGBoost, regresi linear & Validasi silang & Tidak \\ 4 & Puoti dkk. (2024) [*] & Harian, 5 kripto & Harga & XGBoost, Random Forest, LSTM, dan lainnya & Tidak disebut & Ya (naive musiman) \\ 5 & Wei dkk. (2023) [*] & Harian, Bitcoin & Return & XGBoost, LightGBM (penggabung) & Tidak dicatat & Tidak \\ 6 & Bouteska dkk. (2024) [*] & Harian, 4 kripto & Return & LightGBM, AdaBoost & Grid Search & Tidak (dihitung pada return) \\ 7 & Akyildirim dkk. (2023) [*] & 5--60 menit, futures & Arah & XGBoost dan lainnya & Tidak dicatat & Tidak \\ 8 & Oprea dan B\^ara (2026) [*] & Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat & Tidak \\ -- & Penelitian ini & Per menit (candle 1 dan 5 menit), BTC/IDR & Harga & XGBoost & Tree-structured Parzen Estimator (TPE) & Ya (naive forecast) \\ tabular table Berdasarkan Tabel tersebut, sebagian besar penelitian terdahulu memakai data harian.
 
 ## [23] do2026
 
@@ -293,7 +293,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** H3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/indodaxapi.pdf`)
 - **Dipakai untuk:**
-  - (BAB2) API tersebut dapat dipakai tanpa kunci akses, membatasi permintaan sampai 180 kali per menit, dan mengembalikan data dalam bentuk JavaScript Object Notation (JSON) [*].
+  - (BAB2) API tersebut dapat dipakai tanpa kunci akses, membatasi permintaan sampai 180 kali per menit, dan mengembalikan data dalam bentuk JavaScript Object Notation (JSON), yaitu format teks untuk bertukar data antarprogram [*].
   - (BAB2) figure[H] assets/tikz-v3/g2-data-indodax [Struktur Data Candle dari API Publik Indodax]Struktur Data Candle dari API Publik Indodax [*] figure Gambar tersebut terdiri atas tiga bagian.
   - (BAB3) Data harganya diambil dari Application Programming Interface (API) publik Indodax, yang menyediakan candle 1 menit tanpa API key [*].
   - (BAB3) Harga BTC/IDR dari API Indodax bergerak dalam kelipatan Rp1.000 [*], sehingga harga yang tidak berubah menghasilkan return tepat nol.
@@ -317,7 +317,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Berkas:** belum ada (taruh di `referensi/_sumber/hastie2009.pdf`)
 - **Dipakai untuk:**
   - (BAB2) Pilihan tersebut diambil karena prediksi pohon regresi pada setiap daerah merupakan rata-rata target data latih di daerah tersebut [*].
-  - (BAB3) Model seperti itu memecah data berdasarkan urutan nilai fitur, bukan berdasarkan besarnya, sehingga tidak terpengaruh oleh transformasi monoton pada fitur [*].
+  - (BAB3) Model seperti itu memecah data berdasarkan urutan nilai fitur, bukan berdasarkan besarnya, sehingga tidak terpengaruh oleh perubahan skala yang tidak mengubah urutan nilainya [*].
 
 ## [27] tsay2002
 
@@ -347,7 +347,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** E1 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/friedman2001.pdf`)
 - **Dipakai untuk:**
-  - (BAB2) Gradient Boosting Gradient boosting merupakan metode yang membangun model secara bertahap [*].
+  - (BAB2) Gradient boosting merupakan metode yang membangun model secara bertahap [*].
   - (BAB2) keterangan Nilai $$ dan jumlah pohon $M$ berfungsi untuk mencegah model terlalu menyesuaikan diri dengan data latih [*].
   - (BAB2) figure[H] assets/tikz-v3/g2-gradient-boosting [Skema Gradient Boosting]Skema Gradient Boosting [*] figure Berdasarkan Gambar tersebut, proses dimulai dari model awal $F_0(x)$.
 
@@ -398,27 +398,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) Pada XGBoost, learning rate termasuk hyperparameter yang paling berpengaruh bila diatur [*].
 
-## [34] ke2017
-
-- **Judul:** LightGBM: A Highly Efficient Gradient Boosting Decision Tree
-- **Penulis:** Ke, Guolin and Meng, Qi and Finley, Thomas and Wang, Taifeng and Chen, Wei and Ma, Weidong and Ye, Qiwei and Liu, Tie-Yan
-- **Terbit:** Advances in Neural Information Processing Systems 2017
-- **Kartu:** E4 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/ke2017.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) LightGBM merupakan implementasi gradient boosting yang dirancang agar pelatihan lebih cepat [*].
-
-## [35] lightgbmfeatures
-
-- **Judul:** Features
-- **Penulis:** Microsoft Corporation
-- **Terbit:**  2026
-- **Kartu:** E6 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/lightgbmfeatures.pdf`)
-- **Dipakai untuk:**
-  - (BAB2) Cara ini dapat menyebabkan overfitting pada data kecil, sehingga kedalaman pohon perlu dibatasi [*].
-
-## [36] bergstra2012
+## [34] bergstra2012
 
 - **Judul:** Random Search for Hyper-Parameter Optimization
 - **Penulis:** Bergstra, James and Bengio, Yoshua
@@ -428,7 +408,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) Random Search mencoba kombinasi yang diambil secara acak dari ruang pencarian [*].
 
-## [37] bergstra2013
+## [35] bergstra2013
 
 - **Judul:** Making a Science of Model Search: Hyperparameter Optimization in Hundreds of Dimensions for Vision Architectures
 - **Penulis:** Bergstra, James and Yamins, Daniel and Cox, David D.
@@ -438,7 +418,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) TPE ditemukan lebih efisien daripada Random Search pada ruang pencarian yang besar [*].
 
-## [38] optunadocs
+## [36] optunadocs
 
 - **Judul:** optuna.samplers
 - **Penulis:** Optuna Developers
@@ -448,7 +428,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) Pencarian diawali 10 trial acak sebelum TPE mulai memilih trial berikutnya [*].
 
-## [39] cerqueira2020
+## [37] cerqueira2020
 
 - **Judul:** Evaluating time series forecasting models: an empirical study on performance estimation methods
 - **Penulis:** Cerqueira, Vitor and Torgo, Luis and Mozeti\vc, Igor
@@ -459,7 +439,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) Validasi silang biasa mengacak data, sehingga urutan waktunya rusak [*].
   - (BAB2) figure[H] assets/tikz-v3/g2-validasi-asal [Evaluasi dengan Satu dan Beberapa Titik Asal]Evaluasi dengan Satu dan Beberapa Titik Asal [*] figure Pada Gambar tersebut, evaluasi dengan satu titik asal hanya menghasilkan satu periode uji.
 
-## [40] tashman2000
+## [38] tashman2000
 
 - **Judul:** Out-of-sample tests of forecasting accuracy: an analysis and review
 - **Penulis:** Tashman, Leonard J.
@@ -471,7 +451,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) Evaluasi yang hanya memakai satu periode uji rentan terhadap kejadian unik pada periode tersebut, dan urutan akurasi antarmetode dapat berubah ketika periode ujinya diganti [*].
   - (BAB3) Karena hanya satu periode, hasilnya dapat dipengaruhi kondisi pasar pada periode tersebut [*].
 
-## [41] lopezdeprado2018
+## [39] lopezdeprado2018
 
 - **Judul:** Advances in Financial Machine Learning
 - **Penulis:** Lopez de Prado, Marcos
@@ -481,10 +461,10 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) Kebocoran dapat membuat model terlihat mampu memprediksi, padahal fiturnya sebenarnya tidak berguna [*].
   - (BAB2) Baris seperti itu perlu dibuang sebelum pelatihan, dan tindakan tersebut disebut purging [*].
-  - (BAB2) figure[H] assets/tikz-v3/g2-purging [Purging pada Data Latih]Purging pada Data Latih [*] figure Pada Gambar tersebut, setiap garis menunjukkan rentang label satu baris latih, yaitu dari waktu fitur $t$ sampai waktu target $t+h$.
+  - (BAB2) figure[H] [0.9]assets/tikz-v3/g2-purging [Purging pada Data Latih]Purging pada Data Latih [*] figure Pada Gambar tersebut, setiap garis menunjukkan rentang label satu baris latih, yaitu dari waktu fitur $t$ sampai waktu target $t+h$.
   - (BAB2) Embargo hanya diperlukan untuk data latih yang berada sesudah data uji [*].
 
-## [42] willmott2005
+## [40] willmott2005
 
 - **Judul:** Advantages of the mean absolute error (MAE) over the root mean square error (RMSE) in assessing average model performance
 - **Penulis:** Willmott, Cort J. and Matsuura, Kenji
@@ -495,7 +475,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) keterangan Satuan MAE sama dengan satuan variabel yang diukur [*], sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan.
   - (BAB2) Nilai RMSE selalu lebih besar atau sama dengan MAE [*].
 
-## [43] hodson2022
+## [41] hodson2022
 
 - **Judul:** Root-mean-square error (RMSE) or mean absolute error (MAE): when to use them or not
 - **Penulis:** Hodson, Timothy O.
@@ -503,9 +483,9 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** I2 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/hodson2022.pdf`)
 - **Dipakai untuk:**
-  - (BAB2) MAE juga lebih robust terhadap pencilan dibandingkan ukuran yang berbasis kuadrat [*].
+  - (BAB2) MAE juga lebih tahan (robust) terhadap pencilan, yaitu nilai yang jauh berbeda dari nilai lainnya, dibandingkan ukuran yang berbasis kuadrat [*].
 
-## [44] gneiting2011
+## [42] gneiting2011
 
 - **Judul:** Making and Evaluating Point Forecasts
 - **Penulis:** Gneiting, Tilmann
@@ -516,7 +496,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) Prediksi yang meminimalkan loss absolut merupakan median, sedangkan prediksi yang meminimalkan loss kuadrat merupakan rata-rata [*].
   - (BAB2) Ukuran galat juga sebaiknya ditetapkan sejak awal serta selaras dengan tugas prediksinya [*].
 
-## [45] chai2014
+## [43] chai2014
 
 - **Judul:** Root mean square error (RMSE) or mean absolute error (MAE)? - Arguments against avoiding RMSE in the literature
 - **Penulis:** Chai, T. and Draxler, R. R.
@@ -527,7 +507,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
   - (BAB2) keterangan Karena galat dikuadratkan lebih dahulu, RMSE memberi bobot yang lebih besar pada galat berukuran besar dan lebih sensitif terhadap pencilan [*].
   - (BAB2) Kedua metrik sebaiknya dipakai bersama, karena satu metrik saja belum cukup menggambarkan sebaran galat [*].
 
-## [46] kim2016
+## [44] kim2016
 
 - **Judul:** A new metric of absolute percentage error for intermittent demand forecasts
 - **Penulis:** Kim, Sungil and Kim, Heeyoung
@@ -537,7 +517,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB2) keterangan MAPE bebas skala dan mudah ditafsirkan [*].
 
-## [47] working1960
+## [45] working1960
 
 - **Judul:** Note on the Correlation of First Differences of Averages in a Random Chain
 - **Penulis:** Working, Holbrook
@@ -547,87 +527,7 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Dipakai untuk:**
   - (BAB3) Harga typical, yaitu rata-rata harga tertinggi, terendah, dan penutupan, tidak dipakai, karena harga yang dirata-ratakan dapat memunculkan autokorelasi semu pada selisihnya [*].
 
-## [48] prokhorenkova2018
-
-- **Judul:** CatBoost: unbiased boosting with categorical features
-- **Penulis:** Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr and Dorogush, Anna Veronika and Gulin, Andrey
-- **Terbit:** Advances in Neural Information Processing Systems 2018
-- **Kartu:** E3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/prokhorenkova2018.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost, LightGBM, CatBoost [*], dan AdaBoost.R2 [*].
-
-## [49] drucker1997
-
-- **Judul:** Improving Regressors using Boosting Techniques
-- **Penulis:** Drucker, Harris
-- **Terbit:** Proceedings of the Fourteenth International Conference on Machine Learning (ICML 1997) 1997
-- **Kartu:** E9 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/drucker1997.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost, LightGBM, CatBoost [*], dan AdaBoost.R2 [*].
-
-## [50] hansen2001
-
-- **Judul:** Completely Derandomized Self-Adaptation in Evolution Strategies
-- **Penulis:** Hansen, Nikolaus and Ostermeier, Andreas
-- **Terbit:** Evolutionary Computation 2001
-- **Kartu:** F4 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/hansen2001.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
-
-## [51] deb2002
-
-- **Judul:** A fast and elitist multiobjective genetic algorithm: NSGA-II
-- **Penulis:** Deb, K. and Pratap, A. and Agarwal, S. and Meyarivan, T.
-- **Terbit:** IEEE Transactions on Evolutionary Computation 2002
-- **Kartu:** F5 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
-- **Berkas:** belum ada (taruh di `referensi/_sumber/deb2002.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
-
-## [52] snoek2012
-
-- **Judul:** Practical Bayesian Optimization of Machine Learning Algorithms
-- **Penulis:** Snoek, Jasper and Larochelle, Hugo and Adams, Ryan P.
-- **Terbit:** Advances in Neural Information Processing Systems 2012
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/snoek2012.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
-
-## [53] kennedy1995
-
-- **Judul:** Particle Swarm Optimization
-- **Penulis:** Kennedy, James and Eberhart, Russell
-- **Terbit:** Proceedings of ICNN'95 - International Conference on Neural Networks 1995
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/kennedy1995.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Tujuh metode optimasi yang dibandingkan merupakan TPE, Grid Search, Random Search, Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [*], algoritme genetika NSGA-II [*], Gaussian Process [*], dan Particle Swarm Optimization [*].
-
-## [54] skopt2024
-
-- **Judul:** holgern/scikit-optimize (versi v0.10.2)
-- **Penulis:** Head, Tim and Kumar, Manoj and Nahrstaedt, Holger and Louppe, Gilles and Shcherbatyi, Iaroslav
-- **Terbit:**  2024
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/skopt2024.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Gaussian Process dijalankan dengan scikit-optimize [*], Particle Swarm Optimization dengan Nevergrad [*], dan metode lainnya dengan Optuna [*].
-
-## [55] nevergrad2018
-
-- **Judul:** Nevergrad - A Gradient-Free Optimization Platform
-- **Penulis:** Rapin, J. and Teytaud, O.
-- **Terbit:**  2018
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/nevergrad2018.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) Gaussian Process dijalankan dengan scikit-optimize [*], Particle Swarm Optimization dengan Nevergrad [*], dan metode lainnya dengan Optuna [*].
-
-## [56] akiba2019
+## [46] akiba2019
 
 - **Judul:** Optuna: A Next-generation Hyperparameter Optimization Framework
 - **Penulis:** Akiba, Takuya and Sano, Shotaro and Yanase, Toshihiko and Ohta, Takeru and Koyama, Masanori
@@ -635,16 +535,5 @@ Simpan PDF paper di `referensi/_sumber/<key>.pdf`, lalu jalankan ulang skrip ini
 - **Kartu:** F3 di `context/arsip/kartu_paper_v3.6.md` (nomor halaman klaimnya ada di kartu)
 - **Berkas:** belum ada (taruh di `referensi/_sumber/akiba2019.pdf`)
 - **Dipakai untuk:**
-  - (BAB3) Gaussian Process dijalankan dengan scikit-optimize [*], Particle Swarm Optimization dengan Nevergrad [*], dan metode lainnya dengan Optuna [*].
   - (BAB3) TPE dijalankan dengan TPESampler dari Optuna [*].
-
-## [57] bergstra2015hyperopt
-
-- **Judul:** Hyperopt: A Python Library for Model Selection and Hyperparameter Optimization
-- **Penulis:** Bergstra, James and Komer, Brent and Eliasmith, Chris and Yamins, Dan and Cox, David D.
-- **Terbit:** Computational Science \& Discovery 2015
-- **Kartu:** tidak ada
-- **Berkas:** belum ada (taruh di `referensi/_sumber/bergstra2015hyperopt.pdf`)
-- **Dipakai untuk:**
-  - (BAB3) TPE dari Hyperopt [*] hanya dipakai untuk memeriksa hasil TPE, sehingga tidak ikut dipilih.
 

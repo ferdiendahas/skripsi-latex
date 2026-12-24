@@ -9,13 +9,13 @@
     panah/.style={-{Stealth[length=2mm]}}]
 
   % --- rantai: model awal, residual, dan pohon (jarak antar pusat 19mm) ---
-  \node[awal]  (f0) at (11,0)  {model awal\\$F_0(x)$};
-  \node[res]   (r0) at (31,0)  {residual\\$r^{(0)}$};
-  \node[kotak] (t1) at (51,0)  {pohon 1\\$f_1(x)$};
-  \node[res]   (r1) at (71,0)  {residual\\$r^{(1)}$};
-  \node[kotak] (t2) at (91,0)  {pohon 2\\$f_2(x)$};
+  \node[awal]  (f0) at (11,0)  {tebakan\\awal $F_0$};
+  \node[res]   (r0) at (31,0)  {sisa\\kesalahan};
+  \node[kotak] (t1) at (51,0)  {pohon 1\\$f_1$};
+  \node[res]   (r1) at (71,0)  {sisa\\kesalahan};
+  \node[kotak] (t2) at (91,0)  {pohon 2\\$f_2$};
   \node        (dd) at (107,0) {$\cdots$};
-  \node[kotak] (tm) at (123,0) {pohon $M$\\$f_M(x)$};
+  \node[kotak] (tm) at (123,0) {pohon $M$\\$f_M$};
 
   \draw[panah] (f0) -- (r0);
   \draw[panah] (r0) -- (t1);
@@ -33,7 +33,7 @@
   \draw[panah] (67,22) -- (67,30);
 
   \node[kotak,minimum width=112mm,minimum height=13mm] (fm) at (67,37)
-    {\textbf{model akhir}\\[1pt]
+    {\textbf{model akhir} = tebakan awal + jumlah koreksi semua pohon\\[1pt]
      $F_M(x) = F_0(x) + \sum_{m=1}^{M} \nu\,\rho_m\,f_m(x)$};
 
 \end{tikzpicture}

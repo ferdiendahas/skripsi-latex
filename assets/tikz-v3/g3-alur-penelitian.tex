@@ -2,10 +2,10 @@
 % Simbol mengikuti ISO 5807:1985 (Tabel simbol di Bab II): terminal, proses,
 % proses terdefinisi, keputusan, data, penyimpanan akses langsung, dokumen,
 % garis alir. Sumber: diolah penulis (gambar Bab III, tanpa
-% sitasi). Alur: penelitian pendahuluan -> eksperimen final 9 kombinasi ->
+% sitasi). v3 (25 Des 2026): penelitian pendahuluan dihapus, sembilan langkah.
+% Alur: eksperimen final 9 kombinasi ->
 % pemilihan kombinasi -> pembanding -> evaluasi (Bab I v5.2, brief sinkron
-% Bab II-III v1). Proses terdefinisi "Penelitian pendahuluan" dirinci di
-% Subbab 3.8; "Optimasi XGBoost dengan TPE" dirinci pada g3-alur-tpe.
+% Bab II-III v1). Proses terdefinisi "Optimasi XGBoost dengan TPE" dirinci pada g3-alur-tpe.
 % v2 (9 Des 2026): satu kolom tanpa penghubung A; sub-keterangan setiap
 % langkah dipindah ke narasi 3.2; huruf \small.
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\small,
@@ -36,15 +36,14 @@
   \node[data,below=4mm of lit]          (api)     {API publik Indodax};
   \node[proses,below=4mm of api]        (kumpul)  {2. Pengumpulan data};
   \node[simpan,below=4mm of kumpul]     (db)      {basis data SQLite};
-  \node[terdefinisi,below=4mm of db]    (pend)    {3. Penelitian pendahuluan};
-  \node[proses,below=4mm of pend]       (prap)    {4. Praproses data};
-  \node[proses,below=4mm of prap]       (fitur)   {5. Pembentukan fitur dan target};
-  \node[proses,below=4mm of fitur]      (bagi)    {6. Pembagian data};
-  \node[terdefinisi,below=4mm of bagi]  (opt)     {7. Optimasi XGBoost dengan TPE};
+  \node[proses,below=4mm of db]         (prap)    {3. Praproses data};
+  \node[proses,below=4mm of prap]       (fitur)   {4. Pembentukan fitur dan target};
+  \node[proses,below=4mm of fitur]      (bagi)    {5. Pembagian data};
+  \node[terdefinisi,below=4mm of bagi]  (opt)     {6. Optimasi XGBoost dengan TPE};
   \node[putusan,below=4mm of opt]       (cek)     {sembilan kombinasi\\sudah dijalankan?};
-  \node[proses,below=5mm of cek]        (pilih)   {8. Pemilihan kombinasi};
-  \node[proses,below=4mm of pilih]      (banding) {9. Pengujian pembanding};
-  \node[proses,below=4mm of banding]    (eval)    {10. Evaluasi pada data uji};
+  \node[proses,below=5mm of cek]        (pilih)   {7. Pemilihan kombinasi};
+  \node[proses,below=4mm of pilih]      (banding) {8. Prediksi pada data uji};
+  \node[proses,below=4mm of banding]    (eval)    {9. Evaluasi hasil prediksi};
   \node[draw,minimum width=56mm,minimum height=9mm,below=4mm of eval]
     (hasil) {};
   % bentuk dokumen: alas bergelombang
@@ -58,7 +57,7 @@
   \node[terminal,below=4mm of hasil] (selesai) {Selesai};
 
   % ======================= garis alir =======================
-  \foreach \a/\b in {mulai/lit,lit/api,api/kumpul,kumpul/db,db/pend,pend/prap,
+  \foreach \a/\b in {mulai/lit,lit/api,api/kumpul,kumpul/db,db/prap,
                      prap/fitur,fitur/bagi,bagi/opt,opt/cek,pilih/banding,
                      banding/eval,eval/hasil}{
     \draw[panah] (\a) -- (\b);

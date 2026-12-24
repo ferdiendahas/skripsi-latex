@@ -26,8 +26,8 @@ evaluasi, serta peralatan yang dipakai. Penelitian ini merupakan penelitian
 kuantitatif dengan strategi eksperimen. Model XGBoost dengan optimasi
 Tree-structured Parzen Estimator (TPE), selanjutnya disebut XGBoost dengan
 TPE, dijalankan pada beberapa kondisi, lalu
-hasilnya dibandingkan dengan \textit{naive forecast} dan model pembanding lain
-memakai angka galat. Datanya merupakan data primer berupa \textit{candle} yang
+akurasi prediksinya diukur dengan angka galat dan dinilai terhadap
+\textit{naive forecast}. Datanya merupakan data primer berupa \textit{candle} yang
 dikumpulkan secara otomatis dari API publik Indodax.
 
 \section{Deskripsi Studi Kasus dan Urgensinya}
@@ -46,7 +46,7 @@ dibatasi antara 1 dan 60 menit.
 
 Sebagai eksplorasi data awal, pada 100.000 \textit{candle} 1 menit dari
 9 Oktober sampai 17 Desember 2026, harga BTC/IDR rata-rata sekitar
-Rp1,23 miliar. Median besar perubahan harga dalam 5 menit merupakan Rp664.000
+Rp1,23 miliar. Median, atau nilai tengah, dari besar perubahan harga dalam 5 menit merupakan Rp664.000
 atau 0,055\%. Dalam 15 menit, mediannya menjadi sekitar Rp1,28 juta atau
 0,105\%, dan dalam 60 menit menjadi sekitar Rp2,85 juta atau 0,230\%. Pada
 10\% kejadian, perubahan harga dalam 60 menit melebihi 0,913\%. Dalam satu
@@ -59,11 +59,11 @@ mencapai 17,27\%, yaitu pada 4 Desember 2026.
 Angka tersebut menunjukkan bahwa harga BTC/IDR dapat berubah jutaan rupiah
 dalam waktu satu jam. Namun, perubahan harga dalam beberapa menit umumnya kecil,
 sehingga model prediksi belum tentu lebih baik daripada menganggap harga tidak
-berubah. Karena itu, setiap model pada penelitian ini dibandingkan dengan
+berubah. Karena itu, prediksi pada penelitian ini dinilai terhadap
 \textit{naive forecast} pada Persamaan~\eqref{eq:naive}.
 
 \section{Tahapan Penelitian}
-Tahapan penelitian ini terdiri atas sepuluh langkah. Alurnya ditunjukkan dalam
+Tahapan penelitian ini terdiri atas sembilan langkah. Alurnya ditunjukkan dalam
 bentuk diagram alir pada Gambar~\ref{fig:alur}.
 
 \begin{figure}[H]
@@ -77,30 +77,26 @@ Berdasarkan Gambar~\ref{fig:alur}, langkah pertama merupakan studi literatur
 untuk menemukan celah penelitian dan landasan metode
 (Bab~II). Langkah kedua merupakan pengumpulan
 \textit{candle} 1 menit dari API publik Indodax ke basis data SQLite
-(Subbab~\ref{sec:kumpul}). Langkah ketiga merupakan penelitian pendahuluan
-dengan data 10 Oktober sampai 9 November 2026 untuk memilih model dan metode
-optimasi yang menjadi fokus (Subbab~\ref{sec:pendahuluan}). Penelitian
-pendahuluan digambar sebagai proses terdefinisi karena langkahnya dirinci pada
-subbab tersendiri.
+(Subbab~\ref{sec:kumpul}).
 
-Langkah keempat merupakan praproses 100.000 \textit{candle} 1 menit dari
+Langkah ketiga merupakan praproses 100.000 \textit{candle} 1 menit dari
 9 Oktober sampai 17 Desember 2026, yaitu pembentukan \textit{candle} 5 menit, penetapan harga yang dipakai,
-dan penanganan data hilang (Subbab~\ref{sec:praproses}). Langkah kelima
+dan penanganan data hilang (Subbab~\ref{sec:praproses}). Langkah keempat
 merupakan pembentukan fitur dan target (Subbab~\ref{sec:fitur}). Langkah
-keenam merupakan pembagian data menjadi data latih dan data uji dengan
+kelima merupakan pembagian data menjadi data latih dan data uji dengan
 \textit{purging} (Subbab~\ref{sec:bagi}).
 
-Langkah ketujuh merupakan optimasi XGBoost dengan TPE pada satu kombinasi
-\textit{time frame} dan horizon prediksi. Langkah ini juga digambar sebagai
-proses terdefinisi, karena rinciannya ditunjukkan pada diagram alir tersendiri
-di Subbab~\ref{sec:model}. Langkah ketujuh diulang sampai kesembilan kombinasi
+Langkah keenam merupakan optimasi XGBoost dengan TPE pada satu kombinasi
+\textit{time frame} dan horizon prediksi. Langkah ini digambar sebagai proses
+terdefinisi, karena rinciannya ditunjukkan pada diagram alir tersendiri di
+Subbab~\ref{sec:model}. Langkah keenam diulang sampai kesembilan kombinasi
 selesai dijalankan, seperti ditandai simbol keputusan pada
-Gambar~\ref{fig:alur}. Langkah kedelapan merupakan pemilihan kombinasi
-berdasarkan MAE validasi terhadap \textit{naive forecast}. Langkah kesembilan
-merupakan pengujian model pembanding pada kombinasi terpilih
-(Subbab~\ref{sec:skenario}). Langkah kesepuluh merupakan evaluasi pada data uji
-dengan \textit{Mean Absolute Error} (MAE), \textit{Root Mean Squared Error}
-(RMSE), dan \textit{Mean Absolute Percentage Error} (MAPE)
+Gambar~\ref{fig:alur}. Langkah ketujuh merupakan pemilihan kombinasi
+berdasarkan MAE validasi terhadap \textit{naive forecast}. Langkah kedelapan
+merupakan prediksi harga pada data uji dengan kombinasi terpilih
+(Subbab~\ref{sec:skenario}). Langkah kesembilan merupakan evaluasi dengan
+\textit{Mean Absolute Error} (MAE), \textit{Root Mean Squared Error} (RMSE),
+dan \textit{Mean Absolute Percentage Error} (MAPE)
 (Subbab~\ref{sec:evaluasi}). Hasil evaluasi kemudian disusun menjadi laporan
 penelitian.
 
@@ -123,16 +119,20 @@ publik Indodax. Skema pengumpulannya ditunjukkan pada Gambar~\ref{fig:kumpul}.
   \caption{Skema Pengumpulan Data}
   \label{fig:kumpul}
 \end{figure}
-Berdasarkan Gambar~\ref{fig:kumpul}, program \textit{collector} mengambil
-dua jenis data dari API publik Indodax, yaitu ticker dan \textit{candle}
-1 menit. Keduanya disimpan di basis data SQLite. Data ticker hanya disimpan,
-sedangkan \textit{candle} 1 menit dipakai langsung sebagai dataset pertama dan
-diagregasi menjadi dataset \textit{candle} 5 menit.
+Berdasarkan Gambar~\ref{fig:kumpul}, program pengumpul data
+(\textit{collector}) mengambil dua jenis data dari API publik Indodax, yaitu
+harga sesaat (\textit{ticker}) dan \textit{candle} 1 menit. Keduanya disimpan
+di basis data SQLite, yaitu basis data yang tersimpan dalam satu berkas. Data
+\textit{ticker} hanya disimpan, sedangkan \textit{candle} 1 menit dipakai
+langsung sebagai dataset pertama dan digabungkan (agregasi) menjadi dataset
+\textit{candle} 5 menit.
 
-Program \textit{collector} ditulis dengan Python dan dijalankan oleh
-\textit{cron} setiap 1 menit pada sebuah \textit{virtual private server} (VPS)
-berzona waktu \textit{Coordinated Universal Time} (UTC). Setiap kali berjalan,
-program tersebut menyimpan data ke basis data SQLite.
+Program \textit{collector} ditulis dengan Python dan dijalankan setiap 1 menit
+oleh \textit{cron}, yaitu penjadwal otomatis pada sistem operasi. Program
+tersebut berjalan pada \textit{virtual private server} (VPS), yaitu komputer
+sewaan yang menyala terus-menerus dan diakses melalui internet. Zona waktunya
+merupakan \textit{Coordinated Universal Time} (UTC), yaitu tujuh jam lebih
+lambat daripada WIB.
 
 \textit{Candle} 1 menit diambil dari \textit{endpoint}
 \texttt{tradingview/history\_v2} dengan parameter \texttt{tf=1}, lalu disimpan
@@ -243,7 +243,7 @@ awal \textit{candle} tersebut. Bila ada menit yang kosong di dalam satu
 \textit{candle} 5 menit, \textit{candle} tersebut tetap dibentuk dari menit
 yang tersedia dan dicatat sebagai \textit{candle} parsial. Bila kelima
 menitnya kosong, \textit{candle} tersebut dianggap hilang. Jumlah
-\textit{candle} parsial dilaporkan bersama deskripsi data.
+\textit{candle} parsial sudah disebutkan pada Subbab~\ref{sec:kumpul}.
 
 \subsection{Harga yang Dipakai}
 \label{subsec:harga}
@@ -261,7 +261,9 @@ Harga penutupan dipilih karena merupakan harga transaksi yang benar-benar
 tercatat pada akhir \textit{candle}. Harga \textit{typical}, yaitu rata-rata
 harga tertinggi, terendah, dan penutupan, tidak dipakai, karena harga yang
 dirata-ratakan dapat memunculkan autokorelasi semu pada selisihnya
-\cite{working1960}. Autokorelasi semu tersebut dapat membuat model tampak
+\cite{working1960}. Autokorelasi merupakan hubungan antara satu perubahan harga
+dan perubahan sebelumnya. Hubungan tersebut disebut semu bila muncul hanya
+karena cara menghitung harganya. Autokorelasi semu tersebut dapat membuat model tampak
 lebih baik daripada \textit{naive forecast}.
 
 Harga penutupan juga memiliki kelemahan. Pada data 1 menit, harga penutupan
@@ -285,15 +287,16 @@ tidak diisi dengan nilai dugaan. Fitur maupun target yang perhitungannya
 melewati \textit{candle} kosong otomatis ikut terbuang pada tahap berikutnya.
 Cara ini dipilih supaya tidak ada nilai buatan yang masuk ke dalam data latih
 maupun data uji. Menit tanpa transaksi tidak termasuk celah, karena tetap
-tercatat sebagai \textit{candle} dengan volume nol. Jumlah dan lokasi celah
-dilaporkan, dan celah yang lebih panjang dari 6 jam diperiksa terhadap catatan
-\textit{collector}.
+tercatat sebagai \textit{candle} dengan volume nol. Pada data penelitian ini
+tidak ada menit yang hilang (Subbab~\ref{sec:kumpul}), sehingga aturan tersebut
+hanya menjadi pengaman.
 
 \subsection{Normalisasi}
-Penelitian ini tidak memakai normalisasi maupun penskalaan fitur. XGBoost dan
-model pembandingnya merupakan model berbasis pohon. Model seperti itu memecah
+Normalisasi merupakan penyamaan skala nilai antarfitur. Penelitian ini tidak
+memakai normalisasi, karena XGBoost merupakan model berbasis pohon. Model seperti itu memecah
 data berdasarkan urutan nilai fitur, bukan berdasarkan besarnya, sehingga
-tidak terpengaruh oleh transformasi monoton pada fitur \cite{hastie2009}.
+tidak terpengaruh oleh perubahan skala yang tidak mengubah urutan nilainya
+\cite{hastie2009}.
 Pilihan ini sekaligus menghindari salah satu bentuk kebocoran data yang
 dibahas pada Subbab~\ref{sec:validasi}, yaitu normalisasi yang dilakukan
 sebelum data dibagi.
@@ -433,74 +436,8 @@ sudah terbuang pada tahap praproses. Kedua bagian data merupakan
   \item[$\lfloor \cdot \rfloor$] pembulatan ke bawah.
 \end{keterangan}
 
-\section{Penelitian Pendahuluan}
-\label{sec:pendahuluan}
-Penelitian pendahuluan dilakukan sebelum eksperimen final untuk memilih model
-dan metode optimasi yang menjadi fokus penelitian. Dengan cara itu, penelitian
-dapat berfokus pada satu model dan satu metode optimasi. Penelitian pendahuluan memakai data
-\textit{candle} 1 menit 10 Oktober sampai 9 November 2026, yaitu 44.640
-\textit{candle}, beserta \textit{candle} 5 menit hasil agregasinya. Ruang
-pencarian, fitur, pembagian data, dan validasinya sama dengan eksperimen
-final, seperti dijelaskan pada Subbab~\ref{sec:fitur} sampai
-Subbab~\ref{sec:skenario}, kecuali harga yang dipakai.
-% Keputusan Ferdi 7 Des 2026: penelitian pendahuluan (1 Des 2026, harga
-% typical) tidak dijalankan ulang; perbedaan harga ditulis sebagai keterbatasan.
-
-Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost,
-LightGBM, CatBoost \cite{prokhorenkova2018}, dan AdaBoost.R2
-\cite{drucker1997}. Tujuh metode optimasi yang dibandingkan merupakan TPE,
-Grid Search, Random Search, \textit{Covariance Matrix Adaptation Evolution
-Strategy} (CMA-ES) \cite{hansen2001}, algoritme genetika NSGA-II
-\cite{deb2002}, Gaussian Process \cite{snoek2012}, dan Particle Swarm
-Optimization \cite{kennedy1995}. Gaussian Process dijalankan dengan
-scikit-optimize \cite{skopt2024}, Particle Swarm Optimization dengan Nevergrad
-\cite{nevergrad2018}, dan metode lainnya dengan Optuna \cite{akiba2019}.
-Pengaturan \textit{default} ikut dijalankan sebagai acuan tanpa optimasi. TPE
-dari Hyperopt \cite{bergstra2015hyperopt} hanya dipakai untuk memeriksa hasil
-TPE, sehingga tidak ikut dipilih.
-
-Setiap metode memakai 30 \textit{trial}, kecuali Grid Search. Pada setiap
-model, Grid Search mencoba 27 kombinasi dari tiga parameter, yaitu jumlah
-pohon, ukuran pohon, dan \textit{learning rate}, masing-masing dengan tiga
-nilai. Karena itu, perbandingan metode optimasi pada penelitian pendahuluan
-tidak sepenuhnya setara. Penelitian
-pendahuluan dijalankan dalam tiga tahap berikut.
-\begin{enumerate}
-  \item Tahap pertama memilih kombinasi \textit{time frame} dan horizon pada
-        keempat model dengan TPE, yaitu 36 \textit{run}.
-  \item Tahap kedua memilih metode optimasi pada kombinasi terpilih, yaitu
-        36 \textit{run}.
-  \item Tahap ketiga memilih panjang data latih, yaitu 80\%, 70\%, dan 60\%,
-        sehingga jumlahnya 12 \textit{run}.
-\end{enumerate}
-
-Skor setiap pilihan pada tahap pertama dan kedua merupakan median MAE
-validasi terhadap \textit{naive forecast} dari keempat model, yaitu rata-rata
-dua nilai tengah setelah keempat nilai diurutkan, supaya pilihan tidak
-ditentukan oleh satu model yang hasilnya jauh berbeda dari tiga model lainnya.
-Pada tahap ketiga, data validasi ketiga panjang data latih berbeda, sehingga
-pilihannya memakai 20\% data terakhir penelitian pendahuluan. Model yang
-menjadi fokus juga dipilih dari bagian data tersebut. Bagian data itu berakhir
-pada 9 November 2026, sehingga berada sebelum data uji eksperimen final dan
-tidak termasuk di dalamnya. Pada eksperimen final, data penelitian pendahuluan
-menjadi bagian dari data latih.
-
-Keluaran penelitian pendahuluan merupakan model dan metode optimasi yang
-menjadi fokus. Pilihan tersebut juga mempertimbangkan literatur pada Bab~II.
-Tahap pertama dan ketiga hanya dipakai supaya model dan metode optimasi
-dibandingkan pada kombinasi dan panjang data latih yang sudah ditetapkan. Pada
-eksperimen final, kombinasi dipilih ulang dengan data yang lebih panjang,
-seperti dijelaskan pada Subbab~\ref{sec:skenario}, sedangkan data latihnya
-ditetapkan 80\%.
-Penelitian pendahuluan masih memakai harga \textit{typical}, karena
-dijalankan sebelum harga penutupan ditetapkan sebagai harga yang dipakai pada
-Subbab~\ref{subsec:harga}, sehingga model dan metode optimasi yang menjadi
-fokus dipilih dengan harga yang berbeda dari eksperimen final. Karena itu,
-penelitian pendahuluan hanya menjadi dasar awal pemilihan, bukan bukti bahwa
-XGBoost paling akurat pada harga penutupan. Rincian hasilnya tidak dimuat pada proposal ini.
-% CEK: butir 10a -- hasil penelitian pendahuluan (angka MAE, kombinasi,
-% metode, panjang data latih terpilih) ditulis hanya bila dosen mengizinkan.
-
+% Subbab Penelitian Pendahuluan diringkas 25 Des 2026 menjadi satu paragraf di
+% Subbab Pembuatan Model XGBoost. Isi lengkapnya ada di riwayat git (3c07229).
 \section{Pembuatan Model XGBoost}
 \label{sec:model}
 Subbab ini menjelaskan cara XGBoost dibangun dan dioptimasi dengan TPE pada
@@ -509,13 +446,21 @@ pengaturan model, ruang pencarian \textit{hyperparameter}, optimasi dengan
 TPE, lalu validasi \textit{walk-forward} yang dipakai untuk menilai setiap
 konfigurasi.
 
+XGBoost dan TPE dipilih berdasarkan literatur pada Bab~II dan percobaan awal
+dengan data 10 Oktober sampai 9 November 2026. Percobaan awal tersebut
+membandingkan empat model boosting dan beberapa metode optimasi. Karena memakai
+harga \textit{typical}, bukan harga penutupan, hasilnya hanya menjadi dasar awal
+pemilihan. Data percobaan awal termasuk dalam data latih dan tidak termasuk
+dalam data uji.
+% CEK: butir 10a -- hasil percobaan awal ditulis hanya bila dosen mengizinkan.
+
 \subsection{Pengaturan Model}
 XGBoost dijalankan dengan kelas \texttt{XGBRegressor} dari pustaka
 \texttt{xgboost}. Fungsi \textit{loss}-nya merupakan galat kuadrat
 (\texttt{reg:squarederror}), sesuai Subbab~\ref{subsec:xgbhyper}. Model
-memakai \textit{seed} acak 42, sehingga hasilnya dapat diulang. Pengaturan
-\textit{default} merupakan nilai bawaan pustaka tanpa optimasi, dan dipakai
-sebagai salah satu pembanding.
+memakai \textit{seed} 42, yaitu angka awal pengacakan yang dibuat tetap supaya
+hasilnya dapat diulang. Pengaturan \textit{default} merupakan nilai bawaan
+pustaka tanpa optimasi, dan dipakai sebagai salah satu acuan penilaian.
 
 \subsection{Ruang Pencarian \textit{Hyperparameter}}
 Delapan \textit{hyperparameter} XGBoost pada Tabel~\ref{tab:xgbhyper}
@@ -569,7 +514,7 @@ optimasi untuk satu kombinasi ditunjukkan pada Gambar~\ref{fig:alurtpe}.
 
 \begin{figure}[H]
   \centering
-  \gambartikz[0.8]{assets/tikz-v3/g3-alur-tpe}
+  \gambartikz[0.88]{assets/tikz-v3/g3-alur-tpe}
   \caption{Diagram Alir Optimasi XGBoost dengan TPE}
   \label{fig:alurtpe}
 \end{figure}
@@ -641,108 +586,56 @@ Konfigurasi dengan nilai $\mathrm{Skor}(\theta)$ terkecil dipilih sebagai
 konfigurasi terbaik. Setelah itu, model dilatih ulang pada seluruh data latih
 dengan konfigurasi tersebut, lalu dipakai untuk memprediksi data uji.
 
-\section{Skenario Pengujian dan Pembanding}
+\section{Skenario Pengujian}
 \label{sec:skenario}
-Skenario pengujian terdiri atas penelitian pendahuluan, eksperimen final pada
-sembilan kombinasi, dan pengujian pembanding pada kombinasi terpilih.
-Ketiganya ditunjukkan pada Gambar~\ref{fig:skenario}.
+Skenario pengujian terdiri atas dua bagian, yaitu pencarian kombinasi terbaik
+pada data latih dan pengujian prediksi pada data uji. Keduanya ditunjukkan pada
+Gambar~\ref{fig:skenario}.
 
-Bagian (a) Gambar~\ref{fig:skenario} merupakan penelitian pendahuluan yang
-sudah dijelaskan pada Subbab~\ref{sec:pendahuluan}. Bagian (b) merupakan
-eksperimen final. XGBoost dengan TPE dijalankan pada sembilan kombinasi, yaitu
-lima horizon pada \textit{candle} 1 menit dan empat horizon pada
-\textit{candle} 5 menit, sehingga jumlahnya 9 \textit{run}. Kombinasi yang
-dipilih merupakan kombinasi dengan MAE validasi terhadap \textit{naive
-forecast} terkecil. Kombinasi inilah yang dimaksud sebagai kombinasi dengan
-prediksi paling baik pada rumusan masalah kedua. Artinya, kombinasi tersebut
-terbaik di antara sembilan kombinasi yang diuji pada data validasi, bukan
-terbaik secara umum. Bila hasilnya seri, dipilih horizon yang lebih pendek,
-lalu \textit{candle} 1 menit. Pemilihan ini hanya memakai data latih, dan
-pilihannya dicatat sebelum model dievaluasi pada data uji. MAE validasi
-kesembilan kombinasi dilaporkan seluruhnya, bukan hanya kombinasi yang
-terpilih. Bila kombinasi terpilih memiliki
-horizon terpendek pada \textit{time frame}-nya, yaitu 1 menit pada
-\textit{candle} 1 menit atau 5 menit pada \textit{candle} 5 menit, hasilnya
-ditafsirkan bersama efek bid-ask bounce pada
-Subbab~\ref{subsec:harga}. Pada kombinasi
-tersebut, sebagian keunggulan terhadap \textit{naive forecast} dapat berasal
-dari pantulan harga, bukan dari arah pergerakan pasar.
+Pada bagian (a) Gambar~\ref{fig:skenario}, XGBoost dengan TPE dijalankan pada
+sembilan kombinasi, yaitu lima horizon pada \textit{candle} 1 menit dan empat
+horizon pada \textit{candle} 5 menit. Kombinasi yang dipilih merupakan kombinasi
+dengan MAE validasi terhadap \textit{naive forecast} terkecil. Kombinasi inilah
+yang dimaksud sebagai kombinasi dengan prediksi paling baik pada rumusan masalah
+kedua. Artinya, kombinasi tersebut terbaik di antara sembilan kombinasi yang
+diuji pada data validasi, bukan terbaik secara umum. Bila hasilnya seri, dipilih
+horizon yang lebih pendek, lalu \textit{candle} 1 menit. Pemilihan ini hanya
+memakai data latih, dan pilihannya dicatat sebelum model dievaluasi pada data
+uji. MAE validasi kesembilan kombinasi dilaporkan seluruhnya, bukan hanya
+kombinasi yang terpilih.
 
 \begin{figure}[H]
   \centering
-  \gambartikz[0.75]{assets/tikz-v3/g3-skenario}
+  \gambartikz[0.9]{assets/tikz-v3/g3-skenario}
   \caption{Skenario Pengujian}
   \label{fig:skenario}
 \end{figure}
 
-Bila tidak ada kombinasi yang lebih akurat daripada \textit{naive forecast},
-kombinasi dengan selisih terkecil tetap dipakai untuk pengujian pembanding.
-Hasil tersebut dilaporkan sebagai temuan bahwa \textit{naive forecast} belum
-dapat dikalahkan pada data penelitian ini.
+Bila kombinasi terpilih memiliki horizon terpendek pada \textit{time
+frame}-nya, yaitu 1 menit pada \textit{candle} 1 menit atau 5 menit pada
+\textit{candle} 5 menit, hasilnya ditafsirkan bersama efek \textit{bid-ask
+bounce} pada Subbab~\ref{subsec:harga}. Pada kombinasi tersebut, sebagian
+keunggulan terhadap \textit{naive forecast} dapat berasal dari pantulan harga,
+bukan dari arah pergerakan pasar. Bila tidak ada kombinasi yang lebih akurat
+daripada \textit{naive forecast}, kombinasi dengan selisih terkecil tetap diuji
+pada data uji. Hasil tersebut dilaporkan sebagai temuan bahwa \textit{naive
+forecast} belum dapat dikalahkan pada data penelitian ini.
 
-Bagian (c) merupakan pengujian pembanding pada kombinasi terpilih. Ada tiga
-pembanding berikut.
+Pada bagian (b), XGBoost dengan TPE pada kombinasi terpilih dipakai untuk
+memprediksi harga pada data uji. Angka kesalahan saja belum cukup untuk
+menyimpulkan apakah prediksinya baik, sehingga hasilnya dinilai terhadap dua
+acuan berikut.
 \begin{enumerate}
-  \item \textit{Naive forecast} pada Persamaan~\eqref{eq:naive}, yang tidak
-        memerlukan pelatihan. Pembanding ini merupakan pembanding utama.
-  \item XGBoost dengan pengaturan \textit{default}, untuk melihat pengaruh
-        optimasi \textit{hyperparameter}.
-  \item LightGBM dengan TPE, untuk melihat hasil model lain dari keluarga
-        \textit{gradient boosting}.
+  \item \textit{Naive forecast} pada Persamaan~\eqref{eq:naive}, untuk melihat
+        apakah prediksi model lebih baik daripada menganggap harga tidak
+        berubah.
+  \item XGBoost dengan pengaturan \textit{default}, untuk melihat apakah
+        optimasi TPE membuat prediksi lebih akurat.
 \end{enumerate}
-Dengan demikian, pengujian pembanding memuat dua \textit{run}, ditambah
-\textit{naive forecast}. Seluruh pembanding dievaluasi pada data uji yang
-sama.
-% Dipangkas 25 Des 2026 (butir 10c, keputusan Ferdi). Enam metode optimasi lain
-% dan data latih 70/60% hanya ada di penelitian pendahuluan. Tabel metode
-% optimasi lama ada di riwayat git (2057787).
-
-LightGBM memakai fitur, target, fungsi \textit{loss}, fungsi objektif, dan
-validasi \textit{walk-forward} yang sama dengan XGBoost. Pengaturan TPE-nya
-juga sama, yaitu 30 \textit{trial}, 10 \textit{trial} awal acak, dan
-\textit{seed} 42. Ruang pencariannya dimuat pada Tabel~\ref{tab:ruanglgbm}.
-
-\begin{table}[H]
-  \caption{Ruang Pencarian \textit{Hyperparameter} LightGBM}
-  \label{tab:ruanglgbm}
-  \centering
-  \begingroup
-  \setstretch{1}\footnotesize
-  \begin{tabular}{|>{\centering\arraybackslash}p{0.05\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.32\textwidth}%
-                  |>{\raggedright\arraybackslash}p{0.30\textwidth}|}
-    \hline
-    \textbf{No} & \textbf{\textit{Hyperparameter}} & \textbf{Rentang} \\
-    \hline
-    1 & \texttt{n\_estimators} & 10--1000 (log) \\
-    \hline
-    2 & \texttt{num\_leaves} & 2--63 (log) \\
-    \hline
-    3 & \texttt{max\_depth} & 1--8 \\
-    \hline
-    4 & \texttt{learning\_rate} & 0,001--0,3 (log) \\
-    \hline
-    5 & \texttt{min\_child\_samples} & 5--300 (log) \\
-    \hline
-    6 & \texttt{subsample} & 0,5--1,0 \\
-    \hline
-    7 & \texttt{colsample\_bytree} & 0,3--1,0 \\
-    \hline
-    8 & \texttt{reg\_lambda} & 0,001--100 (log) \\
-    \hline
-    9 & \texttt{reg\_alpha} & 0,001--10 (log) \\
-    \hline
-  \end{tabular}
-  \endgroup
-\end{table}
-
-Berdasarkan Tabel~\ref{tab:ruanglgbm}, tujuh \textit{hyperparameter} LightGBM
-memiliki nama dan rentang yang sama dengan XGBoost pada
-Tabel~\ref{tab:ruang}. Perbedaannya, LightGBM memiliki \texttt{num\_leaves}
-karena pohonnya tumbuh secara \textit{leaf-wise}, dan memakai
-\texttt{min\_child\_samples} sebagai pengganti \texttt{min\_child\_weight}.
-Karena jumlah \textit{hyperparameter}-nya berbeda, yaitu sembilan dan delapan,
-kedua ruang pencarian setara tetapi tidak identik.
+Kedua acuan tersebut memakai data uji yang sama dan hanya dipakai untuk menilai
+prediksi. Penelitian ini tidak mencari model terbaik di antara beberapa model.
+% Dipangkas 25 Des 2026: LightGBM dihapus supaya isi sesuai judul (masukan
+% dospem 2). Isi lama ada di riwayat git (3c07229).
 
 Tabel~\ref{tab:petaRM} memetakan skenario tersebut ke rumusan masalah pada
 Subbab~\ref{sec:rumusan}.
@@ -759,18 +652,18 @@ Subbab~\ref{sec:rumusan}.
     \hline
     \textbf{Rumusan masalah} & \textbf{Skenario} & \textbf{Keterangan} \\
     \hline
-    Pertama & Eksperimen final pada sembilan kombinasi, beserta
+    Pertama & Eksperimen pada sembilan kombinasi, beserta
     Subbab~\ref{sec:praproses} sampai Subbab~\ref{sec:model} &
     Cara menerapkan XGBoost dengan TPE, mulai dari praproses, fitur,
     pembagian data, sampai optimasi dan pelatihan akhir \\
     \hline
-    Kedua & Pemilihan kombinasi pada eksperimen final &
+    Kedua & Pemilihan kombinasi pada data latih &
     \textit{Time frame} dan horizon dengan MAE validasi terhadap
     \textit{naive forecast} terkecil \\
     \hline
-    Ketiga & Pengujian pembanding dan evaluasi pada data uji &
-    Kinerja XGBoost dengan TPE dibandingkan dengan \textit{naive forecast}
-    dan model pembanding lain berdasarkan MAE, RMSE, dan MAPE \\
+    Ketiga & Prediksi dan evaluasi pada data uji &
+    Akurasi prediksi XGBoost dengan TPE berdasarkan MAE, RMSE, dan MAPE,
+    dinilai terhadap \textit{naive forecast} dan XGBoost \textit{default} \\
     \hline
   \end{tabular}
   \endgroup
@@ -779,8 +672,8 @@ Subbab~\ref{sec:rumusan}.
 Berdasarkan Tabel~\ref{tab:petaRM}, rumusan masalah pertama dijawab dari
 langkah penerapan XGBoost dengan TPE pada kesembilan kombinasi. Rumusan
 masalah kedua dijawab dari pemilihan kombinasi pada data latih. Rumusan
-masalah ketiga dijawab dari perbandingan XGBoost dengan TPE dan seluruh
-pembanding pada data uji.
+masalah ketiga dijawab dari nilai kesalahan prediksi XGBoost dengan TPE pada
+data uji.
 
 \section{Evaluasi Model}
 \label{sec:evaluasi}
@@ -797,34 +690,31 @@ terhadap \textit{naive forecast} dengan Persamaan~\eqref{eq:maenaive}. Nilai
 yang kurang dari nol berarti model lebih akurat daripada \textit{naive
 forecast}. Metrik pendukungnya merupakan RMSE pada Persamaan~\eqref{eq:rmse}
 dan MAPE pada Persamaan~\eqref{eq:mape}. RMSE dan MAPE dipakai untuk melihat
-apakah urutan model tetap sama bila galat besar diberi bobot lebih besar atau
+apakah kesimpulannya tetap sama bila galat besar diberi bobot lebih besar atau
 galat dinyatakan dalam persen.
 
-XGBoost dengan TPE dan seluruh pembandingnya dievaluasi pada data uji yang
-sama. Setiap pembanding hanya memiliki satu hasil, sehingga perbandingan
-tidak dilakukan dengan mencari hasil terbaik dari banyak konfigurasi pada data
-uji. Nilai MAE dalam rupiah dari kesembilan kombinasi tidak dibandingkan
+XGBoost dengan TPE dan kedua acuannya dievaluasi pada data uji yang sama.
+Masing-masing hanya memiliki satu hasil, sehingga tidak ada pemilihan hasil
+terbaik dari banyak konfigurasi pada data uji. Nilai MAE dalam rupiah dari kesembilan kombinasi tidak dibandingkan
 langsung antarhorizon, karena kesalahan pada horizon yang lebih panjang wajar
 lebih besar. Perbandingan antarhorizon memakai MAE validasi terhadap
 \textit{naive forecast}.
 
 Penelitian ini tidak memakai uji signifikansi statistik. Akibatnya, selisih
-yang kecil antara model dan \textit{naive forecast}, atau antara dua model,
-belum tentu menunjukkan perbedaan akurasi yang nyata, karena dapat
+yang kecil antara XGBoost dengan TPE dan acuannya belum tentu menunjukkan perbedaan akurasi yang nyata, karena dapat
 dipengaruhi kondisi pasar pada periode data uji. Penelitian ini juga tidak
 mengevaluasi biaya transaksi maupun keuntungan \textit{trading}, sesuai
 batasan masalah pada Subbab~\ref{sec:batasan}.
 
 Penelitian ini memiliki beberapa keterbatasan. Pertama, harga penutupan
-mengandung efek bid-ask bounce. Kedua, data uji hanya mencakup satu periode
+mengandung efek \textit{bid-ask bounce}. Kedua, data uji hanya mencakup satu periode
 sekitar 14 hari. Pada periode tersebut, harga BTC/IDR turun tajam pada awal
 Desember 2026. Median besar perubahan harga dalam 60 menit pada data uji
 sekitar 0,447\%, sedangkan pada data latih sekitar 0,200\%. Karena itu,
 hasilnya belum tentu sama pada kondisi pasar yang lebih tenang. Ketiga,
-penelitian pendahuluan memakai harga \textit{typical}. Keempat, kombinasi
-\textit{time frame} dan horizon dipilih berdasarkan hasil XGBoost, sehingga
-perbandingan dengan LightGBM hanya berlaku pada kombinasi tersebut dan tidak
-menunjukkan model mana yang lebih baik secara umum. Kelima, tidak ada uji
+percobaan awal untuk memilih XGBoost dan TPE memakai harga \textit{typical}.
+Keempat, penelitian ini hanya memakai satu jenis model, sehingga hasilnya tidak
+menunjukkan apakah XGBoost lebih baik daripada model lain. Kelima, tidak ada uji
 signifikansi statistik, sehingga selisih yang kecil ditafsirkan dengan
 hati-hati.
 % 0,447% dan 0,200% dihitung dari 80.000 baris pertama dan 20.000 baris
@@ -851,12 +741,9 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
     \hline
     Pustaka pengolahan data & pandas 3.1, numpy 2.5, scipy 1.18.1 \\
     \hline
-    Pustaka model & xgboost 3.4, lightgbm 4.7, scikit-learn 1.9 \\
+    Pustaka model & xgboost 3.4, scikit-learn 1.9 \\
     \hline
     Pustaka optimasi & optuna 5.0 \\
-    \hline
-    Pustaka tambahan penelitian pendahuluan & catboost 1.2.10, cmaes 0.13,
-    scikit-optimize, nevergrad, hyperopt \\
     \hline
     Perangkat pemrosesan & Apple M5, 10 \textit{core}, RAM 16 GB,
     macOS 26.2 \\

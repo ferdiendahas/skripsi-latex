@@ -1,0 +1,1789 @@
+diff --git a/assets/tikz-v3/g2-data-indodax.tex b/assets/tikz-v3/g2-data-indodax.tex
+index 5aa1954..2334c6b 100644
+--- a/assets/tikz-v3/g2-data-indodax.tex
++++ b/assets/tikz-v3/g2-data-indodax.tex
+@@ -3,6 +3,8 @@
+ % endpoint /tradingview/history_v2, field Time, Open, High, Low, Close,
+ % Volume; tf dalam menit. Anatomi candle digambar dengan simbol umum.
+ % Caption Bab II: "... \cite{indodaxapi}".
++% v3 (25 Des 2026): nilai contoh dari baris 1 Tabel 2.2 dan label harga dalam
++% bahasa Indonesia (masukan dospem 2: gambar lebih jelas).
+ % v2 (9 Des 2026): parameter dan keterangan kalimat dipindah ke narasi.
+ \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+     every node/.append style={execute at begin node=\setstretch{1.1}},
+@@ -12,34 +14,35 @@
+     ket/.style={anchor=west}]
+ 
+   % ================= (a) sumber data =================
+-  \node[judul] at (16,34) {(a) Sumber data};
+-  \node[kotak,text width=28mm,anchor=north west] (api) at (0,32)
+-    {\textbf{API publik}\\\textbf{Indodax}\\[3pt]
+-     \texttt{/tradingview/}\\\texttt{history\_v2}};
++  \node[judul] at (15,34) {(a) Sumber data};
++  \node[kotak,text width=26mm,anchor=north west] (api) at (0,32)
++    {\textbf{API publik}\\\textbf{Indodax}\\[3pt] layanan data\\harga};
+ 
+   % ================= (b) respons =================
+-  \node[judul] at (60,34) {(b) Respons (JSON)};
+-  \node[kotak,text width=34mm,anchor=north west,font=\footnotesize\ttfamily]
+-    (json) at (42,32)
+-    {\{\ "Time",\\
+-     \ \ "Open", "High",\\
+-     \ \ "Low", "Close",\\
+-     \ \ "Volume"\ \}};
++  \node[judul] at (61,34) {(b) Data satu menit (JSON)};
++  \node[kotak,text width=42mm,anchor=north west]
++    (json) at (38,32)
++    {\texttt{Time}\hfill 00.00\\
++     \texttt{Open}\hfill 1.476.999.000\\
++     \texttt{High}\hfill 1.476.999.000\\
++     \texttt{Low}\hfill 1.475.037.000\\
++     \texttt{Close}\hfill 1.475.037.000\\
++     \texttt{Volume}\hfill 0,00016762};
+   \draw[panah] (api.east) -- (json.west);
+ 
+   % ================= (c) satu candle =================
+-  \node[judul] at (104,34) {(c) Satu \textit{candle}};
+-  \draw[panah] (json.east) -- (88,17);
++  \node[judul] at (109,34) {(c) Bentuk umum \textit{candle}};
++  \draw[panah] (json.east) -- (91,17);
+ 
+   % candle naik (C > O), badan putih
+-  \draw (96,2) -- (96,30);                       % sumbu L..H
+-  \draw[fill=white] (92,9) rectangle (100,24);   % badan O..C
+-  \draw[densely dotted] (96,30) -- (105,30) node[ket] {$P^{H}$};
+-  \draw[densely dotted] (100,24) -- (105,24) node[ket] {$P^{C}$};
+-  \draw[densely dotted] (100,9)  -- (105,9)  node[ket] {$P^{O}$};
+-  \draw[densely dotted] (96,2)   -- (105,2)  node[ket] {$P^{L}$};
++  \draw (98,2) -- (98,30);                       % sumbu L..H
++  \draw[fill=white] (94,9) rectangle (102,24);   % badan O..C
++  \draw[densely dotted] (98,30) -- (106,30) node[ket] {tertinggi ($P^{H}$)};
++  \draw[densely dotted] (102,24) -- (106,24) node[ket] {penutupan ($P^{C}$)};
++  \draw[densely dotted] (102,9)  -- (106,9)  node[ket] {pembukaan ($P^{O}$)};
++  \draw[densely dotted] (98,2)   -- (106,2)  node[ket] {terendah ($P^{L}$)};
+ 
+   % lebar candle = time frame
+-  \draw[|-|] (90,-3) -- (102,-3);
+-  \node[anchor=north] at (96,-4) {satu \textit{time frame}};
++  \draw[|-|] (92,-3) -- (104,-3);
++  \node[anchor=north] at (98,-4) {satu \textit{time frame}};
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g2-galat.tex b/assets/tikz-v3/g2-galat.tex
+index 3c73816..19c9af9 100644
+--- a/assets/tikz-v3/g2-galat.tex
++++ b/assets/tikz-v3/g2-galat.tex
+@@ -10,7 +10,7 @@
+     \node[pred] at (\x,\p) {};
+     \node[anchor=north] at (\x,0) {$t_{\k}$};
+   }
+-  \node[anchor=west] at (36.5,26) {$e_{t_2}$};
++  \node[anchor=west,align=left] at (36,26) {galat\\$e_{t_2}$};
+   \node[asli,label={[font=\footnotesize]right:harga sebenarnya $P_{t+h}$}] at (8,-12) {};
+   \node[pred,label={[font=\footnotesize]right:harga prediksi $\hat{P}_{t+h}$}] at (58,-12) {};
+   \draw[densely dashed] (5,-18) -- (11,-18) node[anchor=west] {galat $e_t$};
+diff --git a/assets/tikz-v3/g2-gradient-boosting.tex b/assets/tikz-v3/g2-gradient-boosting.tex
+index fa87300..1fa3f57 100644
+--- a/assets/tikz-v3/g2-gradient-boosting.tex
++++ b/assets/tikz-v3/g2-gradient-boosting.tex
+@@ -9,13 +9,13 @@
+     panah/.style={-{Stealth[length=2mm]}}]
+ 
+   % --- rantai: model awal, residual, dan pohon (jarak antar pusat 19mm) ---
+-  \node[awal]  (f0) at (11,0)  {model awal\\$F_0(x)$};
+-  \node[res]   (r0) at (31,0)  {residual\\$r^{(0)}$};
+-  \node[kotak] (t1) at (51,0)  {pohon 1\\$f_1(x)$};
+-  \node[res]   (r1) at (71,0)  {residual\\$r^{(1)}$};
+-  \node[kotak] (t2) at (91,0)  {pohon 2\\$f_2(x)$};
++  \node[awal]  (f0) at (11,0)  {tebakan\\awal $F_0$};
++  \node[res]   (r0) at (31,0)  {sisa\\kesalahan};
++  \node[kotak] (t1) at (51,0)  {pohon 1\\$f_1$};
++  \node[res]   (r1) at (71,0)  {sisa\\kesalahan};
++  \node[kotak] (t2) at (91,0)  {pohon 2\\$f_2$};
+   \node        (dd) at (107,0) {$\cdots$};
+-  \node[kotak] (tm) at (123,0) {pohon $M$\\$f_M(x)$};
++  \node[kotak] (tm) at (123,0) {pohon $M$\\$f_M$};
+ 
+   \draw[panah] (f0) -- (r0);
+   \draw[panah] (r0) -- (t1);
+@@ -33,7 +33,7 @@
+   \draw[panah] (67,22) -- (67,30);
+ 
+   \node[kotak,minimum width=112mm,minimum height=13mm] (fm) at (67,37)
+-    {\textbf{model akhir}\\[1pt]
++    {\textbf{model akhir} = tebakan awal + jumlah koreksi semua pohon\\[1pt]
+      $F_M(x) = F_0(x) + \sum_{m=1}^{M} \nu\,\rho_m\,f_m(x)$};
+ 
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g2-horizon-naive.tex b/assets/tikz-v3/g2-horizon-naive.tex
+index 19f3715..230ce86 100644
+--- a/assets/tikz-v3/g2-horizon-naive.tex
++++ b/assets/tikz-v3/g2-horizon-naive.tex
+@@ -6,30 +6,32 @@
+ 
+   % --- garis batas: data hanya tersedia sampai t ---
+   \draw[dashed] (34,-44) -- (34,-1.5);
+-  \node[anchor=south east,align=right] at (33,-44)
+-    {data hanya tersedia\\sampai $t$};
++  \node[anchor=south] at (17,-44) {harga yang sudah diketahui};
++  \node[anchor=south] at (62,-44) {yang diprediksi};
++  % riwayat harga (ilustrasi)
++  \draw[thick] (3,-14) -- (10,-24) -- (16,-17) -- (22,-26) -- (28,-15) -- (34,-20);
+   \draw[dashed] (82,-44) -- (82,0);
+ 
+   % --- harga sekarang ---
+   \fill (34,-20) circle (0.9mm);
+-  \node[anchor=south east] at (33,-20) {$P_t$};
++  \node[anchor=north west,align=left] at (34.5,-19.8) {harga terakhir ($P_t$)};
+ 
+   % --- cabang 1: naive forecast (garis datar) ---
+   \draw[thick] (34,-20) -- (82,-20);
+   \fill (82,-20) circle (0.9mm);
+-  \node[anchor=west,align=left,text width=44mm] at (86,-20)
+-    {\textbf{\textit{naive forecast}}\\$\hat{P}_{t+h} = P_t$};
++  \node[anchor=west,align=left,text width=36mm] at (86,-20)
++    {\textbf{\textit{naive forecast}}\\harga dianggap tetap\\$\hat{P}_{t+h} = P_t$};
+ 
+   % --- cabang 2: model (return diprediksi) ---
+   \draw[thick,dotted] (34,-20) .. controls (54,-24) and (66,-34) .. (82,-38);
+   \fill (82,-38) circle (0.9mm);
+-  \node[anchor=west,align=left,text width=44mm] at (86,-38)
+-    {\textbf{model}\\$\hat{P}_{t+h} = P_t\exp(\hat{r}_{t,h})$};
++  \node[anchor=west,align=left,text width=36mm] at (86,-38)
++    {\textbf{prediksi model}\\harga dapat berubah\\$\hat{P}_{t+h} = P_t\exp(\hat{r}_{t,h})$};
+ 
+   % --- rentang horizon ---
+-  \draw[panah] (34,-9) -- (82,-9);
+-  \node[above=0.5mm] at (58,-9) {horizon $h$ menit};
+-  \draw (82,-10.5) -- (82,-7.5);
++  \draw[panah] (34,-6) -- (82,-6);
++  \node[above=0.5mm] at (58,-6) {horizon $h$ menit};
++  \draw (82,-7.5) -- (82,-4.5);
+ 
+   % --- sumbu waktu di paling bawah ---
+   \draw[panah] (0,0) -- (98,0);
+@@ -38,6 +40,7 @@
+   \node[below=2mm] at (10,0) {$t-2$};
+   \node[below=2mm] at (22,0) {$t-1$};
+   \node[below=2mm] at (34,0) {$t$};
++  \node[below=6mm] at (34,0) {sekarang};
+   \node[below=2mm] at (82,0) {$t+h$};
+   \node[fill=white,inner sep=0.6mm] at (3,0) {$\cdots$};
+ 
+diff --git a/assets/tikz-v3/g2-kerangka-pemikiran.tex b/assets/tikz-v3/g2-kerangka-pemikiran.tex
+index e62b923..0121d22 100644
+--- a/assets/tikz-v3/g2-kerangka-pemikiran.tex
++++ b/assets/tikz-v3/g2-kerangka-pemikiran.tex
+@@ -3,9 +3,11 @@
+ % diharapkan). Sumber: diolah penulis dari Bab I v5.4 (rumusan masalah opsi 1); kerangka pemikiran
+ % merupakan sintesis penulis, sehingga caption tidak memakai sitasi.
+ % Narasi per lajur wajib ditulis di bawah gambar (panduan Bab II).
++% v3 (25 Des 2026): tinggi dipadatkan, isi mengikuti fokus prediksi.
+ % v2 (9 Des 2026): satu halaman penuh; isi kotak dipendekkan jadi label, dan
+ % kalimatnya dipindah ke narasi 2.11; huruf \footnotesize.
+ \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
++    every node/.append style={execute at begin node=\setstretch{1}},
+     lajur/.style={draw,rectangle,fill=black!10,minimum width=22mm,
+       text width=20mm,align=center,inner sep=1pt,font=\footnotesize\bfseries},
+     isi/.style={draw,rectangle,align=center,inner sep=3pt},
+@@ -14,51 +16,47 @@
+     panah/.style={-{Stealth[length=2.4mm]}}]
+ 
+   % ===================== lajur 1: masalah =====================
+-  \node[lajur,minimum height=44mm] at (11,24) {Masalah};
+-  \draw[bingkai] (24,0) rectangle (132,48);
+-  \node[isi,text width=30mm,minimum height=34mm] at (42,24)
+-    {Harga BTC/IDR berfluktuasi cepat};
+-  \node[isi,text width=30mm,minimum height=34mm] at (78,24)
+-    {\textit{Trader} jangka pendek butuh prediksi menit};
+-  \node[isi,text width=30mm,minimum height=34mm] at (114,24)
+-    {\textit{Naive forecast} sulit dikalahkan; TPE belum diuji pada kripto
+-     per menit};
++  \node[lajur,minimum height=22mm] at (11,11) {Masalah};
++  \draw[bingkai] (24,0) rectangle (132,22);
++  \node[isi,text width=30mm,minimum height=16mm] at (42,11)
++    {Harga BTC/IDR berubah cepat};
++  \node[isi,text width=30mm,minimum height=16mm] at (78,11)
++    {\textit{Trader} jangka pendek butuh prediksi harga};
++  \node[isi,text width=30mm,minimum height=16mm] at (114,11)
++    {Tebakan harga tetap (\textit{naive forecast}) sulit dikalahkan};
+ 
+   % ===================== lajur 2: pendekatan =====================
+-  \node[lajur,minimum height=42mm] at (11,79) {Pendekatan};
+-  \draw[bingkai] (24,56) rectangle (132,102);
+-  \node[rm] at (26,57) {rumusan masalah pertama};
+-  \node[rm] at (80,57) {rumusan masalah kedua};
+-  \node[isi,text width=44mm,minimum height=30mm] (p1) at (52,80)
+-    {XGBoost dengan TPE, \textit{candle} 1 dan 5 menit};
+-  \node[isi,text width=44mm,minimum height=30mm] (p2) at (104,80)
+-    {Pilih \textit{time frame} dan horizon (sembilan kombinasi)};
++  \node[lajur,minimum height=23mm] at (11,39.5) {Pendekatan};
++  \draw[bingkai] (24,28) rectangle (132,51);
++  \node[rm] at (28,28.5) {rumusan masalah pertama};
++  \node[rm] at (80,28.5) {rumusan masalah kedua};
++  \node[isi,text width=44mm,minimum height=13mm] (p1) at (52,42)
++    {XGBoost dengan TPE pada \textit{candle} 1 dan 5 menit};
++  \node[isi,text width=44mm,minimum height=13mm] (p2) at (104,42)
++    {Pilih \textit{time frame} dan horizon terbaik dari sembilan kombinasi};
+   \draw[panah] (p1.east) -- (p2.west);
+ 
+   % ===================== lajur 3: evaluasi =====================
+-  \node[lajur,minimum height=54mm] at (11,140) {Evaluasi};
+-  \draw[bingkai] (24,110) rectangle (132,170);
+-  \node[rm] at (26,111) {rumusan masalah ketiga};
+-  \node[isi,text width=28mm,minimum height=40mm] (e1) at (42,142)
+-    {XGBoost dengan TPE pada kombinasi terpilih};
+-  \node[isi,text width=32mm,minimum height=40mm,align=left] (e2) at (78,142)
+-    {Pembanding:\\
+-     $\bullet$ \textit{naive forecast}\\
+-     $\bullet$ XGBoost \textit{default}\\
+-     $\bullet$ LightGBM + TPE};
+-  \node[isi,text width=28mm,minimum height=40mm] (e3) at (114,142)
+-    {MAE, RMSE, dan MAPE};
++  \node[lajur,minimum height=25mm] at (11,69.5) {Evaluasi};
++  \draw[bingkai] (24,57) rectangle (132,82);
++  \node[rm] at (26,57.5) {rumusan masalah ketiga};
++  \node[isi,text width=27mm,minimum height=16mm] (e1) at (42,72)
++    {Prediksi harga pada data uji};
++  \node[isi,text width=28mm,minimum height=16mm] (e2) at (78,72)
++    {Ukur kesalahan: MAE, RMSE, MAPE};
++  \node[isi,text width=28mm,minimum height=16mm] (e3) at (114,72)
++    {Nilai terhadap \textit{naive forecast} dan XGBoost \textit{default}};
+   \draw[panah] (e1.east) -- (e2.west);
+   \draw[panah] (e2.east) -- (e3.west);
+ 
+   % ===================== lajur 4: hasil =====================
+-  \node[lajur,minimum height=26mm] at (11,191) {Hasil yang\\diharapkan};
+-  \draw[bingkai] (24,178) rectangle (132,204);
+-  \node[isi,text width=96mm,minimum height=18mm] at (78,191)
+-    {Kombinasi dengan MAE validasi terbaik dan selisihnya terhadap pembanding};
++  \node[lajur,minimum height=12mm] at (11,94) {Hasil yang\\diharapkan};
++  \draw[bingkai] (24,88) rectangle (132,100);
++  \node[isi,text width=98mm,minimum height=8mm] at (78,94)
++    {\textit{Time frame} dan horizon terbaik, serta akurasi prediksi harganya};
+ 
+   % ===================== panah antarlajur =====================
+-  \draw[panah] (78,48) -- (78,56);
+-  \draw[panah] (78,102) -- (78,110);
+-  \draw[panah] (78,170) -- (78,178);
++  \draw[panah] (78,22) -- (78,28);
++  \draw[panah] (78,51) -- (78,57);
++  \draw[panah] (78,82) -- (78,88);
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g2-purging.tex b/assets/tikz-v3/g2-purging.tex
+index 5fd60fb..8dde1de 100644
+--- a/assets/tikz-v3/g2-purging.tex
++++ b/assets/tikz-v3/g2-purging.tex
+@@ -10,11 +10,11 @@
+     buang/.style={draw,pattern=north east lines,minimum height=2.2mm}]
+ 
+   % blok data uji
+-  \fill[black!15] (78,-2) rectangle (118,46);
+-  \node[anchor=north] at (98,45) {data uji};
+-  \node[anchor=north] at (39,45) {data latih};
+-  \draw[thick] (78,-2) -- (78,46);
+-  \node[anchor=north] at (78,-2.5) {$t_u$};
++  \fill[black!15] (78,-2) rectangle (118,42);
++  \node[anchor=north] at (98,42) {data uji};
++  \node[anchor=north] at (60,42) {data latih};
++  \draw[thick] (78,-2) -- (78,42);
++  \node[anchor=north] at (78,-2.5) {awal data uji ($t_u$)};
+ 
+   % baris latih: titik fitur t, garis label sampai t+h (panjang h = 24 mm)
+   % aman: t + h < t_u
+@@ -30,18 +30,21 @@
+     \draw (\t+24,\y-1.5) -- (\t+24,\y+1.5);
+   }
+ 
++  \node[anchor=west] at (0,24.5) {dipakai};
++  \node[anchor=west] at (0,9.5) {dibuang};
++
+   % sumbu waktu
+   \draw[panah] (0,-2) -- (124,-2) node[anchor=north east] {waktu};
+ 
+   % keterangan h
+   \draw[|-|] (14,36.5) -- (38,36.5);
+-  \node[anchor=south] at (26,36.5) {$h$};
++  \node[anchor=south] at (26,36.5) {horizon $h$};
+ 
+   % legenda
+-  \fill (2,-15) circle (0.9mm);
+-  \draw[thick] (2,-15) -- (14,-15);
+-  \draw (14,-16.5) -- (14,-13.5);
+-  \node[anchor=west] at (16,-15) {rentang $t$ sampai $t+h$};
+-  \node[buang,minimum width=12mm,inner sep=0pt,anchor=west] at (70,-15) {};
+-  \node[anchor=west] at (83,-15) {dibuang (\textit{purging})};
++  \fill (2,-12) circle (0.9mm);
++  \draw[thick] (2,-12) -- (14,-12);
++  \draw (14,-13.5) -- (14,-10.5);
++  \node[anchor=west] at (16,-12) {waktu fitur ($t$) ke target ($t+h$)};
++  \node[buang,minimum width=12mm,inner sep=0pt,anchor=west] at (80,-12) {};
++  \node[anchor=west] at (93,-12) {dibuang (\textit{purging})};
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g2-tpe.tex b/assets/tikz-v3/g2-tpe.tex
+index 4e5a064..e648144 100644
+--- a/assets/tikz-v3/g2-tpe.tex
++++ b/assets/tikz-v3/g2-tpe.tex
+@@ -12,44 +12,45 @@
+ 
+   % ===================== panel (a) riwayat trial =====================
+   \begin{scope}
+-    \draw[panah] (0,0) -- (54,0) node[anchor=west] {$\theta$};
+-    \draw[panah] (0,0) -- (0,42) node[anchor=south]
+-      {\textit{loss} validasi $y$};
++    \draw[panah] (0,0) -- (54,0);
++    \node[anchor=north] at (27,-1) {nilai \textit{hyperparameter} ($\theta$)};
++    \draw[panah] (0,0) -- (0,42) node[anchor=south west,xshift=-3mm]
++      {kesalahan ($y$)};
+     % garis ambang y*
+     \draw[dashed] (0,14) -- (52,14);
+-    \node[anchor=south east] at (52,14) {$y^{*}$};
++    \node[anchor=west] at (52,14) {$y^{*}$};
+     % kelompok baik (loss < y*)
+     \foreach \x/\y in {28/9, 33/6, 36/11, 31/12}{\node[baik] at (\x,\y) {};}
+     % kelompok lain
+     \foreach \x/\y in {5/30, 10/22, 15/35, 20/18, 42/26, 47/33, 24/27, 45/20}
+       {\node[lain] at (\x,\y) {};}
+-    \node[anchor=north,font=\small\bfseries] at (27,-7)
+-      {(a) Riwayat \textit{trial}};
++    \node[anchor=north,font=\small\bfseries] at (27,-8)
++      {(a) Hasil percobaan};
+   \end{scope}
+ 
+   % ===================== panel (b) dua densitas =====================
+-  \begin{scope}[xshift=62mm]
+-    \draw[panah] (0,0) -- (54,0) node[anchor=west] {$\theta$};
+-    \draw[panah] (0,0) -- (0,42) node[anchor=south] {densitas};
++  \begin{scope}[xshift=68mm]
++    \draw[panah] (0,0) -- (54,0);
++    \draw[panah] (0,0) -- (0,42) node[anchor=south west,xshift=-3mm] {seberapa sering muncul};
+     % l(x): dari trial baik, sempit
+     \draw[thick,domain=0:52,samples=80,smooth]
+       plot (\x,{30*exp(-((\x-32)/5.5)^2)});
+     % g(x): dari trial lain, lebar
+     \draw[thick,dashed,domain=0:52,samples=80,smooth]
+       plot (\x,{13*exp(-((\x-24)/15)^2)});
+-    \node[anchor=west] at (37,26) {$\ell(\theta)$};
+-    \node[anchor=south] at (12,10) {$g(\theta)$};
++    \node[anchor=west] at (37,26) {baik $\ell(\theta)$};
++    \node[anchor=south] at (10,11) {lainnya $g(\theta)$};
+     % kandidat berikutnya
+     \draw[densely dotted] (33,0) -- (33,30);
+     \fill (33,0) circle (0.9mm);
+-    \node[anchor=north] at (33,-1) {$\theta$ berikutnya};
+-    \node[anchor=north,font=\small\bfseries] at (27,-9)
+-      {(b) Sebaran $\ell(\theta)$ dan $g(\theta)$};
++    \node[anchor=north] at (33,-1) {dicoba berikutnya};
++    \node[anchor=north,font=\small\bfseries] at (27,-8)
++      {(b) Pemilihan berikutnya};
+   \end{scope}
+ 
+   % legenda
+   \node[baik] at (14,-22) {};
+-  \node[anchor=west] at (16,-22) {\textit{trial} dengan $y < y^{*}$};
++  \node[anchor=west] at (16,-22) {percobaan berhasil baik};
+   \node[lain] at (62,-22) {};
+-  \node[anchor=west] at (64,-22) {\textit{trial} lain};
++  \node[anchor=west] at (64,-22) {percobaan lainnya};
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g2-xgboost-pohon.tex b/assets/tikz-v3/g2-xgboost-pohon.tex
+index 561f3be..277238d 100644
+--- a/assets/tikz-v3/g2-xgboost-pohon.tex
++++ b/assets/tikz-v3/g2-xgboost-pohon.tex
+@@ -6,6 +6,7 @@
+ % pemecahan (pers. 7). Simbol umum, tanpa angka contoh.
+ % Caption Bab II: "... \cite{chen2016}".
+ % Dicocokkan dengan Gambar 2 chen2016 (kartu E5, v3.11); gambar ini adaptasi.
++% v3 (25 Des 2026): label ditulis dengan kata, simbol hanya pendamping.
+ % v2 (9 Des 2026): rumus lengkap diganti label pendek yang merujuk persamaan;
+ % dua baris kalimat di bawah dipindah ke narasi.
+ \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+@@ -17,25 +18,27 @@
+     panah/.style={-{Stealth[length=2mm]}}]
+ 
+   % ================= langkah 1: gradien per baris =================
+-  \node[kotak,text width=32mm,minimum height=16mm,anchor=west] (grad) at (0,34)
+-    {\textbf{(1) Gradien}\\[2pt] $g_i$, $q_i$ setiap baris $i$};
++  \node[kotak,text width=34mm,minimum height=18mm,anchor=west] (grad) at (0,34)
++    {\textbf{(1) Hitung kesalahan}\\[2pt] setiap baris data\\($g_i$ dan $q_i$)};
+ 
+   % ================= langkah 2: pohon =================
+-  \node[font=\small\bfseries,anchor=south] at (90,44) {(2) Pemecahan simpul};
+-  \node[simpul] (akar) at (90,34) {baris $I$:\ \ $x_a < b$\,?};
++  \node[font=\footnotesize\bfseries,anchor=south] at (90,41)
++    {(2) Coba satu pertanyaan pemisah};
++  \node[simpul] (akar) at (90,34) {apakah fitur $x_a < b$\,?};
+   \node[daun,anchor=north] (kiri) at (66,18)
+-    {daun kiri $I_L$\\[2pt] $G_L$, $Q_L \rightarrow w_L^{*}$\\[2pt]
++    {\textbf{daun kiri}\\[2pt] nilai prediksi $w_L^{*}$\\
+      (Pers.~\eqref{eq:xgbbobot})};
+   \node[daun,anchor=north] (kanan) at (114,18)
+-    {daun kanan $I_R$\\[2pt] $G_R$, $Q_R \rightarrow w_R^{*}$};
+-  \draw[panah] (akar.south) -- node[anchor=east] {ya} (kiri.north);
+-  \draw[panah] (akar.south) -- node[anchor=west] {tidak} (kanan.north);
++    {\textbf{daun kanan}\\[2pt] nilai prediksi $w_R^{*}$\\
++     (Pers.~\eqref{eq:xgbbobot})};
++  \draw[panah] (akar.south) -- node[anchor=east,xshift=-1mm] {ya} (kiri.north);
++  \draw[panah] (akar.south) -- node[anchor=west,xshift=1mm] {tidak} (kanan.north);
+   \draw[panah] (grad.east) -- (akar.west);
+ 
+   % ================= langkah 3: skor pemecahan =================
+-  \node[kotak,text width=60mm,minimum height=13mm,anchor=north] (gain) at (90,-8)
+-    {\textbf{(3) Skor pemecahan}\\[2pt]
+-     Gain (Pers.~\eqref{eq:xgbgain})};
++  \node[kotak,text width=76mm,minimum height=13mm,anchor=north] (gain) at (90,-9)
++    {\textbf{(3) Hitung Gain} (Pers.~\eqref{eq:xgbgain})\\[2pt]
++     pertanyaan dengan Gain terbesar dipilih};
+   \draw[panah] (kiri.south) -- (kiri.south |- gain.north);
+   \draw[panah] (kanan.south) -- (kanan.south |- gain.north);
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g3-alur-penelitian.tex b/assets/tikz-v3/g3-alur-penelitian.tex
+index 68a4981..49e9d86 100644
+--- a/assets/tikz-v3/g3-alur-penelitian.tex
++++ b/assets/tikz-v3/g3-alur-penelitian.tex
+@@ -2,10 +2,10 @@
+ % Simbol mengikuti ISO 5807:1985 (Tabel simbol di Bab II): terminal, proses,
+ % proses terdefinisi, keputusan, data, penyimpanan akses langsung, dokumen,
+ % garis alir. Sumber: diolah penulis (gambar Bab III, tanpa
+-% sitasi). Alur: penelitian pendahuluan -> eksperimen final 9 kombinasi ->
++% sitasi). v3 (25 Des 2026): penelitian pendahuluan dihapus, sembilan langkah.
++% Alur: eksperimen final 9 kombinasi ->
+ % pemilihan kombinasi -> pembanding -> evaluasi (Bab I v5.2, brief sinkron
+-% Bab II-III v1). Proses terdefinisi "Penelitian pendahuluan" dirinci di
+-% Subbab 3.8; "Optimasi XGBoost dengan TPE" dirinci pada g3-alur-tpe.
++% Bab II-III v1). Proses terdefinisi "Optimasi XGBoost dengan TPE" dirinci pada g3-alur-tpe.
+ % v2 (9 Des 2026): satu kolom tanpa penghubung A; sub-keterangan setiap
+ % langkah dipindah ke narasi 3.2; huruf \small.
+ \begin{tikzpicture}[x=1mm,y=-1mm,font=\small,
+@@ -36,15 +36,14 @@
+   \node[data,below=4mm of lit]          (api)     {API publik Indodax};
+   \node[proses,below=4mm of api]        (kumpul)  {2. Pengumpulan data};
+   \node[simpan,below=4mm of kumpul]     (db)      {basis data SQLite};
+-  \node[terdefinisi,below=4mm of db]    (pend)    {3. Penelitian pendahuluan};
+-  \node[proses,below=4mm of pend]       (prap)    {4. Praproses data};
+-  \node[proses,below=4mm of prap]       (fitur)   {5. Pembentukan fitur dan target};
+-  \node[proses,below=4mm of fitur]      (bagi)    {6. Pembagian data};
+-  \node[terdefinisi,below=4mm of bagi]  (opt)     {7. Optimasi XGBoost dengan TPE};
++  \node[proses,below=4mm of db]         (prap)    {3. Praproses data};
++  \node[proses,below=4mm of prap]       (fitur)   {4. Pembentukan fitur dan target};
++  \node[proses,below=4mm of fitur]      (bagi)    {5. Pembagian data};
++  \node[terdefinisi,below=4mm of bagi]  (opt)     {6. Optimasi XGBoost dengan TPE};
+   \node[putusan,below=4mm of opt]       (cek)     {sembilan kombinasi\\sudah dijalankan?};
+-  \node[proses,below=5mm of cek]        (pilih)   {8. Pemilihan kombinasi};
+-  \node[proses,below=4mm of pilih]      (banding) {9. Pengujian pembanding};
+-  \node[proses,below=4mm of banding]    (eval)    {10. Evaluasi pada data uji};
++  \node[proses,below=5mm of cek]        (pilih)   {7. Pemilihan kombinasi};
++  \node[proses,below=4mm of pilih]      (banding) {8. Prediksi pada data uji};
++  \node[proses,below=4mm of banding]    (eval)    {9. Evaluasi hasil prediksi};
+   \node[draw,minimum width=56mm,minimum height=9mm,below=4mm of eval]
+     (hasil) {};
+   % bentuk dokumen: alas bergelombang
+@@ -58,7 +57,7 @@
+   \node[terminal,below=4mm of hasil] (selesai) {Selesai};
+ 
+   % ======================= garis alir =======================
+-  \foreach \a/\b in {mulai/lit,lit/api,api/kumpul,kumpul/db,db/pend,pend/prap,
++  \foreach \a/\b in {mulai/lit,lit/api,api/kumpul,kumpul/db,db/prap,
+                      prap/fitur,fitur/bagi,bagi/opt,opt/cek,pilih/banding,
+                      banding/eval,eval/hasil}{
+     \draw[panah] (\a) -- (\b);
+diff --git a/assets/tikz-v3/g3-alur-tpe.tex b/assets/tikz-v3/g3-alur-tpe.tex
+index a820411..83071a0 100644
+--- a/assets/tikz-v3/g3-alur-tpe.tex
++++ b/assets/tikz-v3/g3-alur-tpe.tex
+@@ -11,6 +11,7 @@
+ % yang merujuk dan menjelaskannya. Ukuran huruf tidak diubah. Versi satu
+ % kolom ada di riwayat git (99e5c57).
+ \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
++    every node/.append style={execute at begin node=\setstretch{1}},
+     terminal/.style={draw,rectangle,rounded corners=3mm,minimum width=24mm,
+       minimum height=5.5mm,align=center},
+     proses/.style={draw,rectangle,text width=52mm,align=center,inner sep=2pt,
+@@ -31,14 +32,14 @@
+   \node[proses,below=2.5mm of masuk] (ruang)
+     {a. Tetapkan ruang pencarian \textit{hyperparameter}};
+   \node[proses,below=2.5mm of ruang] (usul)
+-    {b. TPE mengusulkan satu konfigurasi};
++    {b. TPE mengusulkan satu pengaturan};
+   \node[proses,below=2.5mm of usul] (latih)
+-    {c. Latih dan validasi XGBoost\\\textit{walk-forward} 5 \textit{fold}};
++    {c. Latih dan nilai XGBoost\\pada lima \textit{fold}};
+   \node[proses,below=2.5mm of latih] (mae)
+-    {d. Hitung rata-rata MAE validasi};
++    {d. Hitung rata-rata kesalahan (MAE)};
+   \node[proses,below=2.5mm of mae] (catat)
+-    {e. Catat hasil \textit{trial} dan perbarui $\ell(\theta)$ dan $g(\theta)$};
+-  \node[putusan,below=2.5mm of catat] (cek) {30 \textit{trial}\\sudah selesai?};
++    {e. Catat hasil supaya usulan berikutnya lebih baik};
++  \node[putusan,below=2.5mm of catat] (cek) {30 percobaan\\sudah selesai?};
+   \node[konektor,below=3.5mm of cek] (a1) {A};
+ 
+   \foreach \a/\b in {mulai/masuk,masuk/ruang,ruang/usul,usul/latih,
+@@ -52,11 +53,11 @@
+   % ===================== kolom kanan: hasil akhir =====================
+   \node[konektor] (a2) at (104,0) {A};
+   \node[proses,below=3.5mm of a2] (terbaik)
+-    {f. Ambil konfigurasi dengan MAE validasi terkecil};
++    {f. Ambil pengaturan dengan kesalahan terkecil};
+   \node[proses,below=2.5mm of terbaik] (ulang)
+     {g. Latih ulang XGBoost pada seluruh data latih};
+   \node[data,below=2.5mm of ulang] (keluar)
+-    {model terlatih dan MAE validasi};
++    {model siap dipakai\\beserta MAE validasinya};
+   \node[terminal,below=2.5mm of keluar] (selesai) {Selesai};
+ 
+   \foreach \a/\b in {a2/terbaik,terbaik/ulang,ulang/keluar,keluar/selesai}{
+diff --git a/assets/tikz-v3/g3-fitur-target.tex b/assets/tikz-v3/g3-fitur-target.tex
+index ee62942..ec89941 100644
+--- a/assets/tikz-v3/g3-fitur-target.tex
++++ b/assets/tikz-v3/g3-fitur-target.tex
+@@ -9,7 +9,7 @@
+   % --- kurung jendela fitur, di atas deret bar ---
+   \draw[decorate,decoration={brace,amplitude=2mm}] (4.5,-5) -- (75.5,-5);
+   \node[anchor=south,align=center] at (40,-9)
+-    {\textbf{jendela masa lalu} $\rightarrow$ fitur};
++    {\textbf{data yang sudah terjadi} (dipakai membuat fitur)};
+ 
+   % --- deret bar masa lalu sampai t ---
+   \foreach \i in {0,...,7}{
+@@ -19,17 +19,19 @@
+   \node[bar,fill=black!35] at (72,0) {};
+   \node[font=\footnotesize] at (0,0) {$\cdots$};
+ 
++  \draw[decorate,decoration={brace,amplitude=2mm}] (76.5,-5) -- (111.5,-5);
++  \node[anchor=south] at (94,-9) {horizon $h$};
+   % --- jeda horizon lalu bar target ---
+   \draw[dashed] (76,0) -- (104,0);
+   \node[bartarget] at (108,0) {};
+ 
+   % --- label waktu, tepat di bawah bar ---
+   \node[align=center] at (72,8) {\textit{candle} $t$\\(sekarang)};
+-  \node[align=center] at (108,8) {\textit{candle}\\$t+h$};
++  \node[align=center] at (108,8) {\textit{candle} $t+h$\\(nanti)};
+ 
+   % --- panah target, di bawah label waktu ---
+   \draw[panah] (72,16) .. controls (84,27) and (96,27) .. (107,17);
+   \node[anchor=north,align=center] at (90,28)
+-    {\textbf{target}\quad $r_{t,h} = \ln(P_{t+h}/P_t)$};
++    {\textbf{target}, yaitu perubahan harga\\$r_{t,h} = \ln(P_{t+h}/P_t)$};
+ 
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g3-pengumpulan-data.tex b/assets/tikz-v3/g3-pengumpulan-data.tex
+index 0a6f9a3..a6336bc 100644
+--- a/assets/tikz-v3/g3-pengumpulan-data.tex
++++ b/assets/tikz-v3/g3-pengumpulan-data.tex
+@@ -3,10 +3,11 @@
+ % context/konteks_collector_data_v3.2.md (Bagian 1, 3, 4, 6).
+ % v2 (9 Des 2026): path endpoint, nama kolom, dan kalimat dipindah ke narasi.
+ \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
++    every node/.append style={execute at begin node=\setstretch{1}},
+     sumber/.style={draw,rectangle,rounded corners=2pt,text width=42mm,
+       align=center,inner sep=2.5pt,minimum height=13mm},
+-    proses/.style={draw,rectangle,text width=28mm,align=center,
+-      inner sep=2.5pt,minimum height=13mm},
++    proses/.style={draw,rectangle,text width=26mm,align=center,
++      inner sep=2.5pt,minimum height=16mm},
+     tabel/.style={draw,rectangle,text width=40mm,align=center,
+       inner sep=2.5pt,minimum height=15mm},
+     takpakai/.style={tabel,dashed},
+@@ -18,28 +19,28 @@
+   % ===== kolom 1: API Indodax, dua endpoint =====
+   \node[anchor=south,font=\small,align=center] at (24,-10)
+     {\textbf{API publik Indodax}};
+-  \node[sumber] (ep1) at (24,4) {\textit{endpoint} ticker};
++  \node[sumber] (ep1) at (24,4) {harga sesaat\\(\textit{ticker})};
+   \node[sumber] (ep2) at (24,32)
+-    {\textit{endpoint candle} 1 menit};
++    {\textit{candle} 1 menit};
+ 
+   % ===== kolom 2: collector =====
+   \node[proses] (col) at (66,18)
+-    {\textit{Collector} di VPS\\\textit{cron} tiap 1 menit};
++    {\textit{collector}\\(pengumpul data)\\tiap 1 menit};
+   \draw[panah] (ep1.east) -- (48,4)  -- (48,18) -- (col.west);
+   \draw[panah] (ep2.east) -- (48,32) -- (48,18) -- (col.west);
+ 
+   % ===== kolom 3: dua tabel SQLite =====
+   \node[anchor=south,font=\small,align=center] at (108,-10)
+     {\textbf{Basis data SQLite}};
+-  \node[takpakai] (tb1) at (108,2) {\texttt{ticker\_snapshots}};
+-  \node[anchor=north] at (108,10) {tidak dipakai};
+-  \node[tabel] (tb2) at (108,36) {\texttt{ohlc\_1m}};
++  \node[takpakai] (tb1) at (108,2) {tabel \textit{ticker}};
++  \node[anchor=north] at (108,10) {disimpan, tidak dipakai};
++  \node[tabel] (tb2) at (108,36) {tabel \textit{candle} 1 menit};
+   \draw[panah,dashed] (col.east) -- (82,18) -- (82,2)  -- (tb1.west);
+   \draw[panah]        (col.east) -- (82,18) -- (82,36) -- (tb2.west);
+ 
+   % ===== baris bawah: dua dataset eksperimen =====
+   \node[berkas] (ds1) at (20,74) {\textbf{dataset}\\\textit{candle} 1 menit};
+-  \node[proses,text width=38mm] (agg) at (66,74) {\textbf{agregasi 5 menit}};
++  \node[proses,text width=38mm] (agg) at (66,74) {gabungkan setiap\\lima \textit{candle}};
+   \node[berkas] (ds2) at (112,74) {\textbf{dataset}\\\textit{candle} 5 menit};
+ 
+   % dari ohlc_1m turun ke baris dataset (garis di y=54, di atas kotak agregasi)
+diff --git a/assets/tikz-v3/g3-skenario.tex b/assets/tikz-v3/g3-skenario.tex
+index 1307ce8..35bb89e 100644
+--- a/assets/tikz-v3/g3-skenario.tex
++++ b/assets/tikz-v3/g3-skenario.tex
+@@ -1,65 +1,58 @@
+-% G3-8 Skenario pengujian: penelitian pendahuluan -> eksperimen final pada
+-% sembilan kombinasi -> pembanding pada kombinasi terpilih.
+-% Menggantikan g3-tahapan-eksperimen (desain empat model setara).
+-% Sumber: diolah penulis dari konteks_skripsi_v3.9 ARAH BARU butir 2-4, 9
+-% dan keputusan horizon 9 kombinasi (3 Des 2026). Gambar Bab III, tanpa
+-% sitasi. Hasil penelitian pendahuluan sengaja tidak ditulis (butir 10a).
+-% v3 (25 Des 2026): pembanding dipangkas (butir 10c, keputusan Ferdi).
+-% v2 (9 Des 2026): satu halaman penuh, tiga blok bertumpuk, label pendek,
+-% huruf \small; keterangan kalimat dipindah ke narasi 3.10.
+-\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,
+-    blok/.style={draw,rectangle,align=left,inner sep=4pt,text width=102mm,
+-      anchor=north west},
+-    sel/.style={draw,rectangle,minimum width=16mm,minimum height=8mm,
++% G3-8 Skenario pengujian: pencarian kombinasi terbaik pada data latih, lalu
++% pengujian prediksi pada data uji.
++% Sumber: diolah penulis. Gambar Bab III, tanpa sitasi.
++% v4 (25 Des 2026): fokus prediksi (masukan dospem 2). Penelitian pendahuluan
++% dan LightGBM dihapus. Versi lama ada di riwayat git (3c07229).
++\begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
++    every node/.append style={execute at begin node=\setstretch{1}},
++    sel/.style={draw,rectangle,minimum width=14.6mm,minimum height=8mm,
+       align=center,inner sep=0pt},
+-    kepala/.style={sel,fill=black!10,font=\small\bfseries},
++    kepala/.style={sel,fill=black!10,font=\footnotesize\bfseries},
++    kotak/.style={draw,rectangle,align=center,inner sep=3pt},
+     ket/.style={align=center,text width=14mm},
+     panah/.style={-{Stealth[length=2.4mm]}}]
+ 
+-  % ================= (a) penelitian pendahuluan =================
+-  \node[blok,minimum height=34mm] (pend) at (0,0)
+-    {\textbf{(a) Penelitian pendahuluan}\\[3pt]
+-     Tahap 1\quad \textit{time frame} dan horizon\\[1pt]
+-     Tahap 2\quad metode optimasi\\[1pt]
+-     Tahap 3\quad panjang data latih\\[3pt]
+-     keluaran\quad $\rightarrow$ XGBoost dengan TPE};
+-
+-  % ================= (b) eksperimen final =================
+-  \draw (0,42) rectangle (110,100);
+-  \node[anchor=north west] at (3,44) {\textbf{(b) Eksperimen final}};
+-  \node[kepala,minimum width=22mm] at (16,58) {\textit{time frame}};
+-  \foreach \h/\x in {1/35,5/51,15/67,30/83,60/99}{
+-    \node[kepala] at (\x,58) {$h = \h$};
++  % ================= (a) pencarian kombinasi =================
++  \draw (0,0) rectangle (111,54);
++  \node[anchor=north west] at (2,1)
++    {\textbf{(a) Cari kombinasi terbaik} (data latih)};
++  \node[anchor=center] at (67,11) {horizon prediksi};
++  \node[kepala,minimum width=24mm] at (15,19) {\textit{candle}};
++  \foreach \h/\x in {1/36,5/52,15/68,30/84,60/100}{
++    \node[kepala] at (\x,19) {\h{} menit};
+   }
+-  \node[kepala,minimum width=22mm] at (16,66) {1 menit};
+-  \foreach \x in {35,51,67,83,99}{\node[sel] at (\x,66) {TPE};}
+-  \node[kepala,minimum width=22mm] at (16,74) {5 menit};
+-  \node[sel,fill=black!5] at (35,74) {--};
+-  \foreach \x in {51,67,83,99}{\node[sel] at (\x,74) {TPE};}
+-  \node[anchor=north west] at (5,79)
+-    {-- \ = horizon 1 menit hanya pada \textit{candle} 1 menit};
+-  \node[draw,anchor=north west,text width=94mm,align=center,inner sep=3pt,
+-        minimum height=10mm] at (8,87)
+-    {kombinasi terpilih: MAE validasi terkecil terhadap \textit{naive forecast}};
++  \node[kepala,minimum width=24mm] at (15,28) {1 menit};
++  \foreach \x/\n in {36/1,52/2,68/3,84/4,100/5}{\node[sel] at (\x,28) {\n};}
++  \node[kepala,minimum width=24mm] at (15,37) {5 menit};
++  \node[sel,fill=black!5] at (36,37) {--};
++  \foreach \x/\n in {52/6,68/7,84/8,100/9}{\node[sel] at (\x,37) {\n};}
++  \node at (54,48) {XGBoost dengan TPE dijalankan pada kombinasi 1 sampai 9};
+ 
+-  % ================= (c) pembanding =================
+-  \node[blok,minimum height=34mm] (banding) at (0,110)
+-    {\textbf{(c) Pembanding pada kombinasi terpilih}\\[3pt]
+-     $\bullet$ \textit{naive forecast}\\[1pt]
+-     $\bullet$ XGBoost \textit{default}\\[1pt]
+-     $\bullet$ LightGBM dengan TPE};
++  % ================= pilihan =================
++  \node[kotak,text width=70mm,minimum height=9mm] (pilih) at (54,67)
++    {\textbf{satu kombinasi terpilih}\\kesalahan validasi terkecil terhadap
++     \textit{naive forecast}};
+ 
+-  \node[blok,align=center,minimum height=12mm] (eval) at (0,152)
+-    {MAE, RMSE, dan MAPE pada data uji};
++  % ================= (b) pengujian =================
++  \draw (0,80) rectangle (111,132);
++  \node[anchor=north west] at (2,81)
++    {\textbf{(b) Uji prediksinya} (data uji)};
++  \node[kotak,fill=black!10,text width=44mm,minimum height=11mm] (xgb)
++    at (54,96) {\textbf{prediksi harga}\\XGBoost dengan TPE};
++  \node[kotak,text width=28mm,minimum height=15mm] (ukur) at (18,119)
++    {ukur kesalahan\\MAE, RMSE, MAPE};
++  \node[kotak,text width=54mm,minimum height=15mm] (acuan) at (76,119)
++    {nilai terhadap acuan\\\textit{naive forecast} dan XGBoost
++     \textit{default}};
++  \draw[panah] (xgb.south) -- (54,106) -| (ukur.north);
++  \draw[panah] (ukur.east) -- (acuan.west);
+ 
+-  % garis alir antarblok
+-  \draw[panah] (55,34) -- (55,42);
+-  \draw[panah] (55,100) -- (55,110);
+-  \draw[panah] (55,144) -- (55,152);
++  \draw[panah] (54,54) -- (pilih.north);
++  \draw[panah] (pilih.south) -- (54,80);
+ 
+   % ================= label rumusan masalah =================
+-  \draw[decorate,decoration={brace,amplitude=2mm}] (112,42) -- (112,100)
++  \draw[decorate,decoration={brace,amplitude=2mm}] (113,0) -- (113,72)
+     node[ket,midway,anchor=west,xshift=2.5mm] {RM 1--2};
+-  \draw[decorate,decoration={brace,amplitude=2mm}] (112,110) -- (112,164)
++  \draw[decorate,decoration={brace,amplitude=2mm}] (113,80) -- (113,132)
+     node[ket,midway,anchor=west,xshift=2.5mm] {RM 3};
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g3-split-purging.tex b/assets/tikz-v3/g3-split-purging.tex
+index 9e7ad06..f2aa352 100644
+--- a/assets/tikz-v3/g3-split-purging.tex
++++ b/assets/tikz-v3/g3-split-purging.tex
+@@ -14,20 +14,15 @@
+   \draw[panah] (14,-6) -- (124,-6);
+   \node[anchor=south] at (69,-6) {waktu};
+ 
+-  \node[latih,minimum width=74mm] (a1) at (14,6) {data latih (80\%)};
++  \node[latih,minimum width=74mm] (a1) at (14,6) {\textbf{data latih (80\%)}};
+   \node[buang,minimum width=6mm]  (a2) at (88,6) {};
+-  \node[uji,minimum width=30mm]   (a3) at (94,6) {data uji (20\%)};
++  \node[uji,minimum width=30mm]   (a3) at (94,6) {\textbf{data uji (20\%)}};
+ 
+-  % --- label purging, menunjuk ke potongan yang diarsir ---
+-  \draw[panah] (76,20) -| (a2.south);
+-  \node[anchor=east] at (76,20) {\textit{purging}};
++  \node[anchor=north] at (45,12) {untuk melatih model};
++  \node[anchor=north,align=center] at (109,12) {untuk menilai\\prediksi};
+ 
+-  % --- legenda ---
+-  \node[latih,minimum width=6mm] at (14,32) {};
+-  \node[anchor=west] at (21,32) {data latih};
+-  \node[buang,minimum width=6mm] at (58,32) {};
+-  \node[anchor=west] at (65,32) {dibuang (\textit{purging})};
+-  \node[uji,minimum width=6mm] at (100,32) {};
+-  \node[anchor=west] at (107,32) {data uji};
++  % --- label purging, menunjuk ke potongan yang diarsir ---
++  \draw[panah] (82,24) -| (a2.south);
++  \node[anchor=east] at (82,24) {dibuang (\textit{purging})};
+ 
+ \end{tikzpicture}
+diff --git a/assets/tikz-v3/g3-walk-forward.tex b/assets/tikz-v3/g3-walk-forward.tex
+index 07708b3..d1fa415 100644
+--- a/assets/tikz-v3/g3-walk-forward.tex
++++ b/assets/tikz-v3/g3-walk-forward.tex
+@@ -13,7 +13,7 @@
+   % --- penanda: semuanya di dalam data latih ---
+   \node[draw,anchor=west,align=center,inner sep=2.5pt,minimum height=7mm,
+         minimum width=96mm,fill=black!6] at (16,-12)
+-    {\textbf{data latih}};
++    {\textbf{data latih} (data uji tidak dipakai)};
+ 
+   \draw[panah] (16,-1) -- (112,-1);
+   \node[anchor=south,font=\footnotesize] at (64,-1) {arah waktu};
+@@ -40,10 +40,10 @@
+ 
+   % --- legenda ---
+   \node[sublatih,minimum width=6mm] at (16,90) {};
+-  \node[anchor=west] at (23,90) {jendela latih};
++  \node[anchor=west] at (23,90) {untuk melatih};
+   \node[jeda,minimum width=6mm] at (56,90) {};
+   \node[anchor=west] at (63,90) {dibuang (\textit{purging})};
+   \node[valid,minimum width=6mm] at (98,90) {};
+-  \node[anchor=west] at (105,90) {data validasi};
++  \node[anchor=west] at (105,90) {untuk menilai};
+ 
+ \end{tikzpicture}
+diff --git a/chapters/bab1-pendahuluan.tex b/chapters/bab1-pendahuluan.tex
+index 2637ae3..2f18c57 100644
+--- a/chapters/bab1-pendahuluan.tex
++++ b/chapters/bab1-pendahuluan.tex
+@@ -26,15 +26,15 @@
+ % Tahap 1 -- konteks [kartu D1, D5, D3]
+ Bitcoin merupakan mata uang elektronik yang memungkinkan pembayaran dikirim
+ langsung dari satu pihak ke pihak lain tanpa melalui lembaga keuangan
+-\cite{nakamoto2008}. Dalam perkembangannya, Bitcoin tidak hanya dipakai untuk
+-membayar, tetapi juga diperdagangkan sebagai aset investasi, termasuk dalam
+-mata uang rupiah (BTC/IDR).
++\cite{nakamoto2008}. Bitcoin juga diperdagangkan sebagai aset
++investasi, termasuk dalam mata uang rupiah (BTC/IDR), dan harganya sangat
++berfluktuasi.
+ % CEK: kalimat umum, tanpa sumber. Tambahkan data pasar kripto Indonesia
+ % (siaran pers atau statistik OJK) bila sumbernya sudah ada.
+-Sebagai aset investasi, harga Bitcoin dikenal sangat berfluktuasi.
+-Pada data harian sejak tahun 2014, volatilitasnya hampir 10 kali lebih tinggi
+-daripada volatilitas kurs mata uang utama \cite{baur2021}. Selain itu, \textit{return} kripto berekor tebal,
+-sehingga kenaikan atau penurunan harga yang besar lebih sering terjadi
++Pada data harian sejak tahun 2014, volatilitasnya, yaitu ukuran naik turunnya
++harga, hampir 10 kali lebih tinggi daripada volatilitas kurs mata uang utama
++\cite{baur2021}. Selain itu, perubahan harga (\textit{return}) kripto berekor
++tebal, artinya kenaikan atau penurunan harga yang besar lebih sering terjadi
+ daripada perkiraan distribusi normal \cite{mokni2024}.
+ 
+ % Tahap 2 -- pengguna dan definisi [kartu C1, C7, J8 1.4]
+@@ -43,14 +43,16 @@ Perubahan harga yang besar tersebut penting bagi \textit{trader} jangka
+ pendek. Pelaku pasar berbeda menurut horizon waktunya, mulai dari yang
+ bertransaksi dalam hitungan menit sampai yang memegang posisi selama beberapa
+ hari \cite{muller1997}. Salah satunya merupakan \textit{scalper}, yang pada
+-pasar \textit{futures} memegang posisinya hanya dalam hitungan menit
++pasar kontrak berjangka (\textit{futures}) memegang posisinya hanya dalam hitungan menit
+ \cite{silber1984}. Bagi \textit{scalper} dan \textit{trader} jangka pendek
+ lain yang memegang posisi lebih lama, perkiraan harga beberapa menit sampai
+ satu jam ke depan dibutuhkan sebelum membuka atau menutup posisi. Perkiraan
+ tersebut disebut prediksi, yaitu perkiraan kelanjutan suatu deret waktu
+ berdasarkan data yang sudah tersedia \cite{hyndman2021fpp3}. Jarak waktu prediksi disebut horizon prediksi,
+-misalnya 5 atau 15 menit ke depan, sedangkan lama satu \textit{candle}
+-disebut \textit{time frame}.
++misalnya 5 atau 15 menit ke depan. Data harga yang dipakai berbentuk
++\textit{candle}, yaitu ringkasan harga pembukaan, tertinggi, terendah, dan
++penutupan dalam satu selang waktu. Lama selang waktu tersebut disebut
++\textit{time frame}.
+ 
+ % Tahap 2 -- masalah dan urgensi [kartu D4, B2, B5, I5]
+ Namun, memprediksi harga Bitcoin dalam jangka pendek bukan hal yang mudah.
+@@ -70,9 +72,10 @@ kecil daripada \textit{naive forecast}.
+ 
+ % Tahap 2 -- kecocokan metode [kartu E5, B14, A2, E11, F2, F18]
+ Salah satu model yang dapat dipakai untuk tugas ini merupakan XGBoost, yaitu
+-model boosting berbasis pohon keputusan yang memakai
+-regularisasi, \textit{shrinkage}, dan \textit{column subsampling} untuk
+-mencegah \textit{overfitting} \cite{chen2016}. Model ini sudah pernah
++model yang menggabungkan banyak pohon keputusan secara bertahap. Setiap pohon
++baru memperbaiki kesalahan pohon sebelumnya. XGBoost juga memiliki beberapa
++cara untuk mencegah \textit{overfitting}, yaitu keadaan ketika model terlalu
++mengikuti data latih sehingga buruk pada data baru \cite{chen2016}. Model ini sudah pernah
+ diterapkan pada data Bitcoin 5 menit \cite{chen2020} dan memberi hasil
+ terbaik ketika menggabungkan prediksi Bitcoin harian \cite{wei2023}.
+ Meskipun begitu, akurasi XGBoost bergantung pada pengaturan
+@@ -80,8 +83,8 @@ Meskipun begitu, akurasi XGBoost bergantung pada pengaturan
+ pelatihan. Pada 28 kumpulan data klasifikasi, XGBoost dengan pengaturan
+ \textit{default} memberi hasil lebih buruk daripada XGBoost yang dioptimasi
+ \cite{bentejac2021}. Salah satu metode untuk mengoptimasi
+-\textit{hyperparameter} merupakan Tree-structured Parzen Estimator (TPE). TPE memakai hasil \textit{trial} sebelumnya untuk
+-memilih konfigurasi berikutnya yang lebih mungkin menghasilkan kesalahan
++\textit{hyperparameter} merupakan Tree-structured Parzen Estimator (TPE). TPE memakai hasil percobaan (\textit{trial}) sebelumnya untuk
++memilih pengaturan berikutnya yang lebih mungkin menghasilkan kesalahan
+ kecil \cite{bergstra2011}, dan ditemukan kuat pada model
+ \textit{gradient boosting} \cite{motz2022}. Namun, bukti tersebut belum
+ berasal dari data harga kripto.
+@@ -92,24 +95,25 @@ terdahulu. Penelitian \cite{rodrigues2025} memprediksi harga
+ sepuluh mata uang kripto dengan data per menit dan horizon 60 menit. Pada
+ penelitian tersebut, XGBoost dan LightGBM memakai pengaturan
+ \textit{default}, dan hasilnya jauh lebih buruk daripada model terbaiknya,
+-yaitu \textit{Gated Recurrent Unit} (GRU). Selain itu, penelitian tersebut
++yaitu \textit{Gated Recurrent Unit} (GRU), salah satu jenis jaringan saraf
++tiruan. Selain itu, penelitian tersebut
+ hanya memakai data 30 hari, tidak memakai pembanding naive, dan melakukan
+-normalisasi sebelum data dibagi, sehingga informasi data uji ikut masuk ke
++normalisasi (penyamaan skala data) sebelum data dibagi, sehingga informasi data uji ikut masuk ke
+ data latih. Sementara itu, penelitian \cite{araichi2026} memprediksi harga Bitcoin satu hari ke depan
+ dengan XGBoost yang dioptimasi dengan Random Search. Hasilnya,
+-\textit{random walk} justru lebih akurat daripada XGBoost. Adapun penelitian
++\textit{random walk}, yaitu tebakan bahwa harga besok sama dengan harga hari
++ini, justru lebih akurat daripada XGBoost. Adapun penelitian
+ \cite{liu2023ribaf} menemukan XGBoost lebih akurat daripada regresi linear
+ untuk \textit{return} harian 3.703 mata uang kripto, tetapi tidak memakai
+ pembanding naive.
+ 
+-Dari ketiga penelitian tersebut terlihat bahwa XGBoost sudah dipakai pada
+-data kripto, tetapi belum ditemukan penelitian yang memprediksi nilai harga
++Dengan demikian, XGBoost sudah dipakai pada data kripto, tetapi belum
++ditemukan penelitian yang memprediksi nilai harga
+ BTC/IDR per menit dengan XGBoost yang dioptimasi dengan TPE dan dibandingkan
+ dengan \textit{naive forecast}. Penelitian pertama dipakai sebagai acuan
+-utama karena paling mirip dengan penelitian ini, yaitu memakai data kripto
+-per menit dan memprediksi nilai harga. Kelemahan penelitian tersebut
++utama karena sama-sama memprediksi nilai harga kripto per menit. Kelemahan penelitian tersebut
+ diperbaiki dengan empat cara. Pertama, \textit{hyperparameter} XGBoost
+-dioptimasi. Kedua, \textit{naive forecast} dipakai sebagai pembanding.
++dioptimasi. Kedua, \textit{naive forecast} dipakai sebagai acuan penilaian.
+ Ketiga, data yang dipakai lebih panjang, yaitu sekitar 69 hari. Keempat,
+ pengolahan data hanya memakai informasi dari data latih.
+ 
+@@ -127,21 +131,23 @@ perlu diuji.
+ % Tahap 5 -- penutup; sumber data dari context/konteks_collector_data_v3.2.md
+ % (Bagian 3, 6) dan context/konteks_skripsi_v3.9.md (ARAH BARU butir 1--4, 9).
+ Oleh karena itu, penelitian ini memprediksi harga BTC/IDR jangka pendek
+-dengan XGBoost yang dioptimasi dengan TPE melalui pustaka Optuna. Data yang
+-dipakai merupakan data harga yang dikumpulkan sendiri setiap menit dari
+-\textit{Application Programming Interface} (API) publik Indodax dari
++dengan XGBoost yang dioptimasi dengan TPE. Data yang
++dipakai dikumpulkan sendiri setiap menit dari
++\textit{Application Programming Interface} (API) publik Indodax, yaitu
++layanan untuk mengambil data secara otomatis. Data tersebut mencakup periode
+ 9 Oktober sampai 17 Desember 2026, yaitu 100.000 \textit{candle} 1 menit,
+-lalu diolah menjadi dataset \textit{candle} 1 menit dan 5 menit. Model diterapkan pada sembilan kombinasi
++lalu diolah juga menjadi \textit{candle} 5 menit. Model diterapkan pada sembilan kombinasi
+ \textit{time frame} dan horizon prediksi 1 sampai 60 menit. Dari kombinasi
+ tersebut, dipilih kombinasi yang paling unggul terhadap \textit{naive
+-forecast} pada data validasi. Pada kombinasi terpilih, XGBoost dengan TPE
+-dibandingkan dengan \textit{naive forecast}, XGBoost dengan pengaturan
+-\textit{default}, dan LightGBM yang juga dioptimasi dengan TPE.
+-% CEK: daftar pembanding (butir 10c) diputuskan Ferdi 25 Des 2026, tinggal
+-% dikonfirmasi ke dosen.
+-Seluruh model diukur dengan \textit{Mean Absolute Error} (MAE),
+-\textit{Root Mean Square Error} (RMSE), dan \textit{Mean Absolute Percentage
+-Error} (MAPE) pada data uji yang sama.
++forecast} pada data validasi, yaitu bagian data latih yang disisihkan untuk
++menilai model. Prediksi pada kombinasi terpilih kemudian diukur dengan
++\textit{Mean Absolute Error} (MAE), \textit{Root Mean Square Error} (RMSE),
++dan \textit{Mean Absolute Percentage Error} (MAPE). Ketiganya mengukur besar
++kesalahan prediksi, sehingga nilai yang lebih kecil berarti prediksi lebih
++akurat. Hasilnya dinilai terhadap dua acuan, yaitu \textit{naive forecast} dan XGBoost dengan pengaturan
++\textit{default}.
++% Fokus prediksi sesuai judul (masukan dospem 2, 25 Des 2026): LightGBM dan
++% kata "pembanding" pada RM3 dihapus. Versi lama ada di riwayat git (3c07229).
+ 
+ \section{Rumusan Masalah}
+ \label{sec:rumusan}
+@@ -152,9 +158,9 @@ sebagai berikut:
+         untuk memprediksi harga BTC/IDR jangka pendek?
+   \item\label{rm:2} Pada \textit{time frame} dan horizon prediksi berapa
+         model XGBoost dengan optimasi TPE memberi prediksi paling baik?
+-  \item\label{rm:3} Bagaimana kinerja model XGBoost dengan optimasi TPE
+-        dibandingkan dengan \textit{naive forecast} dan model pembanding
+-        lain berdasarkan nilai MAE, RMSE, dan MAPE?
++  \item\label{rm:3} Seberapa akurat prediksi harga BTC/IDR yang dihasilkan
++        model XGBoost dengan optimasi TPE berdasarkan nilai MAE, RMSE, dan
++        MAPE?
+ \end{enumerate}
+ 
+ \section{Tujuan Penelitian}
+@@ -165,9 +171,9 @@ Tujuan penelitian ini adalah sebagai berikut:
+   \item\label{tujuan:2} Menentukan \textit{time frame} dan horizon prediksi
+         yang membuat model XGBoost dengan optimasi TPE memberi prediksi
+         paling baik.
+-  \item\label{tujuan:3} Mengevaluasi kinerja model XGBoost dengan optimasi
+-        TPE dibandingkan dengan \textit{naive forecast} dan model pembanding
+-        lain berdasarkan nilai MAE, RMSE, dan MAPE.
++  \item\label{tujuan:3} Mengukur akurasi prediksi harga BTC/IDR yang
++        dihasilkan model XGBoost dengan optimasi TPE berdasarkan nilai MAE,
++        RMSE, dan MAPE.
+ \end{enumerate}
+ 
+ \section{Manfaat Penelitian}
+@@ -182,11 +188,11 @@ Manfaat penelitian ini adalah sebagai berikut:
+         dijadikan strategi \textit{trading}.
+   \item \textbf{Bagi keilmuan.} Hasil penelitian menambah referensi
+         penerapan XGBoost dengan optimasi TPE pada data harga kripto per
+-        menit, dengan \textit{naive forecast} dan model lain sebagai
+-        pembanding.
++        menit, dengan \textit{naive forecast} sebagai acuan penilaian.
+   \item \textbf{Bagi peneliti selanjutnya.} Alur pengumpulan data,
+-        pembagian data berurutan waktu, dan validasi \textit{walk-forward}
+-        pada penelitian ini dapat diulang untuk aset atau periode lain.
++        pembagian data berurutan waktu, dan validasi \textit{walk-forward},
++        yaitu penilaian model pada data yang waktunya selalu sesudah data
++        latih, pada penelitian ini dapat diulang untuk aset atau periode lain.
+ \end{enumerate}
+ % CEK: apakah ada output aplikasi/dashboard? Bila ada, manfaat ditulis ulang
+ % sebagai manfaat setelah aplikasi selesai dibuat. Menunggu keputusan dosen.
+@@ -207,18 +213,20 @@ Batasan masalah penelitian ini adalah sebagai berikut:
+         pada penelitian ini disebut prediksi jangka pendek. Horizon 1 menit
+         hanya dipakai pada \textit{candle} 1 menit, sehingga terdapat
+         sembilan kombinasi \textit{time frame} dan horizon.
+-  \item Model utama berupa XGBoost. Model pembanding berupa
+-        \textit{naive forecast}, XGBoost dengan pengaturan \textit{default},
+-        dan LightGBM dengan optimasi TPE.
+-  \item Metode optimasi \textit{hyperparameter} yang dipakai berupa TPE.
++  \item Model yang dipakai berupa XGBoost dengan metode optimasi
++        \textit{hyperparameter} TPE.
++  \item Akurasi prediksi dinilai terhadap dua acuan, yaitu \textit{naive
++        forecast} dan XGBoost dengan pengaturan \textit{default}. Penelitian
++        ini tidak membandingkan XGBoost dengan model \textit{machine
++        learning} lain.
+   \item Data dibagi berurutan menurut waktu, yaitu 80\% data awal sebagai data
+         latih dan 20\% data akhir sebagai data uji.
+   \item Fitur hanya berasal dari harga pembukaan, tertinggi, terendah,
+         penutupan, dan volume (OHLCV) serta waktu (\textit{timestamp})
+         \textit{candle}. Penelitian ini tidak memakai data sentimen,
+-        berita, \textit{on-chain}, maupun \textit{order book}.
+-  \item Semua model dievaluasi pada data uji yang sama dengan MAE, RMSE,
+-        dan MAPE.
++        berita, transaksi pada jaringan Bitcoin (\textit{on-chain}), maupun
++        daftar antrean beli dan jual (\textit{order book}).
++  \item Akurasi diukur pada data uji dengan MAE, RMSE, dan MAPE.
+   \item Penelitian ini tidak menguji strategi \textit{trading}, biaya
+         transaksi, atau keuntungan.
+ \end{enumerate}
+diff --git a/chapters/bab2-tinjauan-pustaka.tex b/chapters/bab2-tinjauan-pustaka.tex
+index 2546ae4..d5d0c7f 100644
+--- a/chapters/bab2-tinjauan-pustaka.tex
++++ b/chapters/bab2-tinjauan-pustaka.tex
+@@ -185,9 +185,7 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
+     \hline
+     -- & \textbf{Penelitian ini} &
+     Per menit (\textit{candle} 1 dan 5 menit), BTC/IDR & Harga &
+-    XGBoost, dengan model boosting lain sebagai pembanding &
+-    \textit{Tree-structured Parzen Estimator} (TPE), dengan metode lain
+-    sebagai pembanding &
++    XGBoost & \textit{Tree-structured Parzen Estimator} (TPE) &
+     Ya (\textit{naive forecast}) \\
+     \hline
+   \end{tabular}
+@@ -207,7 +205,8 @@ harian.
+ Bitcoin merupakan sistem uang elektronik \textit{peer-to-peer} yang
+ memungkinkan pembayaran daring dikirim langsung tanpa melalui lembaga
+ keuangan. Transaksi dicatat berurutan dalam rantai blok yang diamankan dengan
+-\textit{proof-of-work}, dan rantai terpanjang menjadi bukti urutan transaksi
++\textit{proof-of-work}, yaitu perhitungan komputer yang harus diselesaikan
++sebelum blok baru ditambahkan, dan rantai terpanjang menjadi bukti urutan transaksi
+ \cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
+ sebagai aset, termasuk dalam mata uang rupiah (BTC/IDR). Perdagangan Bitcoin
+ berlangsung setiap hari tanpa jam buka dan jam tutup.
+@@ -234,11 +233,14 @@ sama dengan hasil pada periode lain.
+ % CEK: nama parameter permintaan (pasangan, rentang waktu) tidak tercatat di
+ % kartu H3; yang tercatat hanya tf. Cocokkan dengan dokumentasi dan collector.
+ Harga BTC/IDR pada penelitian ini diambil dari \textit{Application Programming
+-Interface} (API) publik Indodax. API tersebut dapat dipakai tanpa kunci akses,
++Interface} (API) publik Indodax. API merupakan layanan yang memungkinkan sebuah
++program meminta data dari sistem lain secara otomatis. API tersebut dapat dipakai tanpa kunci akses,
+ membatasi permintaan sampai 180 kali per menit, dan mengembalikan data dalam
+-bentuk \textit{JavaScript Object Notation} (JSON) \cite{indodaxapi}. Salah
++bentuk \textit{JavaScript Object Notation} (JSON), yaitu format teks untuk
++bertukar data antarprogram \cite{indodaxapi}. Salah
+ satu layanannya merupakan riwayat \textit{candle}, yang diminta melalui
+-\textit{endpoint} \texttt{/tradingview/history\_v2} dengan parameter pasangan
++\textit{endpoint}, atau alamat layanan,
++\texttt{/tradingview/history\_v2} dengan parameter pasangan
+ aset, \textit{time frame}, dan rentang waktu. \textit{Time frame} yang
+ tersedia antara lain 1, 15, 30, 60, dan 240 menit, serta harian dan mingguan.
+ Harga BTC/IDR pada Indodax bergerak dalam kelipatan Rp1.000.
+@@ -260,9 +262,9 @@ menjadi satu \textit{candle} ditunjukkan pada Gambar~\ref{fig:data-indodax}.
+ 
+ Gambar~\ref{fig:data-indodax} terdiri atas tiga bagian. Bagian (a)
+ menunjukkan permintaan ke API dengan parameter pasangan aset, \textit{time
+-frame}, dan rentang waktu. Bagian (b) menunjukkan respons berupa daftar objek
+-JSON, dan setiap objek memuat enam nilai. Bagian (c) menunjukkan arti keempat
+-harga pada satu \textit{candle}. Badan \textit{candle} dibatasi oleh harga
++frame}, dan rentang waktu. Bagian (b) menunjukkan contoh satu objek JSON dari baris pertama Tabel~\ref{tab:cuplikan},
++yang memuat enam nilai. Bagian (c) menunjukkan bentuk umum
++\textit{candle} dan arti keempat harganya. Badan \textit{candle} dibatasi oleh harga
+ pembukaan dan penutupan, sedangkan garis tipis di atas dan di bawahnya
+ menunjukkan harga tertinggi dan terendah. Lebar satu \textit{candle} sama
+ dengan satu \textit{time frame}.
+@@ -313,7 +315,7 @@ sebelumnya. Penanganan \textit{candle} seperti ini dibahas pada Bab~III.
+ \label{sec:deretwaktu}
+ Subbab ini membahas dasar prediksi pada data deret waktu. Pembahasan dimulai
+ dari deret waktu dan horizon prediksi, lalu \textit{return} logaritmik sebagai
+-target, \textit{naive forecast} sebagai pembanding, dan fitur yang dapat
++target, \textit{naive forecast} sebagai acuan penilaian, dan fitur yang dapat
+ dibentuk dari data deret waktu.
+ 
+ \subsection{Deret Waktu dan Horizon Prediksi}
+@@ -344,7 +346,8 @@ pendek.
+ \label{subsec:return}
+ % [kartu J3] 9.2.2 pers. 9.11 hlm. 307 (ekstrapolasi = turunan [PR])
+ Penelitian ini tidak memprediksi harga secara langsung, melainkan memprediksi
+-\textit{return} logaritmik pada horizon $h$. Pilihan tersebut diambil karena
++\textit{return} logaritmik pada horizon $h$. \textit{Return} menyatakan
++perubahan harga dari satu waktu ke waktu berikutnya. Pilihan tersebut diambil karena
+ prediksi pohon regresi pada setiap daerah merupakan rata-rata target data latih
+ di daerah tersebut \cite{hastie2009}. Akibatnya, model berbasis pohon tidak
+ dapat memprediksi nilai di luar rentang target data latihnya, padahal harga
+@@ -363,7 +366,10 @@ horizon $h$ merupakan
+ % [kartu J5] pers. 1.6 hlm. 4; jumlah multi-periode hlm. 5 (Tsay ed. 1).
+ \textit{Return} logaritmik disebut juga \textit{continuously compounded
+ return}. \textit{Return} logaritmik untuk beberapa periode sama dengan jumlah
+-\textit{return} logaritmik setiap periodenya \cite{tsay2002}. Hasil prediksi
++\textit{return} logaritmik setiap periodenya \cite{tsay2002}. Sebagai contoh,
++harga yang naik dari Rp1.000.000.000 menjadi Rp1.001.000.000 memiliki
++\textit{return} logaritmik $\ln(1{,}001) \approx 0{,}001$ atau sekitar 0,1\%.
++Hasil prediksi
+ \textit{return} dikembalikan ke satuan rupiah dengan
+ \begin{equation}
+   \hat{P}_{t+h} = P_t \exp\!\left(\hat{r}_{t,h}\right).
+@@ -415,14 +421,16 @@ Pada Gambar~\ref{fig:horizon-naive}, data hanya tersedia sampai waktu $t$.
+ waktu $t+h$, sehingga garisnya datar. Model memprediksi \textit{return}
+ $\hat{r}_{t,h}$ terlebih dahulu, lalu mengubahnya menjadi harga dengan
+ Persamaan~\eqref{eq:konversi}. Jarak antara $t$ dan $t+h$ merupakan horizon
+-prediksi. \textit{Naive forecast} bukan pembanding yang lemah. Pada data
++prediksi. \textit{Naive forecast} bukan acuan yang lemah. Pada data
+ harga kripto harian, model naive dilaporkan sulit dikalahkan oleh model
+ \textit{machine learning} maupun \textit{deep learning} \cite{puoti2024}.
+ 
+ \subsection{Fitur pada Data Deret Waktu}
+ \label{subsec:teorifitur}
+ % [kartu J8] 10.6 (lag), 7.4 (Fourier); [kartu J6] bagian 2.1
+-Model boosting tidak membaca urutan waktu secara langsung. Karena itu,
++Fitur merupakan nilai masukan yang dipakai model untuk memprediksi, sedangkan
++target merupakan nilai yang diprediksi. Model boosting tidak membaca urutan
++waktu secara langsung. Karena itu,
+ informasi dari masa lalu perlu diubah menjadi fitur pada setiap baris data.
+ Fitur \textit{lag} merupakan nilai suatu variabel pada beberapa periode
+ sebelumnya \cite{hyndman2021fpp3}. Fitur statistik bergulir merupakan ringkasan,
+@@ -439,6 +447,11 @@ padahal angkanya berjauhan.
+ \section{\textit{Gradient Boosting}}
+ \label{sec:boosting}
+ % [kartu E1]
++Pohon keputusan merupakan model yang memprediksi dengan serangkaian pertanyaan
++ya atau tidak. Misalnya, bila harga turun dalam 5 menit terakhir, data masuk ke
++cabang kiri, dan bila tidak, data masuk ke cabang kanan. Ujung setiap cabang
++disebut daun dan berisi nilai prediksi.
++
+ \textit{Gradient boosting} merupakan metode yang membangun model secara
+ bertahap \cite{friedman2001}. Setiap pohon keputusan baru dilatih untuk
+ memperbaiki kesalahan model sebelumnya, lalu hasil semua pohon digabung
+@@ -471,7 +484,7 @@ pada Gambar~\ref{fig:gradient-boosting}.
+ 
+ Berdasarkan Gambar~\ref{fig:gradient-boosting}, proses dimulai dari model
+ awal $F_0(x)$. Pohon ditambahkan satu per satu sampai pohon ke-$M$, dan setiap
+-pohon dilatih pada sisa kesalahan model sebelumnya. Gabungan seluruh pohon
++pohon dilatih pada sisa kesalahan (residual) model sebelumnya. Gabungan seluruh pohon
+ menjadi model akhir.
+ 
+ % [kartu E7]
+@@ -538,7 +551,9 @@ subsampling} hanya memakai sebagian fitur ketika membangun pohon.
+ Setiap pohon baru dibangun dari turunan pertama dan turunan kedua
+ \textit{loss} terhadap prediksi model sebelumnya. Untuk contoh ke-$i$, kedua
+ turunan tersebut ditulis $g_i$ dan $q_i$. Turunan kedua ditulis $q_i$ supaya
+-tidak tertukar dengan horizon $h$. Bila himpunan contoh pada satu daun
++tidak tertukar dengan horizon $h$. Secara sederhana, $g_i$ menunjukkan arah dan
++besar kesalahan prediksi, sedangkan $q_i$ menunjukkan seberapa cepat $g_i$
++berubah ketika prediksinya diubah. Bila himpunan contoh pada satu daun
+ dijumlahkan, diperoleh $G = \sum g_i$ dan $Q = \sum q_i$. Bobot optimal satu
+ daun merupakan
+ \begin{equation}
+@@ -567,7 +582,8 @@ simpul dipecah menjadi daun kiri dan daun kanan \cite{chen2016},
+   \item[$G_R$, $Q_R$] jumlah $g_i$ dan jumlah $q_i$ pada calon daun kanan,
+   \item[$\gamma$] penalti daun pada Persamaan~\eqref{eq:xgbreg}.
+ \end{keterangan}
+-Pemecahan dengan Gain terbesar dipilih. Proses tersebut ditunjukkan pada
++Semakin besar nilai Gain, semakin besar kesalahan yang berkurang karena
++pemecahan tersebut. Karena itu, pemecahan dengan Gain terbesar dipilih. Proses tersebut ditunjukkan pada
+ Gambar~\ref{fig:xgb-pohon}.
+ 
+ \begin{figure}[H]
+@@ -671,24 +687,8 @@ harga, tetapi menunjukkan bahwa nilai \textit{hyperparameter} perlu dicari.
+ Cara mencarinya dibahas pada Subbab~\ref{sec:optimasi}.
+ 
+ 
+-\section{Model Pembanding}
+-\label{sec:pembanding}
+-% CatBoost dan AdaBoost.R2 dihapus 25 Des 2026 (pembanding dipangkas, butir
+-% 10c). Isi lama ada di riwayat git (2057787).
+-Selain XGBoost, penelitian ini memakai LightGBM sebagai model pembanding.
+-LightGBM dipilih karena sama-sama merupakan \textit{gradient boosting} dengan
+-pohon keputusan. Dengan demikian, XGBoost dibandingkan dengan model yang masih
+-satu keluarga.
+-
+-% [kartu E4, E6]
+-LightGBM merupakan implementasi \textit{gradient boosting} yang dirancang agar
+-pelatihan lebih cepat \cite{ke2017}. LightGBM mengurangi jumlah data dan jumlah
+-fitur yang perlu diperiksa saat mencari titik pemecahan, sehingga pelatihan
+-menjadi jauh lebih cepat dengan akurasi yang hampir sama. Pohon LightGBM tumbuh
+-secara \textit{leaf-wise}, yaitu hanya memecah daun yang memberi penurunan
+-\textit{loss} terbesar. Cara ini dapat menyebabkan \textit{overfitting} pada
+-data kecil, sehingga kedalaman pohon perlu dibatasi \cite{lightgbmfeatures}.
+-
++% Subbab Model Pembanding (LightGBM) dihapus 25 Des 2026 supaya isi sesuai
++% judul (masukan dospem 2). Isi lama ada di riwayat git (3c07229).
+ 
+ \section{Optimasi \textit{Hyperparameter} dengan
+   \textit{Tree-structured Parzen Estimator}}
+@@ -714,11 +714,14 @@ pada penelitian ini.
+ % [kartu F2] bagian 4 hlm. PDF 4
+ Tree-structured Parzen Estimator (TPE) termasuk Bayesian Optimization, yaitu
+ metode yang memakai hasil \textit{trial} sebelumnya untuk memilih
+-\textit{trial} berikutnya \cite{bergstra2011}. TPE mengurutkan
++\textit{trial} berikutnya \cite{bergstra2011}. Secara sederhana, TPE belajar
++dari percobaan yang sudah dilakukan. Pengaturan yang mirip dengan percobaan
++berhasil baik lebih sering dicoba lagi. TPE mengurutkan
+ \textit{trial} yang sudah dijalankan menurut nilai \textit{loss}-nya, lalu
+ membaginya menjadi dua kelompok. Batas kedua kelompok merupakan nilai $y^{*}$,
+ yaitu kuantil $\gamma_{\text{TPE}}$ dari \textit{loss} yang sudah teramati.
+-Sebaran konfigurasi pada kedua kelompok dimodelkan sebagai
++Kuantil tersebut memisahkan sebagian kecil \textit{trial} dengan kesalahan
++terkecil dari \textit{trial} lainnya. Sebaran konfigurasi pada kedua kelompok dimodelkan sebagai
+ \begin{equation}
+   p(\theta \mid y) =
+   \begin{cases}
+@@ -787,7 +790,9 @@ bukan data harga.
+ \section{Validasi Deret Waktu dan Kebocoran Data}
+ \label{sec:validasi}
+ % [kartu G4, G5]
+-Validasi silang biasa mengacak data, sehingga urutan waktunya rusak
++Validasi silang merupakan cara menilai model dengan membagi data menjadi
++beberapa bagian yang bergantian dipakai untuk melatih dan menilai. Validasi
++silang biasa mengacak data, sehingga urutan waktunya rusak
+ \cite{cerqueira2020}. Pada data deret waktu, data latih harus selalu berada
+ sebelum data validasi. Salah satu caranya merupakan \textit{prequential in
+ blocks}, yaitu model dilatih pada data awal, lalu diuji pada bagian data
+@@ -811,7 +816,8 @@ latih bertambah pada setiap putaran, dan periode uji bergeser ke data
+ berikutnya. Evaluasi yang hanya memakai satu periode uji rentan terhadap
+ kejadian unik pada periode tersebut, dan urutan akurasi antarmetode dapat
+ berubah ketika periode ujinya diganti \cite{tashman2000}. Karena itu,
+-penelitian ini memakai beberapa \textit{fold} validasi di dalam data latih.
++penelitian ini memakai beberapa \textit{fold}, yaitu putaran validasi, di dalam
++data latih.
+ 
+ % [kartu J4] hlm. 104--105, 107
+ Kebocoran data merupakan masuknya informasi dari data uji ke dalam proses
+@@ -836,7 +842,7 @@ Ilustrasi \textit{purging} ditunjukkan pada Gambar~\ref{fig:purging}.
+ 
+ \begin{figure}[H]
+   \centering
+-  \gambartikz{assets/tikz-v3/g2-purging}
++  \gambartikz[0.9]{assets/tikz-v3/g2-purging}
+   \caption[\textit{Purging} pada Data Latih]{\textit{Purging} pada Data Latih
+     \cite{lopezdeprado2018}}
+   \label{fig:purging}
+@@ -896,7 +902,8 @@ MAE merupakan rata-rata nilai mutlak galat prediksi,
+ \end{keterangan}
+ Satuan MAE sama dengan satuan variabel yang diukur \cite{willmott2005},
+ sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan. MAE
+-juga lebih \textit{robust} terhadap pencilan dibandingkan ukuran yang berbasis
++juga lebih tahan (\textit{robust}) terhadap pencilan, yaitu nilai yang jauh
++berbeda dari nilai lainnya, dibandingkan ukuran yang berbasis
+ kuadrat \cite{hodson2022}. Prediksi yang meminimalkan \textit{loss} absolut
+ merupakan median, sedangkan prediksi yang meminimalkan \textit{loss} kuadrat
+ merupakan rata-rata \cite{gneiting2011}. Ukuran galat juga sebaiknya ditetapkan sejak awal serta
+@@ -1020,17 +1027,16 @@ Berdasarkan Tabel~\ref{tab:gap}, belum ditemukan penelitian yang sekaligus
+ memenuhi empat hal berikut. Pertama, memprediksi nilai harga Bitcoin, bukan
+ arahnya, pada data per menit dengan beberapa \textit{time frame} dan horizon.
+ Kedua, mengoptimasi \textit{hyperparameter} XGBoost dengan TPE. Ketiga,
+-memakai \textit{naive forecast} sebagai pembanding pada data per menit.
++memakai \textit{naive forecast} sebagai acuan penilaian pada data per menit.
+ Keempat, memakai data harga BTC/IDR yang dikumpulkan langsung dari API publik
+ Indodax. Kontribusi penelitian ini dari sisi Informatika terletak pada
+ rancangan eksperimennya, bukan pada teori keuangan. Rancangan tersebut
+ mencakup pembagian data berurutan waktu dengan \textit{purging}, validasi
+-\textit{walk-forward}, dan perbandingan dengan pembanding pada data uji yang
+-sama.
++\textit{walk-forward}, dan penilaian terhadap acuan pada data uji yang sama.
+ 
+ Keempat hal tersebut saling berkaitan. Prediksi nilai harga pada beberapa
+ \textit{time frame} dan horizon baru berarti bila dibandingkan dengan
+-pembanding yang sulit dikalahkan, yaitu \textit{naive forecast} pada
++acuan yang sulit dikalahkan, yaitu \textit{naive forecast} pada
+ Subbab~\ref{subsec:naive}. Optimasi \textit{hyperparameter} diperlukan supaya
+ kemampuan XGBoost tidak dinilai dari pengaturan bawaan pustaka, seperti
+ dibahas pada Subbab~\ref{subsec:xgbhyper}. Data juga perlu dikumpulkan
+@@ -1067,12 +1073,10 @@ kombinasi \textit{time frame} dan horizon, lalu memilih kombinasi dengan MAE
+ validasi paling kecil terhadap \textit{naive forecast}.
+ 
+ Lajur ketiga merupakan evaluasi untuk menjawab rumusan masalah ketiga. Pada
+-kombinasi terpilih, XGBoost dengan TPE dibandingkan dengan \textit{naive
+-forecast}, XGBoost dengan pengaturan \textit{default}, dan LightGBM dengan
+-TPE. Semua model diukur
+-dengan MAE, RMSE, dan MAPE pada data uji yang sama.
++kombinasi terpilih, akurasi prediksi XGBoost dengan TPE diukur dengan MAE,
++RMSE, dan MAPE pada data uji. Hasilnya dinilai terhadap dua acuan, yaitu
++\textit{naive forecast} dan XGBoost dengan pengaturan \textit{default}.
+ 
+ Lajur keempat merupakan hasil yang diharapkan, yaitu \textit{time frame} dan
+ horizon dengan MAE validasi terbaik bagi XGBoost dengan TPE, serta besar
+-keunggulan atau kekalahannya terhadap \textit{naive forecast} dan pembanding
+-lain.
++akurasi prediksinya dibandingkan dengan kedua acuan tersebut.
+diff --git a/chapters/bab3-metodologi.tex b/chapters/bab3-metodologi.tex
+index 8b92131..8287d12 100644
+--- a/chapters/bab3-metodologi.tex
++++ b/chapters/bab3-metodologi.tex
+@@ -26,8 +26,8 @@ evaluasi, serta peralatan yang dipakai. Penelitian ini merupakan penelitian
+ kuantitatif dengan strategi eksperimen. Model XGBoost dengan optimasi
+ Tree-structured Parzen Estimator (TPE), selanjutnya disebut XGBoost dengan
+ TPE, dijalankan pada beberapa kondisi, lalu
+-hasilnya dibandingkan dengan \textit{naive forecast} dan model pembanding lain
+-memakai angka galat. Datanya merupakan data primer berupa \textit{candle} yang
++akurasi prediksinya diukur dengan angka galat dan dinilai terhadap
++\textit{naive forecast}. Datanya merupakan data primer berupa \textit{candle} yang
+ dikumpulkan secara otomatis dari API publik Indodax.
+ 
+ \section{Deskripsi Studi Kasus dan Urgensinya}
+@@ -46,7 +46,7 @@ dibatasi antara 1 dan 60 menit.
+ 
+ Sebagai eksplorasi data awal, pada 100.000 \textit{candle} 1 menit dari
+ 9 Oktober sampai 17 Desember 2026, harga BTC/IDR rata-rata sekitar
+-Rp1,23 miliar. Median besar perubahan harga dalam 5 menit merupakan Rp664.000
++Rp1,23 miliar. Median, atau nilai tengah, dari besar perubahan harga dalam 5 menit merupakan Rp664.000
+ atau 0,055\%. Dalam 15 menit, mediannya menjadi sekitar Rp1,28 juta atau
+ 0,105\%, dan dalam 60 menit menjadi sekitar Rp2,85 juta atau 0,230\%. Pada
+ 10\% kejadian, perubahan harga dalam 60 menit melebihi 0,913\%. Dalam satu
+@@ -59,11 +59,11 @@ mencapai 17,27\%, yaitu pada 4 Desember 2026.
+ Angka tersebut menunjukkan bahwa harga BTC/IDR dapat berubah jutaan rupiah
+ dalam waktu satu jam. Namun, perubahan harga dalam beberapa menit umumnya kecil,
+ sehingga model prediksi belum tentu lebih baik daripada menganggap harga tidak
+-berubah. Karena itu, setiap model pada penelitian ini dibandingkan dengan
++berubah. Karena itu, prediksi pada penelitian ini dinilai terhadap
+ \textit{naive forecast} pada Persamaan~\eqref{eq:naive}.
+ 
+ \section{Tahapan Penelitian}
+-Tahapan penelitian ini terdiri atas sepuluh langkah. Alurnya ditunjukkan dalam
++Tahapan penelitian ini terdiri atas sembilan langkah. Alurnya ditunjukkan dalam
+ bentuk diagram alir pada Gambar~\ref{fig:alur}.
+ 
+ \begin{figure}[H]
+@@ -77,30 +77,26 @@ Berdasarkan Gambar~\ref{fig:alur}, langkah pertama merupakan studi literatur
+ untuk menemukan celah penelitian dan landasan metode
+ (Bab~II). Langkah kedua merupakan pengumpulan
+ \textit{candle} 1 menit dari API publik Indodax ke basis data SQLite
+-(Subbab~\ref{sec:kumpul}). Langkah ketiga merupakan penelitian pendahuluan
+-dengan data 10 Oktober sampai 9 November 2026 untuk memilih model dan metode
+-optimasi yang menjadi fokus (Subbab~\ref{sec:pendahuluan}). Penelitian
+-pendahuluan digambar sebagai proses terdefinisi karena langkahnya dirinci pada
+-subbab tersendiri.
++(Subbab~\ref{sec:kumpul}).
+ 
+-Langkah keempat merupakan praproses 100.000 \textit{candle} 1 menit dari
++Langkah ketiga merupakan praproses 100.000 \textit{candle} 1 menit dari
+ 9 Oktober sampai 17 Desember 2026, yaitu pembentukan \textit{candle} 5 menit, penetapan harga yang dipakai,
+-dan penanganan data hilang (Subbab~\ref{sec:praproses}). Langkah kelima
++dan penanganan data hilang (Subbab~\ref{sec:praproses}). Langkah keempat
+ merupakan pembentukan fitur dan target (Subbab~\ref{sec:fitur}). Langkah
+-keenam merupakan pembagian data menjadi data latih dan data uji dengan
++kelima merupakan pembagian data menjadi data latih dan data uji dengan
+ \textit{purging} (Subbab~\ref{sec:bagi}).
+ 
+-Langkah ketujuh merupakan optimasi XGBoost dengan TPE pada satu kombinasi
+-\textit{time frame} dan horizon prediksi. Langkah ini juga digambar sebagai
+-proses terdefinisi, karena rinciannya ditunjukkan pada diagram alir tersendiri
+-di Subbab~\ref{sec:model}. Langkah ketujuh diulang sampai kesembilan kombinasi
++Langkah keenam merupakan optimasi XGBoost dengan TPE pada satu kombinasi
++\textit{time frame} dan horizon prediksi. Langkah ini digambar sebagai proses
++terdefinisi, karena rinciannya ditunjukkan pada diagram alir tersendiri di
++Subbab~\ref{sec:model}. Langkah keenam diulang sampai kesembilan kombinasi
+ selesai dijalankan, seperti ditandai simbol keputusan pada
+-Gambar~\ref{fig:alur}. Langkah kedelapan merupakan pemilihan kombinasi
+-berdasarkan MAE validasi terhadap \textit{naive forecast}. Langkah kesembilan
+-merupakan pengujian model pembanding pada kombinasi terpilih
+-(Subbab~\ref{sec:skenario}). Langkah kesepuluh merupakan evaluasi pada data uji
+-dengan \textit{Mean Absolute Error} (MAE), \textit{Root Mean Squared Error}
+-(RMSE), dan \textit{Mean Absolute Percentage Error} (MAPE)
++Gambar~\ref{fig:alur}. Langkah ketujuh merupakan pemilihan kombinasi
++berdasarkan MAE validasi terhadap \textit{naive forecast}. Langkah kedelapan
++merupakan prediksi harga pada data uji dengan kombinasi terpilih
++(Subbab~\ref{sec:skenario}). Langkah kesembilan merupakan evaluasi dengan
++\textit{Mean Absolute Error} (MAE), \textit{Root Mean Squared Error} (RMSE),
++dan \textit{Mean Absolute Percentage Error} (MAPE)
+ (Subbab~\ref{sec:evaluasi}). Hasil evaluasi kemudian disusun menjadi laporan
+ penelitian.
+ 
+@@ -123,16 +119,20 @@ publik Indodax. Skema pengumpulannya ditunjukkan pada Gambar~\ref{fig:kumpul}.
+   \caption{Skema Pengumpulan Data}
+   \label{fig:kumpul}
+ \end{figure}
+-Berdasarkan Gambar~\ref{fig:kumpul}, program \textit{collector} mengambil
+-dua jenis data dari API publik Indodax, yaitu ticker dan \textit{candle}
+-1 menit. Keduanya disimpan di basis data SQLite. Data ticker hanya disimpan,
+-sedangkan \textit{candle} 1 menit dipakai langsung sebagai dataset pertama dan
+-diagregasi menjadi dataset \textit{candle} 5 menit.
+-
+-Program \textit{collector} ditulis dengan Python dan dijalankan oleh
+-\textit{cron} setiap 1 menit pada sebuah \textit{virtual private server} (VPS)
+-berzona waktu \textit{Coordinated Universal Time} (UTC). Setiap kali berjalan,
+-program tersebut menyimpan data ke basis data SQLite.
++Berdasarkan Gambar~\ref{fig:kumpul}, program pengumpul data
++(\textit{collector}) mengambil dua jenis data dari API publik Indodax, yaitu
++harga sesaat (\textit{ticker}) dan \textit{candle} 1 menit. Keduanya disimpan
++di basis data SQLite, yaitu basis data yang tersimpan dalam satu berkas. Data
++\textit{ticker} hanya disimpan, sedangkan \textit{candle} 1 menit dipakai
++langsung sebagai dataset pertama dan digabungkan (agregasi) menjadi dataset
++\textit{candle} 5 menit.
++
++Program \textit{collector} ditulis dengan Python dan dijalankan setiap 1 menit
++oleh \textit{cron}, yaitu penjadwal otomatis pada sistem operasi. Program
++tersebut berjalan pada \textit{virtual private server} (VPS), yaitu komputer
++sewaan yang menyala terus-menerus dan diakses melalui internet. Zona waktunya
++merupakan \textit{Coordinated Universal Time} (UTC), yaitu tujuh jam lebih
++lambat daripada WIB.
+ 
+ \textit{Candle} 1 menit diambil dari \textit{endpoint}
+ \texttt{tradingview/history\_v2} dengan parameter \texttt{tf=1}, lalu disimpan
+@@ -243,7 +243,7 @@ awal \textit{candle} tersebut. Bila ada menit yang kosong di dalam satu
+ \textit{candle} 5 menit, \textit{candle} tersebut tetap dibentuk dari menit
+ yang tersedia dan dicatat sebagai \textit{candle} parsial. Bila kelima
+ menitnya kosong, \textit{candle} tersebut dianggap hilang. Jumlah
+-\textit{candle} parsial dilaporkan bersama deskripsi data.
++\textit{candle} parsial sudah disebutkan pada Subbab~\ref{sec:kumpul}.
+ 
+ \subsection{Harga yang Dipakai}
+ \label{subsec:harga}
+@@ -261,7 +261,9 @@ Harga penutupan dipilih karena merupakan harga transaksi yang benar-benar
+ tercatat pada akhir \textit{candle}. Harga \textit{typical}, yaitu rata-rata
+ harga tertinggi, terendah, dan penutupan, tidak dipakai, karena harga yang
+ dirata-ratakan dapat memunculkan autokorelasi semu pada selisihnya
+-\cite{working1960}. Autokorelasi semu tersebut dapat membuat model tampak
++\cite{working1960}. Autokorelasi merupakan hubungan antara satu perubahan harga
++dan perubahan sebelumnya. Hubungan tersebut disebut semu bila muncul hanya
++karena cara menghitung harganya. Autokorelasi semu tersebut dapat membuat model tampak
+ lebih baik daripada \textit{naive forecast}.
+ 
+ Harga penutupan juga memiliki kelemahan. Pada data 1 menit, harga penutupan
+@@ -285,15 +287,16 @@ tidak diisi dengan nilai dugaan. Fitur maupun target yang perhitungannya
+ melewati \textit{candle} kosong otomatis ikut terbuang pada tahap berikutnya.
+ Cara ini dipilih supaya tidak ada nilai buatan yang masuk ke dalam data latih
+ maupun data uji. Menit tanpa transaksi tidak termasuk celah, karena tetap
+-tercatat sebagai \textit{candle} dengan volume nol. Jumlah dan lokasi celah
+-dilaporkan, dan celah yang lebih panjang dari 6 jam diperiksa terhadap catatan
+-\textit{collector}.
++tercatat sebagai \textit{candle} dengan volume nol. Pada data penelitian ini
++tidak ada menit yang hilang (Subbab~\ref{sec:kumpul}), sehingga aturan tersebut
++hanya menjadi pengaman.
+ 
+ \subsection{Normalisasi}
+-Penelitian ini tidak memakai normalisasi maupun penskalaan fitur. XGBoost dan
+-model pembandingnya merupakan model berbasis pohon. Model seperti itu memecah
++Normalisasi merupakan penyamaan skala nilai antarfitur. Penelitian ini tidak
++memakai normalisasi, karena XGBoost merupakan model berbasis pohon. Model seperti itu memecah
+ data berdasarkan urutan nilai fitur, bukan berdasarkan besarnya, sehingga
+-tidak terpengaruh oleh transformasi monoton pada fitur \cite{hastie2009}.
++tidak terpengaruh oleh perubahan skala yang tidak mengubah urutan nilainya
++\cite{hastie2009}.
+ Pilihan ini sekaligus menghindari salah satu bentuk kebocoran data yang
+ dibahas pada Subbab~\ref{sec:validasi}, yaitu normalisasi yang dilakukan
+ sebelum data dibagi.
+@@ -433,74 +436,8 @@ sudah terbuang pada tahap praproses. Kedua bagian data merupakan
+   \item[$\lfloor \cdot \rfloor$] pembulatan ke bawah.
+ \end{keterangan}
+ 
+-\section{Penelitian Pendahuluan}
+-\label{sec:pendahuluan}
+-Penelitian pendahuluan dilakukan sebelum eksperimen final untuk memilih model
+-dan metode optimasi yang menjadi fokus penelitian. Dengan cara itu, penelitian
+-dapat berfokus pada satu model dan satu metode optimasi. Penelitian pendahuluan memakai data
+-\textit{candle} 1 menit 10 Oktober sampai 9 November 2026, yaitu 44.640
+-\textit{candle}, beserta \textit{candle} 5 menit hasil agregasinya. Ruang
+-pencarian, fitur, pembagian data, dan validasinya sama dengan eksperimen
+-final, seperti dijelaskan pada Subbab~\ref{sec:fitur} sampai
+-Subbab~\ref{sec:skenario}, kecuali harga yang dipakai.
+-% Keputusan Ferdi 7 Des 2026: penelitian pendahuluan (1 Des 2026, harga
+-% typical) tidak dijalankan ulang; perbedaan harga ditulis sebagai keterbatasan.
+-
+-Empat model dibandingkan pada penelitian pendahuluan, yaitu XGBoost,
+-LightGBM, CatBoost \cite{prokhorenkova2018}, dan AdaBoost.R2
+-\cite{drucker1997}. Tujuh metode optimasi yang dibandingkan merupakan TPE,
+-Grid Search, Random Search, \textit{Covariance Matrix Adaptation Evolution
+-Strategy} (CMA-ES) \cite{hansen2001}, algoritme genetika NSGA-II
+-\cite{deb2002}, Gaussian Process \cite{snoek2012}, dan Particle Swarm
+-Optimization \cite{kennedy1995}. Gaussian Process dijalankan dengan
+-scikit-optimize \cite{skopt2024}, Particle Swarm Optimization dengan Nevergrad
+-\cite{nevergrad2018}, dan metode lainnya dengan Optuna \cite{akiba2019}.
+-Pengaturan \textit{default} ikut dijalankan sebagai acuan tanpa optimasi. TPE
+-dari Hyperopt \cite{bergstra2015hyperopt} hanya dipakai untuk memeriksa hasil
+-TPE, sehingga tidak ikut dipilih.
+-
+-Setiap metode memakai 30 \textit{trial}, kecuali Grid Search. Pada setiap
+-model, Grid Search mencoba 27 kombinasi dari tiga parameter, yaitu jumlah
+-pohon, ukuran pohon, dan \textit{learning rate}, masing-masing dengan tiga
+-nilai. Karena itu, perbandingan metode optimasi pada penelitian pendahuluan
+-tidak sepenuhnya setara. Penelitian
+-pendahuluan dijalankan dalam tiga tahap berikut.
+-\begin{enumerate}
+-  \item Tahap pertama memilih kombinasi \textit{time frame} dan horizon pada
+-        keempat model dengan TPE, yaitu 36 \textit{run}.
+-  \item Tahap kedua memilih metode optimasi pada kombinasi terpilih, yaitu
+-        36 \textit{run}.
+-  \item Tahap ketiga memilih panjang data latih, yaitu 80\%, 70\%, dan 60\%,
+-        sehingga jumlahnya 12 \textit{run}.
+-\end{enumerate}
+-
+-Skor setiap pilihan pada tahap pertama dan kedua merupakan median MAE
+-validasi terhadap \textit{naive forecast} dari keempat model, yaitu rata-rata
+-dua nilai tengah setelah keempat nilai diurutkan, supaya pilihan tidak
+-ditentukan oleh satu model yang hasilnya jauh berbeda dari tiga model lainnya.
+-Pada tahap ketiga, data validasi ketiga panjang data latih berbeda, sehingga
+-pilihannya memakai 20\% data terakhir penelitian pendahuluan. Model yang
+-menjadi fokus juga dipilih dari bagian data tersebut. Bagian data itu berakhir
+-pada 9 November 2026, sehingga berada sebelum data uji eksperimen final dan
+-tidak termasuk di dalamnya. Pada eksperimen final, data penelitian pendahuluan
+-menjadi bagian dari data latih.
+-
+-Keluaran penelitian pendahuluan merupakan model dan metode optimasi yang
+-menjadi fokus. Pilihan tersebut juga mempertimbangkan literatur pada Bab~II.
+-Tahap pertama dan ketiga hanya dipakai supaya model dan metode optimasi
+-dibandingkan pada kombinasi dan panjang data latih yang sudah ditetapkan. Pada
+-eksperimen final, kombinasi dipilih ulang dengan data yang lebih panjang,
+-seperti dijelaskan pada Subbab~\ref{sec:skenario}, sedangkan data latihnya
+-ditetapkan 80\%.
+-Penelitian pendahuluan masih memakai harga \textit{typical}, karena
+-dijalankan sebelum harga penutupan ditetapkan sebagai harga yang dipakai pada
+-Subbab~\ref{subsec:harga}, sehingga model dan metode optimasi yang menjadi
+-fokus dipilih dengan harga yang berbeda dari eksperimen final. Karena itu,
+-penelitian pendahuluan hanya menjadi dasar awal pemilihan, bukan bukti bahwa
+-XGBoost paling akurat pada harga penutupan. Rincian hasilnya tidak dimuat pada proposal ini.
+-% CEK: butir 10a -- hasil penelitian pendahuluan (angka MAE, kombinasi,
+-% metode, panjang data latih terpilih) ditulis hanya bila dosen mengizinkan.
+-
++% Subbab Penelitian Pendahuluan diringkas 25 Des 2026 menjadi satu paragraf di
++% Subbab Pembuatan Model XGBoost. Isi lengkapnya ada di riwayat git (3c07229).
+ \section{Pembuatan Model XGBoost}
+ \label{sec:model}
+ Subbab ini menjelaskan cara XGBoost dibangun dan dioptimasi dengan TPE pada
+@@ -509,13 +446,21 @@ pengaturan model, ruang pencarian \textit{hyperparameter}, optimasi dengan
+ TPE, lalu validasi \textit{walk-forward} yang dipakai untuk menilai setiap
+ konfigurasi.
+ 
++XGBoost dan TPE dipilih berdasarkan literatur pada Bab~II dan percobaan awal
++dengan data 10 Oktober sampai 9 November 2026. Percobaan awal tersebut
++membandingkan empat model boosting dan beberapa metode optimasi. Karena memakai
++harga \textit{typical}, bukan harga penutupan, hasilnya hanya menjadi dasar awal
++pemilihan. Data percobaan awal termasuk dalam data latih dan tidak termasuk
++dalam data uji.
++% CEK: butir 10a -- hasil percobaan awal ditulis hanya bila dosen mengizinkan.
++
+ \subsection{Pengaturan Model}
+ XGBoost dijalankan dengan kelas \texttt{XGBRegressor} dari pustaka
+ \texttt{xgboost}. Fungsi \textit{loss}-nya merupakan galat kuadrat
+ (\texttt{reg:squarederror}), sesuai Subbab~\ref{subsec:xgbhyper}. Model
+-memakai \textit{seed} acak 42, sehingga hasilnya dapat diulang. Pengaturan
+-\textit{default} merupakan nilai bawaan pustaka tanpa optimasi, dan dipakai
+-sebagai salah satu pembanding.
++memakai \textit{seed} 42, yaitu angka awal pengacakan yang dibuat tetap supaya
++hasilnya dapat diulang. Pengaturan \textit{default} merupakan nilai bawaan
++pustaka tanpa optimasi, dan dipakai sebagai salah satu acuan penilaian.
+ 
+ \subsection{Ruang Pencarian \textit{Hyperparameter}}
+ Delapan \textit{hyperparameter} XGBoost pada Tabel~\ref{tab:xgbhyper}
+@@ -569,7 +514,7 @@ optimasi untuk satu kombinasi ditunjukkan pada Gambar~\ref{fig:alurtpe}.
+ 
+ \begin{figure}[H]
+   \centering
+-  \gambartikz[0.8]{assets/tikz-v3/g3-alur-tpe}
++  \gambartikz[0.88]{assets/tikz-v3/g3-alur-tpe}
+   \caption{Diagram Alir Optimasi XGBoost dengan TPE}
+   \label{fig:alurtpe}
+ \end{figure}
+@@ -641,108 +586,56 @@ Konfigurasi dengan nilai $\mathrm{Skor}(\theta)$ terkecil dipilih sebagai
+ konfigurasi terbaik. Setelah itu, model dilatih ulang pada seluruh data latih
+ dengan konfigurasi tersebut, lalu dipakai untuk memprediksi data uji.
+ 
+-\section{Skenario Pengujian dan Pembanding}
++\section{Skenario Pengujian}
+ \label{sec:skenario}
+-Skenario pengujian terdiri atas penelitian pendahuluan, eksperimen final pada
+-sembilan kombinasi, dan pengujian pembanding pada kombinasi terpilih.
+-Ketiganya ditunjukkan pada Gambar~\ref{fig:skenario}.
+-
+-Bagian (a) Gambar~\ref{fig:skenario} merupakan penelitian pendahuluan yang
+-sudah dijelaskan pada Subbab~\ref{sec:pendahuluan}. Bagian (b) merupakan
+-eksperimen final. XGBoost dengan TPE dijalankan pada sembilan kombinasi, yaitu
+-lima horizon pada \textit{candle} 1 menit dan empat horizon pada
+-\textit{candle} 5 menit, sehingga jumlahnya 9 \textit{run}. Kombinasi yang
+-dipilih merupakan kombinasi dengan MAE validasi terhadap \textit{naive
+-forecast} terkecil. Kombinasi inilah yang dimaksud sebagai kombinasi dengan
+-prediksi paling baik pada rumusan masalah kedua. Artinya, kombinasi tersebut
+-terbaik di antara sembilan kombinasi yang diuji pada data validasi, bukan
+-terbaik secara umum. Bila hasilnya seri, dipilih horizon yang lebih pendek,
+-lalu \textit{candle} 1 menit. Pemilihan ini hanya memakai data latih, dan
+-pilihannya dicatat sebelum model dievaluasi pada data uji. MAE validasi
+-kesembilan kombinasi dilaporkan seluruhnya, bukan hanya kombinasi yang
+-terpilih. Bila kombinasi terpilih memiliki
+-horizon terpendek pada \textit{time frame}-nya, yaitu 1 menit pada
+-\textit{candle} 1 menit atau 5 menit pada \textit{candle} 5 menit, hasilnya
+-ditafsirkan bersama efek bid-ask bounce pada
+-Subbab~\ref{subsec:harga}. Pada kombinasi
+-tersebut, sebagian keunggulan terhadap \textit{naive forecast} dapat berasal
+-dari pantulan harga, bukan dari arah pergerakan pasar.
++Skenario pengujian terdiri atas dua bagian, yaitu pencarian kombinasi terbaik
++pada data latih dan pengujian prediksi pada data uji. Keduanya ditunjukkan pada
++Gambar~\ref{fig:skenario}.
++
++Pada bagian (a) Gambar~\ref{fig:skenario}, XGBoost dengan TPE dijalankan pada
++sembilan kombinasi, yaitu lima horizon pada \textit{candle} 1 menit dan empat
++horizon pada \textit{candle} 5 menit. Kombinasi yang dipilih merupakan kombinasi
++dengan MAE validasi terhadap \textit{naive forecast} terkecil. Kombinasi inilah
++yang dimaksud sebagai kombinasi dengan prediksi paling baik pada rumusan masalah
++kedua. Artinya, kombinasi tersebut terbaik di antara sembilan kombinasi yang
++diuji pada data validasi, bukan terbaik secara umum. Bila hasilnya seri, dipilih
++horizon yang lebih pendek, lalu \textit{candle} 1 menit. Pemilihan ini hanya
++memakai data latih, dan pilihannya dicatat sebelum model dievaluasi pada data
++uji. MAE validasi kesembilan kombinasi dilaporkan seluruhnya, bukan hanya
++kombinasi yang terpilih.
+ 
+ \begin{figure}[H]
+   \centering
+-  \gambartikz[0.75]{assets/tikz-v3/g3-skenario}
++  \gambartikz[0.9]{assets/tikz-v3/g3-skenario}
+   \caption{Skenario Pengujian}
+   \label{fig:skenario}
+ \end{figure}
+ 
+-Bila tidak ada kombinasi yang lebih akurat daripada \textit{naive forecast},
+-kombinasi dengan selisih terkecil tetap dipakai untuk pengujian pembanding.
+-Hasil tersebut dilaporkan sebagai temuan bahwa \textit{naive forecast} belum
+-dapat dikalahkan pada data penelitian ini.
+-
+-Bagian (c) merupakan pengujian pembanding pada kombinasi terpilih. Ada tiga
+-pembanding berikut.
++Bila kombinasi terpilih memiliki horizon terpendek pada \textit{time
++frame}-nya, yaitu 1 menit pada \textit{candle} 1 menit atau 5 menit pada
++\textit{candle} 5 menit, hasilnya ditafsirkan bersama efek \textit{bid-ask
++bounce} pada Subbab~\ref{subsec:harga}. Pada kombinasi tersebut, sebagian
++keunggulan terhadap \textit{naive forecast} dapat berasal dari pantulan harga,
++bukan dari arah pergerakan pasar. Bila tidak ada kombinasi yang lebih akurat
++daripada \textit{naive forecast}, kombinasi dengan selisih terkecil tetap diuji
++pada data uji. Hasil tersebut dilaporkan sebagai temuan bahwa \textit{naive
++forecast} belum dapat dikalahkan pada data penelitian ini.
++
++Pada bagian (b), XGBoost dengan TPE pada kombinasi terpilih dipakai untuk
++memprediksi harga pada data uji. Angka kesalahan saja belum cukup untuk
++menyimpulkan apakah prediksinya baik, sehingga hasilnya dinilai terhadap dua
++acuan berikut.
+ \begin{enumerate}
+-  \item \textit{Naive forecast} pada Persamaan~\eqref{eq:naive}, yang tidak
+-        memerlukan pelatihan. Pembanding ini merupakan pembanding utama.
+-  \item XGBoost dengan pengaturan \textit{default}, untuk melihat pengaruh
+-        optimasi \textit{hyperparameter}.
+-  \item LightGBM dengan TPE, untuk melihat hasil model lain dari keluarga
+-        \textit{gradient boosting}.
++  \item \textit{Naive forecast} pada Persamaan~\eqref{eq:naive}, untuk melihat
++        apakah prediksi model lebih baik daripada menganggap harga tidak
++        berubah.
++  \item XGBoost dengan pengaturan \textit{default}, untuk melihat apakah
++        optimasi TPE membuat prediksi lebih akurat.
+ \end{enumerate}
+-Dengan demikian, pengujian pembanding memuat dua \textit{run}, ditambah
+-\textit{naive forecast}. Seluruh pembanding dievaluasi pada data uji yang
+-sama.
+-% Dipangkas 25 Des 2026 (butir 10c, keputusan Ferdi). Enam metode optimasi lain
+-% dan data latih 70/60% hanya ada di penelitian pendahuluan. Tabel metode
+-% optimasi lama ada di riwayat git (2057787).
+-
+-LightGBM memakai fitur, target, fungsi \textit{loss}, fungsi objektif, dan
+-validasi \textit{walk-forward} yang sama dengan XGBoost. Pengaturan TPE-nya
+-juga sama, yaitu 30 \textit{trial}, 10 \textit{trial} awal acak, dan
+-\textit{seed} 42. Ruang pencariannya dimuat pada Tabel~\ref{tab:ruanglgbm}.
+-
+-\begin{table}[H]
+-  \caption{Ruang Pencarian \textit{Hyperparameter} LightGBM}
+-  \label{tab:ruanglgbm}
+-  \centering
+-  \begingroup
+-  \setstretch{1}\footnotesize
+-  \begin{tabular}{|>{\centering\arraybackslash}p{0.05\textwidth}%
+-                  |>{\raggedright\arraybackslash}p{0.32\textwidth}%
+-                  |>{\raggedright\arraybackslash}p{0.30\textwidth}|}
+-    \hline
+-    \textbf{No} & \textbf{\textit{Hyperparameter}} & \textbf{Rentang} \\
+-    \hline
+-    1 & \texttt{n\_estimators} & 10--1000 (log) \\
+-    \hline
+-    2 & \texttt{num\_leaves} & 2--63 (log) \\
+-    \hline
+-    3 & \texttt{max\_depth} & 1--8 \\
+-    \hline
+-    4 & \texttt{learning\_rate} & 0,001--0,3 (log) \\
+-    \hline
+-    5 & \texttt{min\_child\_samples} & 5--300 (log) \\
+-    \hline
+-    6 & \texttt{subsample} & 0,5--1,0 \\
+-    \hline
+-    7 & \texttt{colsample\_bytree} & 0,3--1,0 \\
+-    \hline
+-    8 & \texttt{reg\_lambda} & 0,001--100 (log) \\
+-    \hline
+-    9 & \texttt{reg\_alpha} & 0,001--10 (log) \\
+-    \hline
+-  \end{tabular}
+-  \endgroup
+-\end{table}
+-
+-Berdasarkan Tabel~\ref{tab:ruanglgbm}, tujuh \textit{hyperparameter} LightGBM
+-memiliki nama dan rentang yang sama dengan XGBoost pada
+-Tabel~\ref{tab:ruang}. Perbedaannya, LightGBM memiliki \texttt{num\_leaves}
+-karena pohonnya tumbuh secara \textit{leaf-wise}, dan memakai
+-\texttt{min\_child\_samples} sebagai pengganti \texttt{min\_child\_weight}.
+-Karena jumlah \textit{hyperparameter}-nya berbeda, yaitu sembilan dan delapan,
+-kedua ruang pencarian setara tetapi tidak identik.
++Kedua acuan tersebut memakai data uji yang sama dan hanya dipakai untuk menilai
++prediksi. Penelitian ini tidak mencari model terbaik di antara beberapa model.
++% Dipangkas 25 Des 2026: LightGBM dihapus supaya isi sesuai judul (masukan
++% dospem 2). Isi lama ada di riwayat git (3c07229).
+ 
+ Tabel~\ref{tab:petaRM} memetakan skenario tersebut ke rumusan masalah pada
+ Subbab~\ref{sec:rumusan}.
+@@ -759,18 +652,18 @@ Subbab~\ref{sec:rumusan}.
+     \hline
+     \textbf{Rumusan masalah} & \textbf{Skenario} & \textbf{Keterangan} \\
+     \hline
+-    Pertama & Eksperimen final pada sembilan kombinasi, beserta
++    Pertama & Eksperimen pada sembilan kombinasi, beserta
+     Subbab~\ref{sec:praproses} sampai Subbab~\ref{sec:model} &
+     Cara menerapkan XGBoost dengan TPE, mulai dari praproses, fitur,
+     pembagian data, sampai optimasi dan pelatihan akhir \\
+     \hline
+-    Kedua & Pemilihan kombinasi pada eksperimen final &
++    Kedua & Pemilihan kombinasi pada data latih &
+     \textit{Time frame} dan horizon dengan MAE validasi terhadap
+     \textit{naive forecast} terkecil \\
+     \hline
+-    Ketiga & Pengujian pembanding dan evaluasi pada data uji &
+-    Kinerja XGBoost dengan TPE dibandingkan dengan \textit{naive forecast}
+-    dan model pembanding lain berdasarkan MAE, RMSE, dan MAPE \\
++    Ketiga & Prediksi dan evaluasi pada data uji &
++    Akurasi prediksi XGBoost dengan TPE berdasarkan MAE, RMSE, dan MAPE,
++    dinilai terhadap \textit{naive forecast} dan XGBoost \textit{default} \\
+     \hline
+   \end{tabular}
+   \endgroup
+@@ -779,8 +672,8 @@ Subbab~\ref{sec:rumusan}.
+ Berdasarkan Tabel~\ref{tab:petaRM}, rumusan masalah pertama dijawab dari
+ langkah penerapan XGBoost dengan TPE pada kesembilan kombinasi. Rumusan
+ masalah kedua dijawab dari pemilihan kombinasi pada data latih. Rumusan
+-masalah ketiga dijawab dari perbandingan XGBoost dengan TPE dan seluruh
+-pembanding pada data uji.
++masalah ketiga dijawab dari nilai kesalahan prediksi XGBoost dengan TPE pada
++data uji.
+ 
+ \section{Evaluasi Model}
+ \label{sec:evaluasi}
+@@ -797,34 +690,31 @@ terhadap \textit{naive forecast} dengan Persamaan~\eqref{eq:maenaive}. Nilai
+ yang kurang dari nol berarti model lebih akurat daripada \textit{naive
+ forecast}. Metrik pendukungnya merupakan RMSE pada Persamaan~\eqref{eq:rmse}
+ dan MAPE pada Persamaan~\eqref{eq:mape}. RMSE dan MAPE dipakai untuk melihat
+-apakah urutan model tetap sama bila galat besar diberi bobot lebih besar atau
++apakah kesimpulannya tetap sama bila galat besar diberi bobot lebih besar atau
+ galat dinyatakan dalam persen.
+ 
+-XGBoost dengan TPE dan seluruh pembandingnya dievaluasi pada data uji yang
+-sama. Setiap pembanding hanya memiliki satu hasil, sehingga perbandingan
+-tidak dilakukan dengan mencari hasil terbaik dari banyak konfigurasi pada data
+-uji. Nilai MAE dalam rupiah dari kesembilan kombinasi tidak dibandingkan
++XGBoost dengan TPE dan kedua acuannya dievaluasi pada data uji yang sama.
++Masing-masing hanya memiliki satu hasil, sehingga tidak ada pemilihan hasil
++terbaik dari banyak konfigurasi pada data uji. Nilai MAE dalam rupiah dari kesembilan kombinasi tidak dibandingkan
+ langsung antarhorizon, karena kesalahan pada horizon yang lebih panjang wajar
+ lebih besar. Perbandingan antarhorizon memakai MAE validasi terhadap
+ \textit{naive forecast}.
+ 
+ Penelitian ini tidak memakai uji signifikansi statistik. Akibatnya, selisih
+-yang kecil antara model dan \textit{naive forecast}, atau antara dua model,
+-belum tentu menunjukkan perbedaan akurasi yang nyata, karena dapat
++yang kecil antara XGBoost dengan TPE dan acuannya belum tentu menunjukkan perbedaan akurasi yang nyata, karena dapat
+ dipengaruhi kondisi pasar pada periode data uji. Penelitian ini juga tidak
+ mengevaluasi biaya transaksi maupun keuntungan \textit{trading}, sesuai
+ batasan masalah pada Subbab~\ref{sec:batasan}.
+ 
+ Penelitian ini memiliki beberapa keterbatasan. Pertama, harga penutupan
+-mengandung efek bid-ask bounce. Kedua, data uji hanya mencakup satu periode
++mengandung efek \textit{bid-ask bounce}. Kedua, data uji hanya mencakup satu periode
+ sekitar 14 hari. Pada periode tersebut, harga BTC/IDR turun tajam pada awal
+ Desember 2026. Median besar perubahan harga dalam 60 menit pada data uji
+ sekitar 0,447\%, sedangkan pada data latih sekitar 0,200\%. Karena itu,
+ hasilnya belum tentu sama pada kondisi pasar yang lebih tenang. Ketiga,
+-penelitian pendahuluan memakai harga \textit{typical}. Keempat, kombinasi
+-\textit{time frame} dan horizon dipilih berdasarkan hasil XGBoost, sehingga
+-perbandingan dengan LightGBM hanya berlaku pada kombinasi tersebut dan tidak
+-menunjukkan model mana yang lebih baik secara umum. Kelima, tidak ada uji
++percobaan awal untuk memilih XGBoost dan TPE memakai harga \textit{typical}.
++Keempat, penelitian ini hanya memakai satu jenis model, sehingga hasilnya tidak
++menunjukkan apakah XGBoost lebih baik daripada model lain. Kelima, tidak ada uji
+ signifikansi statistik, sehingga selisih yang kecil ditafsirkan dengan
+ hati-hati.
+ % 0,447% dan 0,200% dihitung dari 80.000 baris pertama dan 20.000 baris
+@@ -851,13 +741,10 @@ Tabel~\ref{tab:lingkungan} merinci perangkat dan pustaka yang dipakai.
+     \hline
+     Pustaka pengolahan data & pandas 3.1, numpy 2.5, scipy 1.18.1 \\
+     \hline
+-    Pustaka model & xgboost 3.4, lightgbm 4.7, scikit-learn 1.9 \\
++    Pustaka model & xgboost 3.4, scikit-learn 1.9 \\
+     \hline
+     Pustaka optimasi & optuna 5.0 \\
+     \hline
+-    Pustaka tambahan penelitian pendahuluan & catboost 1.2.10, cmaes 0.13,
+-    scikit-optimize, nevergrad, hyperopt \\
+-    \hline
+     Perangkat pemrosesan & Apple M5, 10 \textit{core}, RAM 16 GB,
+     macOS 26.2 \\
+     \hline
