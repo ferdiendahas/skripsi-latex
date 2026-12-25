@@ -1,0 +1,116 @@
+diff --git a/assets/tikz-v3/g3-skenario.tex b/assets/tikz-v3/g3-skenario.tex
+index 35bb89e..35738eb 100644
+--- a/assets/tikz-v3/g3-skenario.tex
++++ b/assets/tikz-v3/g3-skenario.tex
+@@ -9,7 +9,7 @@
+       align=center,inner sep=0pt},
+     kepala/.style={sel,fill=black!10,font=\footnotesize\bfseries},
+     kotak/.style={draw,rectangle,align=center,inner sep=3pt},
+-    ket/.style={align=center,text width=14mm},
++    ket/.style={align=center,text width=15mm},
+     panah/.style={-{Stealth[length=2.4mm]}}]
+ 
+   % ================= (a) pencarian kombinasi =================
+@@ -52,7 +52,7 @@
+ 
+   % ================= label rumusan masalah =================
+   \draw[decorate,decoration={brace,amplitude=2mm}] (113,0) -- (113,72)
+-    node[ket,midway,anchor=west,xshift=2.5mm] {RM 1--2};
++    node[ket,midway,anchor=west,xshift=2.5mm] {rumusan\\masalah\\pertama\\dan kedua};
+   \draw[decorate,decoration={brace,amplitude=2mm}] (113,80) -- (113,132)
+-    node[ket,midway,anchor=west,xshift=2.5mm] {RM 3};
++    node[ket,midway,anchor=west,xshift=2.5mm] {rumusan\\masalah\\ketiga};
+ \end{tikzpicture}
+diff --git a/chapters/bab3-metodologi.tex b/chapters/bab3-metodologi.tex
+index b799119..91e27b4 100644
+--- a/chapters/bab3-metodologi.tex
++++ b/chapters/bab3-metodologi.tex
+@@ -392,8 +392,11 @@ sedikit kurang dari 80\% karena baris di ujungnya dibuang, seperti dijelaskan
+ di bawah. Seluruh pencarian \textit{hyperparameter} dan pemilihan kombinasi
+ dilakukan di bagian ini. Bagian kedua merupakan data uji, yaitu 20\% data
+ akhir. Data uji tidak dipakai untuk memilih model, \textit{hyperparameter},
+-\textit{time frame}, maupun horizon. Data uji dimulai sekitar 3 Desember 2026
+-dan mencakup sekitar 14 hari. Karena hanya satu periode, hasilnya dapat
++\textit{time frame}, maupun horizon.
++
++Pembagian 80:20 dipilih supaya data latih cukup panjang, yaitu sekitar 55 hari,
++sedangkan data uji masih mencakup sekitar 14 hari. Data uji dimulai pada
++3 Desember 2026. Karena hanya satu periode, hasilnya dapat
+ dipengaruhi kondisi pasar pada periode tersebut \cite{tashman2000}. Pembagian
+ tersebut ditunjukkan pada Gambar~\ref{fig:bagi}.
+ 
+@@ -426,6 +429,51 @@ sudah terbuang pada tahap praproses. Kedua bagian data merupakan
+   \item[$\lfloor \cdot \rfloor$] pembulatan ke bawah.
+ \end{keterangan}
+ 
++Jumlah baris pada setiap kombinasi dimuat pada Tabel~\ref{tab:jumlahbaris}.
++
++% Dihitung dari btcidr_candle_1menit_100k.csv dengan btcpred/data.py
++% (prediksi_btc b455788), harga close, 12 lag, jendela 5--240 menit.
++\begin{table}[H]
++  \caption{Jumlah Baris Data Latih dan Data Uji}
++  \label{tab:jumlahbaris}
++  \centering
++  \begingroup
++  \setstretch{1}\footnotesize
++  \begin{tabular}{|c|c|c|r|r|r|}
++    \hline
++    \textbf{No} & \textbf{\textit{Time frame}} & \textbf{Horizon} &
++    \textbf{Data latih} & \textbf{Dibuang (\textit{purging})} &
++    \textbf{Data uji} \\
++    \hline
++    1 & 1 menit & 1 menit & 79.806 & 1 & 19.952 \\
++    \hline
++    2 & 1 menit & 5 menit & 79.799 & 5 & 19.951 \\
++    \hline
++    3 & 1 menit & 15 menit & 79.781 & 15 & 19.949 \\
++    \hline
++    4 & 1 menit & 30 menit & 79.754 & 30 & 19.946 \\
++    \hline
++    5 & 1 menit & 60 menit & 79.700 & 60 & 19.940 \\
++    \hline
++    6 & 5 menit & 5 menit & 15.960 & 1 & 3.991 \\
++    \hline
++    7 & 5 menit & 15 menit & 15.957 & 3 & 3.990 \\
++    \hline
++    8 & 5 menit & 30 menit & 15.951 & 6 & 3.990 \\
++    \hline
++    9 & 5 menit & 60 menit & 15.940 & 12 & 3.989 \\
++    \hline
++  \end{tabular}
++  \endgroup
++\end{table}
++
++Berdasarkan Tabel~\ref{tab:jumlahbaris}, jumlah baris setiap kombinasi sedikit
++berbeda. Jumlah totalnya lebih kecil daripada jumlah \textit{candle}, karena
++\textit{candle} di awal belum memiliki riwayat 240 menit untuk menghitung
++fitur, dan \textit{candle} di akhir belum memiliki harga target. Makin panjang
++horizon, makin banyak baris yang dibuang oleh \textit{purging}.
++
++
+ % Subbab Penelitian Pendahuluan diringkas 25 Des 2026 menjadi satu paragraf di
+ % Subbab Pembuatan Model XGBoost. Isi lengkapnya ada di riwayat git (3c07229).
+ \section{Pembuatan Model XGBoost}
+@@ -623,6 +671,11 @@ acuan berikut.
+   \item XGBoost dengan pengaturan \textit{default}, untuk melihat apakah
+         optimasi TPE membuat prediksi lebih akurat.
+ \end{enumerate}
++
++Bila XGBoost dengan pengaturan \textit{default} ternyata lebih akurat pada data
++uji, hasil tersebut tetap dilaporkan. Artinya, optimasi TPE belum meningkatkan
++akurasi pada data penelitian ini.
++
+ Kedua acuan tersebut memakai data uji yang sama dan hanya dipakai untuk menilai
+ prediksi. Penelitian ini tidak mencari model terbaik di antara beberapa model.
+ % Dipangkas 25 Des 2026: LightGBM dihapus supaya isi sesuai judul (masukan
+diff --git a/CLAUDE.md b/CLAUDE.md
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -19,6 +19,7 @@ - **Sisa tata letak (25 Des 2026, belum diputuskan):** Gambar Skenario Pengujian (3.7) tetap diletakkan **sesudah** paragraf penjelas bagian (a), menyimpang dari aturan rujuk → gambar → penjelasan; ini satu-satunya gambar/tabel yang masih terpisah. Empat halaman punya ruang kosong > 3 cm di tengah bab: hlm. PDF 19 (3,1 cm), 41 (3,9 cm, sebelum Tabel 3.2), 51 (3,6 cm, sebelum Tabel 3.6), dan 54 (4,5 cm, sebelum Tabel 3.11).
+ - **Fokus prediksi + istilah + gambar (25 Des 2026, patch `context/briefs/revisi_fokus_prediksi_v1.patch`, masukan dospem 2):** isi diselaraskan dengan judul, yaitu **prediksi**, bukan perbandingan model. **RM3 dan Tujuan 3 diubah** jadi "Seberapa akurat prediksi harga BTC/IDR … berdasarkan MAE, RMSE, dan MAPE?" / "Mengukur akurasi prediksi …". **LightGBM dihapus seluruhnya** (subbab Model Pembanding Bab II dan Tabel Ruang Pencarian LightGBM hilang); **subbab Penelitian Pendahuluan Bab III dihapus**, diringkas jadi satu paragraf "percobaan awal" di subbab Pembuatan Model XGBoost. *Naive forecast* dan XGBoost *default* tetap ada tetapi disebut **acuan penilaian**, bukan pembanding — istilah "pembanding" diganti "acuan" di seluruh naskah. Tahapan penelitian 10 langkah jadi **9 langkah**. Batasan masalah menegaskan penelitian tidak membandingkan XGBoost dengan model *machine learning* lain. **Istilah teknis kini dijelaskan di tempat pertama kali muncul** (volatilitas, *return*, *candle*, *overfitting*, GRU, normalisasi, *random walk*, API, JSON, *endpoint*, *proof-of-work*, pohon keputusan, gradien, Gain, kuantil, validasi silang, *fold*, pencilan, *collector*, *ticker*, SQLite, *cron*, VPS, UTC, autokorelasi, *seed*, median). **13 berkas TikZ diperbarui**: label simbol diganti atau ditemani kata; `g3-skenario` dibuat ulang jadi dua bagian (cari kombinasi → uji prediksi); `g2-data-indodax` memakai nilai nyata baris 1 Tabel Cuplikan Data; `g3-alur-penelitian` jadi sembilan langkah; `g2-kerangka-pemikiran` dipadatkan. Hasil: **59 halaman**, **46 referensi dikutip** (dari 57; 25 entri `.bib` kini tidak terpakai, dibiarkan), 0 overfull, 0 rujukan menggantung, latar belakang tetap 3 halaman (1.2 mulai tepat di awal halaman ke-4).
+ - **Perbaikan kalimat akhir (25 Des 2026, patch `context/briefs/revisi_kalimat_akhir_v1.patch`):** klaim di narasi kerangka pemikiran dibatasi ke penelitian yang ditinjau ("belum ditemukan penelitian yang memakai TPE untuk memprediksi nilai harga kripto per menit"), dan pengaturan *default* XGBoost ditulis "belum tentu baik" dengan rujukan ke subbab *Hyperparameter* XGBoost, bukan klaim "lebih lemah". Alasan *research gap* dibetulkan: yang perlu dibentuk sendiri adalah **\textit{candle} 5 menit**, bukan datanya. **Istilah disamakan jadi \textit{trial} dan konfigurasi** (bukan "percobaan"/"pengaturan") di Bab II 2.6, Gambar TPE, dan Gambar Alur TPE; artinya didefinisikan sekali di 2.6: satu susunan nilai *hyperparameter* = konfigurasi, satu kali percobaannya = *trial*. Empat komentar `% CEK` yang sudah selesai dibersihkan (perdagangan 24 jam tanpa sitasi, parameter API `symbol/tf/from/to` dalam detik, percobaan awal tanpa angka, pencarian *hyperparameter* dijalankan ulang pada data 100.000 *candle*). Hasil: tetap 59 halaman, 46 referensi, 0 overfull, 0 rujukan menggantung.
+ - **Pangkas bagian kurang relevan (25 Des 2026, patch `context/briefs/revisi_relevansi_v1.patch`):** *ticker*, *embargo*, *proof-of-work*, dan median/rata-rata *loss* dihapus dari naskah; pengulangan *time frame*, volume nol, dan uji signifikansi dipangkas. Tabel Penelitian Terdahulu dibetulkan (Akyildirim dkk. memakai *random walk* untuk arah). Batasan 30 *trial* ditambahkan pada keterbatasan 3.9.
++- **Sisa review dosen (25 Des 2026, patch `context/briefs/revisi_sisa_review_v1.patch`):** alasan 80:20 dan Tabel Jumlah Baris Data Latih dan Data Uji ditambahkan di 3.6; aturan pelaporan bila *default* lebih akurat daripada TPE di 3.8; kode "RM" di Gambar Skenario Pengujian diganti kata.
+ - **Hasil eksperimen tidak boleh muncul di Bab I–III**, termasuk angka MAE, persentase vs Naive, model/metode/horizon terbaik. Yang boleh: desain, deskripsi data, alasan pemilihan metode, literatur, dan angka dari paper orang lain yang tercatat di kartu. Apakah hasil penelitian pendahuluan boleh disebut di proposal masih menunggu dosen; sampai itu, aturan ini tetap berlaku.
+ 
+ ## Sumber konteks (`context/`) — selalu pakai nomor versi tertinggi

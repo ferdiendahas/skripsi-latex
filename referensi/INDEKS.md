@@ -1,6 +1,6 @@
 # Bagian Referensi yang Dipakai di Skripsi
 
-Nomor mengikuti Daftar Pustaka naskah v4.1.4. Pada PDF, teks yang dipakai diblok kuning. Tabel, rumus, dan gambar diberi kotak kuning. Klik bagian yang diblok untuk melihat bab dan klaim yang didukungnya. Halaman yang diblok juga ada di daftar isi (bookmark) PDF.
+Nomor mengikuti Daftar Pustaka naskah v4.1.5. Pada PDF, teks yang dipakai diblok kuning. Tabel, rumus, dan gambar diberi kotak kuning. Klik bagian yang diblok untuk melihat bab dan klaim yang didukungnya. Halaman yang diblok juga ada di daftar isi (bookmark) PDF.
 
 "Hlm. PDF" berarti urutan halaman di berkas, bukan nomor halaman cetak jurnal.
 
@@ -11,7 +11,6 @@ Semua 45 referensi sudah tersedia.
 Berkas: `01-nakamoto2008-ditandai.pdf`
 
 - Hlm. PDF 1 (Bab I dan II, teks): Bitcoin merupakan uang elektronik yang dikirim langsung antarpihak tanpa lembaga keuangan.
-- Hlm. PDF 1 (Bab II, teks): Transaksi dicatat berurutan, diamankan dengan proof-of-work, dan rantai terpanjang menjadi bukti urutannya.
 
 ## [2] The volatility of Bitcoin and its role as a medium of exchange and a store of value
 
@@ -191,6 +190,8 @@ Berkas: `21-akyildirim2023-ditandai.pdf`
 
 - Hlm. PDF 6 (Bab II, teks): Time frame 5 sampai 60 menit.
 - Hlm. PDF 12 (Bab II, teks): Targetnya arah perubahan mid-price Bitcoin futures.
+- Hlm. PDF 13 (Bab II, teks): Pembanding random walk hanya untuk arah, dengan akurasi sekitar 50%.
+- Hlm. PDF 26 (Bab II, kotak): Tabel 9: hasil random walk untuk arah harga, sekitar 50%.
 - Hlm. PDF 28 (Bab II, teks): Akurasi arah XGBoost sekitar 55%.
 
 ## [22] Regime-Aware Adaptive Forecasting Framework for Bitcoin Prices Using Probabilistic Generative Models
@@ -310,7 +311,7 @@ Berkas: `36-optunadocs-ditandai.pdf`
 - Hlm. PDF 1 (Bab II, teks): Pencarian diawali 10 trial acak (nilai bawaan).
 - Hlm. PDF 2 (Bab II, teks): Trial awal diambil acak sebelum TPE mulai memilih.
 
-Catatan: PDF ini halaman TPESampler versi 5.1.0, sedangkan .bib masih menunjuk ke halaman daftar sampler versi 5.0.0.
+Catatan: PDF ini halaman TPESampler versi 5.1.0. Naskah mengutip halaman yang sama versi 5.0.0, dengan nilai bawaan yang juga 10.
 
 ## [37] Evaluating time series forecasting models: an empirical study on performance estimation methods
 
@@ -336,9 +337,8 @@ Berkas: `39-lopezdeprado2018-ditandai.pdf`
 
 - Hlm. PDF 63 (Bab II, kotak): Snippet 7.1: membuang baris latih yang tumpang tindih (purging).
 - Hlm. PDF 64 (Bab II, kotak): Gambar 7.2: purging (dasar Gambar Purging pada Data Latih).
-- Hlm. PDF 65 (Bab II, kotak): Gambar 7.3: embargo hanya pada data latih sesudah data uji.
 
-Catatan: berkas ini PDF pendamping yang hanya berisi gambar dan kode, bukan teks buku. Kalimat tentang kebocoran (hlm. cetak 104-105), definisi purging (hlm. 105), dan embargo (hlm. 105 dan 107) belum bisa diblok.
+Catatan: berkas ini PDF pendamping yang hanya berisi gambar dan kode, bukan teks buku. Kalimat tentang kebocoran (hlm. cetak 104-105) dan definisi purging (hlm. 105) belum bisa diblok.
 
 ## [40] Advantages of the mean absolute error (MAE) over the root mean square error (RMSE) in assessing average model performance
 
@@ -359,7 +359,6 @@ Berkas: `41-hodson2022-ditandai.pdf`
 Berkas: `42-gneiting2011-ditandai.pdf`
 
 - Hlm. PDF 1 (Bab II, teks): Ukuran galat ditetapkan sejak awal dan selaras dengan tugas prediksi.
-- Hlm. PDF 3 (Bab II, teks): Loss absolut menghasilkan median, loss kuadrat menghasilkan rata-rata.
 
 ## [43] Root mean square error (RMSE) or mean absolute error (MAE)? - Arguments against avoiding RMSE in the literature
 
