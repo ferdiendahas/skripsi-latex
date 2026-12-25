@@ -258,13 +258,9 @@ harga penutupan pada kedua dataset, yaitu
   \item[$P^{C}_t$] harga penutupan pada \textit{candle} ke-$t$.
 \end{keterangan}
 Harga penutupan dipilih karena merupakan harga transaksi yang benar-benar
-tercatat pada akhir \textit{candle}. Harga \textit{typical}, yaitu rata-rata
-harga tertinggi, terendah, dan penutupan, tidak dipakai, karena harga yang
-dirata-ratakan dapat memunculkan autokorelasi semu pada selisihnya
-\cite{working1960}. Autokorelasi merupakan hubungan antara satu perubahan harga
-dan perubahan sebelumnya. Hubungan tersebut disebut semu bila muncul hanya
-karena cara menghitung harganya. Autokorelasi semu tersebut dapat membuat model tampak
-lebih baik daripada \textit{naive forecast}.
+tercatat pada akhir \textit{candle}.
+% Penjelasan harga typical dihapus 25 Des 2026 (keputusan Ferdi); isi lama ada di
+% riwayat git (ca72808).
 
 Harga penutupan juga memiliki kelemahan. Pada data 1 menit, harga penutupan
 dapat berpindah-pindah antara harga beli dan harga jual terbaik, yang disebut
@@ -454,9 +450,9 @@ konfigurasi.
 
 XGBoost dan TPE dipilih berdasarkan literatur pada Bab~II dan percobaan awal
 dengan data 10 Oktober sampai 9 November 2026. Percobaan awal tersebut
-membandingkan empat model boosting dan beberapa metode optimasi. Karena memakai
-harga \textit{typical}, bukan harga penutupan, hasilnya hanya menjadi dasar awal
-pemilihan. Data percobaan awal termasuk dalam data latih dan tidak termasuk
+membandingkan empat model boosting dan beberapa metode optimasi. Karena data
+dan jenis harga yang dipakai berbeda dari eksperimen utama, hasilnya hanya
+menjadi dasar awal pemilihan. Data percobaan awal termasuk dalam data latih dan tidak termasuk
 dalam data uji.
 % Hasil percobaan awal cukup disinggung di sini tanpa angka (25 Des 2026).
 
@@ -719,7 +715,8 @@ sekitar 14 hari. Pada periode tersebut, harga BTC/IDR turun tajam pada awal
 Desember 2026. Median besar perubahan harga dalam 60 menit pada data uji
 sekitar 0,447\%, sedangkan pada data latih sekitar 0,200\%. Karena itu,
 hasilnya belum tentu sama pada kondisi pasar yang lebih tenang. Ketiga,
-percobaan awal untuk memilih XGBoost dan TPE memakai harga \textit{typical}.
+percobaan awal untuk memilih XGBoost dan TPE memakai data dan jenis harga yang
+berbeda dari eksperimen utama.
 Keempat, penelitian ini hanya memakai satu jenis model, sehingga hasilnya tidak
 menunjukkan apakah XGBoost lebih baik daripada model lain. Kelima, tidak ada uji
 signifikansi statistik, sehingga selisih yang kecil ditafsirkan dengan
