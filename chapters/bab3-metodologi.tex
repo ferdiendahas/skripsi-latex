@@ -95,7 +95,7 @@ Gambar~\ref{fig:alur}. Langkah ketujuh merupakan pemilihan kombinasi
 berdasarkan MAE validasi terhadap \textit{naive forecast}. Langkah kedelapan
 merupakan prediksi harga pada data uji dengan kombinasi terpilih
 (Subbab~\ref{sec:skenario}). Langkah kesembilan merupakan evaluasi dengan
-\textit{Mean Absolute Error} (MAE), \textit{Root Mean Squared Error} (RMSE),
+\textit{Mean Absolute Error} (MAE), \textit{Root Mean Square Error} (RMSE),
 dan \textit{Mean Absolute Percentage Error} (MAPE)
 (Subbab~\ref{sec:evaluasi}). Hasil evaluasi kemudian disusun menjadi laporan
 penelitian.
@@ -120,11 +120,9 @@ publik Indodax. Skema pengumpulannya ditunjukkan pada Gambar~\ref{fig:kumpul}.
   \label{fig:kumpul}
 \end{figure}
 Berdasarkan Gambar~\ref{fig:kumpul}, program pengumpul data
-(\textit{collector}) mengambil dua jenis data dari API publik Indodax, yaitu
-harga sesaat (\textit{ticker}) dan \textit{candle} 1 menit. Keduanya disimpan
-di basis data SQLite, yaitu basis data yang tersimpan dalam satu berkas. Data
-\textit{ticker} hanya disimpan, sedangkan \textit{candle} 1 menit dipakai
-langsung sebagai dataset pertama dan digabungkan (agregasi) menjadi dataset
+(\textit{collector}) mengambil \textit{candle} 1 menit dari API publik Indodax,
+lalu menyimpannya di basis data SQLite, yaitu basis data yang tersimpan dalam
+satu berkas. \textit{Candle} 1 menit tersebut dipakai langsung sebagai dataset pertama dan digabungkan (agregasi) menjadi dataset
 \textit{candle} 5 menit.
 
 Program \textit{collector} ditulis dengan Python dan dijalankan setiap 1 menit
@@ -139,18 +137,11 @@ lambat daripada WIB.
 pada tabel \texttt{ohlc\_1m}. Waktu setiap \textit{candle} menandai awal
 \textit{candle} dalam zona waktu UTC. Setiap \textit{candle} memuat nilai
 \textit{open}, \textit{high}, \textit{low}, \textit{close}, dan volume
-(OHLCV). Lama satu \textit{candle} disebut
-\textit{time frame}. Indodax hanya menyediakan \textit{candle} dengan
-\textit{time frame} 1, 15, 30, 60, dan 240 menit, serta harian, 3 harian, dan
-mingguan. Karena itu, \textit{candle} 1 menit dipakai sebagai \textit{time
-frame} terkecil yang tersedia. Setiap kali berjalan, program
+(OHLCV). \textit{Time frame} 1 menit dipilih karena merupakan yang terkecil
+pada API tersebut (Subbab~\ref{subsec:sumberdata}). Setiap kali berjalan, program
 \textit{collector} juga mengambil ulang beberapa menit terakhir supaya
 \textit{candle} yang belum lengkap terkoreksi dan menit yang terlewat dapat
 ditambal.
-
-Selain \textit{candle}, program tersebut juga menyimpan \textit{snapshot}
-ticker pada tabel \texttt{ticker\_snapshots}. Data ticker tidak dipakai sebagai
-fitur.
 
 Tabel~\ref{tab:data} merangkum kedua dataset yang dipakai.
 
@@ -268,11 +259,9 @@ dapat berpindah-pindah antara harga beli dan harga jual terbaik, yang disebut
 antar-\textit{candle} cenderung berbalik arah, sehingga sebagian polanya dapat
 ditebak model walaupun tidak berasal dari arah pergerakan pasar.
 
-Pada \textit{candle} tanpa transaksi (volume nol), harga penutupan sama
-dengan harga penutupan \textit{candle} sebelumnya, seperti dijelaskan pada
-Subbab~\ref{sec:kumpul}. Karena itu, harga pada \textit{candle} seperti itu
-otomatis bernilai $P_t = P_{t-1}$, sehingga \textit{return}-nya nol. Aturan
-yang sama berlaku pada \textit{candle} 5 menit yang kelima menitnya tanpa
+Pada \textit{candle} tanpa transaksi (Subbab~\ref{sec:kumpul}), harga
+penutupannya sama dengan \textit{candle} sebelumnya, sehingga
+\textit{return}-nya nol. Aturan yang sama berlaku pada \textit{candle} 5 menit yang kelima menitnya tanpa
 transaksi.
 
 \subsection{Penanganan Data Hilang}
@@ -282,8 +271,7 @@ dataset kedua. \textit{Candle} yang tidak ada datanya dibiarkan kosong dan
 tidak diisi dengan nilai dugaan. Fitur maupun target yang perhitungannya
 melewati \textit{candle} kosong otomatis ikut terbuang pada tahap berikutnya.
 Cara ini dipilih supaya tidak ada nilai buatan yang masuk ke dalam data latih
-maupun data uji. Menit tanpa transaksi tidak termasuk celah, karena tetap
-tercatat sebagai \textit{candle} dengan volume nol. Pada data penelitian ini
+maupun data uji. Pada data penelitian ini
 tidak ada menit yang hilang (Subbab~\ref{sec:kumpul}), sehingga aturan tersebut
 hanya menjadi pengaman.
 
@@ -718,9 +706,9 @@ hasilnya belum tentu sama pada kondisi pasar yang lebih tenang. Ketiga,
 percobaan awal untuk memilih XGBoost dan TPE memakai data dan jenis harga yang
 berbeda dari eksperimen utama.
 Keempat, penelitian ini hanya memakai satu jenis model, sehingga hasilnya tidak
-menunjukkan apakah XGBoost lebih baik daripada model lain. Kelima, tidak ada uji
-signifikansi statistik, sehingga selisih yang kecil ditafsirkan dengan
-hati-hati.
+menunjukkan apakah XGBoost lebih baik daripada model lain. Kelima, optimasi TPE
+dibatasi 30 \textit{trial}, sehingga konfigurasi yang lebih baik mungkin belum
+ditemukan.
 % 0,447% dan 0,200% dihitung dari 80.000 baris pertama dan 20.000 baris
 % terakhir (harga penutupan).
 

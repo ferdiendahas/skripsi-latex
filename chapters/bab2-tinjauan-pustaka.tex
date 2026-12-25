@@ -122,7 +122,8 @@ bukan pada harga.
 Penelitian Akyildirim dkk.\ \cite{akyildirim2023} memakai data \textit{futures} Bitcoin
 dengan \textit{time frame} 5 sampai 60 menit. Targetnya berupa arah perubahan
 harga tengah (\textit{mid-price}), bukan nilai harga. XGBoost mencapai akurasi
-arah sekitar 55\% pada data uji.
+arah sekitar 55\% pada data uji. Pembanding \textit{random walk} pada penelitian
+tersebut hanya dipakai untuk arah, dengan akurasi sekitar 50\%.
 
 % [kartu B8]
 Penelitian Oprea dan B\^{a}ra \cite{oprea2026} memprediksi harga Bitcoin harian dengan model
@@ -169,7 +170,7 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
     \hline
     5 & Wei dkk. (2023) \cite{wei2023} &
     Harian, Bitcoin & \textit{Return} & XGBoost, LightGBM (penggabung) &
-    Tidak dicatat & Tidak \\
+    Tidak disebut & Tidak \\
     \hline
     6 & Bouteska dkk. (2024) \cite{bouteska2024} &
     Harian, 4 kripto & \textit{Return} & LightGBM, AdaBoost & Grid Search &
@@ -177,10 +178,10 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
     \hline
     7 & Akyildirim dkk. (2023) \cite{akyildirim2023} &
     5--60 menit, \textit{futures} & Arah & XGBoost dan lainnya &
-    Tidak dicatat & Tidak \\
+    Tidak disebut untuk XGBoost & Hanya untuk arah (\textit{random walk}) \\
     \hline
     8 & Oprea dan B\^{a}ra (2026) \cite{oprea2026} &
-    Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat &
+    Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak disebut &
     Tidak \\
     \hline
     -- & \textbf{Penelitian ini} &
@@ -204,10 +205,7 @@ harian.
 % [kartu D1]
 Bitcoin merupakan sistem uang elektronik \textit{peer-to-peer} yang
 memungkinkan pembayaran daring dikirim langsung tanpa melalui lembaga
-keuangan. Transaksi dicatat berurutan dalam rantai blok yang diamankan dengan
-\textit{proof-of-work}, yaitu perhitungan komputer yang harus diselesaikan
-sebelum blok baru ditambahkan, dan rantai terpanjang menjadi bukti urutan transaksi
-\cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
+keuangan \cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
 sebagai aset, termasuk dalam mata uang rupiah (BTC/IDR). Perdagangan Bitcoin
 berlangsung setiap hari tanpa jam buka dan jam tutup.
 % Pengetahuan umum, tanpa sitasi (keputusan Ferdi 25 Des 2026).
@@ -242,7 +240,6 @@ satu layanannya merupakan riwayat \textit{candle}, yang diminta melalui
 \texttt{/tradingview/history\_v2} dengan parameter pasangan
 aset, \textit{time frame}, dan rentang waktu. \textit{Time frame} yang
 tersedia antara lain 1, 15, 30, 60, dan 240 menit, serta harian dan mingguan.
-Harga BTC/IDR pada Indodax bergerak dalam kelipatan Rp1.000.
 
 Setiap objek dalam respons riwayat tersebut mewakili satu \textit{candle}.
 \textit{Candle} merupakan ringkasan pergerakan harga selama satu
@@ -470,8 +467,17 @@ menjadi satu model. Pembaruan model pada pohon ke-$m$ dapat ditulis sebagai
 Nilai $\nu$ dan jumlah pohon $M$ berfungsi untuk mencegah model terlalu
 menyesuaikan diri dengan data latih \cite{friedman2001}. Nilai $\nu$ yang
 kecil membuat setiap pohon hanya memberi sumbangan kecil, sehingga model
-membutuhkan lebih banyak pohon. Proses penambahan pohon tersebut ditunjukkan
-pada Gambar~\ref{fig:gradient-boosting}.
+membutuhkan lebih banyak pohon.
+
+% [kartu E7]
+Model berbasis pohon banyak dipakai pada data tabel. Pada data tabel berukuran
+menengah, model berbasis pohon konsisten mengungguli model \textit{deep
+learning} \cite{grinsztajn2022}. Namun, data deret waktu tidak termasuk dalam
+pengujian tersebut, sehingga hasilnya belum tentu berlaku pada data penelitian
+ini.
+
+Proses penambahan pohon pada \textit{gradient boosting}
+ditunjukkan pada Gambar~\ref{fig:gradient-boosting}.
 
 \begin{figure}[H]
   \centering
@@ -485,13 +491,6 @@ Berdasarkan Gambar~\ref{fig:gradient-boosting}, proses dimulai dari model
 awal $F_0(x)$. Pohon ditambahkan satu per satu sampai pohon ke-$M$, dan setiap
 pohon dilatih pada sisa kesalahan (residual) model sebelumnya. Gabungan seluruh pohon
 menjadi model akhir.
-
-% [kartu E7]
-Model berbasis pohon banyak dipakai pada data tabel. Pada data tabel berukuran
-menengah, model berbasis pohon konsisten mengungguli model \textit{deep
-learning} \cite{grinsztajn2022}. Namun, data deret waktu tidak termasuk dalam
-pengujian tersebut, sehingga hasilnya belum tentu berlaku pada data penelitian
-ini.
 
 
 \section{XGBoost}
@@ -851,11 +850,7 @@ Ilustrasi \textit{purging} ditunjukkan pada Gambar~\ref{fig:purging}.
 Pada Gambar~\ref{fig:purging}, setiap garis menunjukkan rentang label satu
 baris latih, yaitu dari waktu fitur $t$ sampai waktu target $t+h$. Empat baris
 pertama berakhir sebelum $t_u$, sehingga tetap dipakai. Dua baris terakhir
-melewati $t_u$, sehingga dibuang. Selain \textit{purging}, terdapat
-\textit{embargo}, yaitu membuang data latih yang letaknya tepat sesudah data
-uji. \textit{Embargo} hanya diperlukan untuk data latih yang berada sesudah
-data uji \cite{lopezdeprado2018}. Pada penelitian ini, data latih selalu
-berada sebelum data uji, sehingga \textit{embargo} tidak dipakai.
+melewati $t_u$, sehingga dibuang.
 
 
 \section{Pengukuran Nilai Error}
@@ -905,9 +900,7 @@ Satuan MAE sama dengan satuan variabel yang diukur \cite{willmott2005},
 sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan. MAE
 juga lebih tahan (\textit{robust}) terhadap pencilan, yaitu nilai yang jauh
 berbeda dari nilai lainnya, dibandingkan ukuran yang berbasis
-kuadrat \cite{hodson2022}. Prediksi yang meminimalkan \textit{loss} absolut
-merupakan median, sedangkan prediksi yang meminimalkan \textit{loss} kuadrat
-merupakan rata-rata \cite{gneiting2011}. Ukuran galat juga sebaiknya ditetapkan sejak awal serta
+kuadrat \cite{hodson2022}. Ukuran galat sebaiknya ditetapkan sejak awal serta
 selaras dengan tugas prediksinya \cite{gneiting2011}. Pada penelitian ini,
 ukuran yang ditetapkan sejak awal merupakan MAE. MAE dipakai sebagai fungsi
 objektif pada optimasi \textit{hyperparameter} dan sebagai ukuran utama pada

@@ -1,0 +1,347 @@
+diff --git a/assets/tikz-v3/g3-pengumpulan-data.tex b/assets/tikz-v3/g3-pengumpulan-data.tex
+index a6336bc..7b070ac 100644
+--- a/assets/tikz-v3/g3-pengumpulan-data.tex
++++ b/assets/tikz-v3/g3-pengumpulan-data.tex
+@@ -1,6 +1,7 @@
+ % G3-2 Pengumpulan data.
+ % Sumber: diolah penulis; seluruh rincian dari
+ % context/konteks_collector_data_v3.2.md (Bagian 1, 3, 4, 6).
++% v3 (25 Des 2026): ticker dihapus karena tidak dipakai penelitian.
+ % v2 (9 Des 2026): path endpoint, nama kolom, dan kalimat dipindah ke narasi.
+ \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
+     every node/.append style={execute at begin node=\setstretch{1}},
+@@ -10,42 +11,27 @@
+       inner sep=2.5pt,minimum height=16mm},
+     tabel/.style={draw,rectangle,text width=40mm,align=center,
+       inner sep=2.5pt,minimum height=15mm},
+-    takpakai/.style={tabel,dashed},
+     berkas/.style={draw,trapezium,trapezium left angle=72,
+       trapezium right angle=108,trapezium stretches body,
+       text width=28mm,align=center,inner sep=2.5pt,minimum height=13mm},
+     panah/.style={-{Stealth[length=2.2mm]}}]
+ 
+-  % ===== kolom 1: API Indodax, dua endpoint =====
+-  \node[anchor=south,font=\small,align=center] at (24,-10)
+-    {\textbf{API publik Indodax}};
+-  \node[sumber] (ep1) at (24,4) {harga sesaat\\(\textit{ticker})};
+-  \node[sumber] (ep2) at (24,32)
+-    {\textit{candle} 1 menit};
+-
+-  % ===== kolom 2: collector =====
+-  \node[proses] (col) at (66,18)
++  % ===== baris atas: API -> collector -> basis data =====
++  \node[anchor=south,font=\small] at (20,-9) {\textbf{API publik Indodax}};
++  \node[sumber,text width=32mm] (ep) at (20,0) {\textit{candle} 1 menit};
++  \node[proses,text width=30mm] (col) at (66,0)
+     {\textit{collector}\\(pengumpul data)\\tiap 1 menit};
+-  \draw[panah] (ep1.east) -- (48,4)  -- (48,18) -- (col.west);
+-  \draw[panah] (ep2.east) -- (48,32) -- (48,18) -- (col.west);
+-
+-  % ===== kolom 3: dua tabel SQLite =====
+-  \node[anchor=south,font=\small,align=center] at (108,-10)
+-    {\textbf{Basis data SQLite}};
+-  \node[takpakai] (tb1) at (108,2) {tabel \textit{ticker}};
+-  \node[anchor=north] at (108,10) {disimpan, tidak dipakai};
+-  \node[tabel] (tb2) at (108,36) {tabel \textit{candle} 1 menit};
+-  \draw[panah,dashed] (col.east) -- (82,18) -- (82,2)  -- (tb1.west);
+-  \draw[panah]        (col.east) -- (82,18) -- (82,36) -- (tb2.west);
++  \node[anchor=south,font=\small] at (112,-9) {\textbf{Basis data SQLite}};
++  \node[tabel,text width=32mm] (tb) at (112,0) {tabel \textit{candle}\\1 menit};
++  \draw[panah] (ep.east) -- (col.west);
++  \draw[panah] (col.east) -- (tb.west);
+ 
+   % ===== baris bawah: dua dataset eksperimen =====
+-  \node[berkas] (ds1) at (20,74) {\textbf{dataset}\\\textit{candle} 1 menit};
+-  \node[proses,text width=38mm] (agg) at (66,74) {gabungkan setiap\\lima \textit{candle}};
+-  \node[berkas] (ds2) at (112,74) {\textbf{dataset}\\\textit{candle} 5 menit};
+-
+-  % dari ohlc_1m turun ke baris dataset (garis di y=54, di atas kotak agregasi)
+-  \draw (108,44) -- (108,56) -- (20,56);
+-  \draw[panah] (20,56) -- (ds1.north);
++  \node[berkas] (ds1) at (20,34) {\textbf{dataset}\\\textit{candle} 1 menit};
++  \node[proses,text width=38mm] (agg) at (66,34) {gabungkan setiap\\lima \textit{candle}};
++  \node[berkas] (ds2) at (112,34) {\textbf{dataset}\\\textit{candle} 5 menit};
++  \draw (tb.south) -- (112,17) -- (20,17);
++  \draw[panah] (20,17) -- (ds1.north);
+   \draw[panah] (ds1.east) -- (agg.west);
+   \draw[panah] (agg.east) -- (ds2.west);
+ 
+diff --git a/bibliography/references.bib b/bibliography/references.bib
+index 93a36c3..6e9ea6e 100644
+--- a/bibliography/references.bib
++++ b/bibliography/references.bib
+@@ -504,10 +504,10 @@
+ % Bab III mengutipnya, pertimbangkan key terpisah -- KEPUTUSAN FERDI.
+ @online{optunadocs,
+   author       = {{Optuna Developers}},
+-  title        = {{optuna.samplers}},
++  title        = {{optuna.samplers.TPESampler}},
+   organization = {{Optuna} 5.0.0 documentation},
+-  url          = {https://optuna.readthedocs.io/en/v5.0.0/reference/samplers/index.html},
+-  urldate      = {2026-11-04},
++  url          = {https://optuna.readthedocs.io/en/v5.0.0/reference/samplers/generated/optuna.samplers.TPESampler.html},
++  urldate      = {2026-12-25},
+   year         = {2026}
+ }
+ 
+diff --git a/chapters/bab2-tinjauan-pustaka.tex b/chapters/bab2-tinjauan-pustaka.tex
+index ec9d180..9f8d794 100644
+--- a/chapters/bab2-tinjauan-pustaka.tex
++++ b/chapters/bab2-tinjauan-pustaka.tex
+@@ -122,7 +122,8 @@ bukan pada harga.
+ Penelitian Akyildirim dkk.\ \cite{akyildirim2023} memakai data \textit{futures} Bitcoin
+ dengan \textit{time frame} 5 sampai 60 menit. Targetnya berupa arah perubahan
+ harga tengah (\textit{mid-price}), bukan nilai harga. XGBoost mencapai akurasi
+-arah sekitar 55\% pada data uji.
++arah sekitar 55\% pada data uji. Pembanding \textit{random walk} pada penelitian
++tersebut hanya dipakai untuk arah, dengan akurasi sekitar 50\%.
+ 
+ % [kartu B8]
+ Penelitian Oprea dan B\^{a}ra \cite{oprea2026} memprediksi harga Bitcoin harian dengan model
+@@ -169,7 +170,7 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
+     \hline
+     5 & Wei dkk. (2023) \cite{wei2023} &
+     Harian, Bitcoin & \textit{Return} & XGBoost, LightGBM (penggabung) &
+-    Tidak dicatat & Tidak \\
++    Tidak disebut & Tidak \\
+     \hline
+     6 & Bouteska dkk. (2024) \cite{bouteska2024} &
+     Harian, 4 kripto & \textit{Return} & LightGBM, AdaBoost & Grid Search &
+@@ -177,10 +178,10 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
+     \hline
+     7 & Akyildirim dkk. (2023) \cite{akyildirim2023} &
+     5--60 menit, \textit{futures} & Arah & XGBoost dan lainnya &
+-    Tidak dicatat & Tidak \\
++    Tidak disebut untuk XGBoost & Hanya untuk arah (\textit{random walk}) \\
+     \hline
+     8 & Oprea dan B\^{a}ra (2026) \cite{oprea2026} &
+-    Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak dicatat &
++    Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak disebut &
+     Tidak \\
+     \hline
+     -- & \textbf{Penelitian ini} &
+@@ -204,10 +205,7 @@ harian.
+ % [kartu D1]
+ Bitcoin merupakan sistem uang elektronik \textit{peer-to-peer} yang
+ memungkinkan pembayaran daring dikirim langsung tanpa melalui lembaga
+-keuangan. Transaksi dicatat berurutan dalam rantai blok yang diamankan dengan
+-\textit{proof-of-work}, yaitu perhitungan komputer yang harus diselesaikan
+-sebelum blok baru ditambahkan, dan rantai terpanjang menjadi bukti urutan transaksi
+-\cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
++keuangan \cite{nakamoto2008}. Selain sebagai alat pembayaran, Bitcoin diperdagangkan
+ sebagai aset, termasuk dalam mata uang rupiah (BTC/IDR). Perdagangan Bitcoin
+ berlangsung setiap hari tanpa jam buka dan jam tutup.
+ % Pengetahuan umum, tanpa sitasi (keputusan Ferdi 25 Des 2026).
+@@ -242,7 +240,6 @@ satu layanannya merupakan riwayat \textit{candle}, yang diminta melalui
+ \texttt{/tradingview/history\_v2} dengan parameter pasangan
+ aset, \textit{time frame}, dan rentang waktu. \textit{Time frame} yang
+ tersedia antara lain 1, 15, 30, 60, dan 240 menit, serta harian dan mingguan.
+-Harga BTC/IDR pada Indodax bergerak dalam kelipatan Rp1.000.
+ 
+ Setiap objek dalam respons riwayat tersebut mewakili satu \textit{candle}.
+ \textit{Candle} merupakan ringkasan pergerakan harga selama satu
+@@ -470,8 +467,17 @@ menjadi satu model. Pembaruan model pada pohon ke-$m$ dapat ditulis sebagai
+ Nilai $\nu$ dan jumlah pohon $M$ berfungsi untuk mencegah model terlalu
+ menyesuaikan diri dengan data latih \cite{friedman2001}. Nilai $\nu$ yang
+ kecil membuat setiap pohon hanya memberi sumbangan kecil, sehingga model
+-membutuhkan lebih banyak pohon. Proses penambahan pohon tersebut ditunjukkan
+-pada Gambar~\ref{fig:gradient-boosting}.
++membutuhkan lebih banyak pohon.
++
++% [kartu E7]
++Model berbasis pohon banyak dipakai pada data tabel. Pada data tabel berukuran
++menengah, model berbasis pohon konsisten mengungguli model \textit{deep
++learning} \cite{grinsztajn2022}. Namun, data deret waktu tidak termasuk dalam
++pengujian tersebut, sehingga hasilnya belum tentu berlaku pada data penelitian
++ini.
++
++Proses penambahan pohon pada \textit{gradient boosting}
++ditunjukkan pada Gambar~\ref{fig:gradient-boosting}.
+ 
+ \begin{figure}[H]
+   \centering
+@@ -486,13 +492,6 @@ awal $F_0(x)$. Pohon ditambahkan satu per satu sampai pohon ke-$M$, dan setiap
+ pohon dilatih pada sisa kesalahan (residual) model sebelumnya. Gabungan seluruh pohon
+ menjadi model akhir.
+ 
+-% [kartu E7]
+-Model berbasis pohon banyak dipakai pada data tabel. Pada data tabel berukuran
+-menengah, model berbasis pohon konsisten mengungguli model \textit{deep
+-learning} \cite{grinsztajn2022}. Namun, data deret waktu tidak termasuk dalam
+-pengujian tersebut, sehingga hasilnya belum tentu berlaku pada data penelitian
+-ini.
+-
+ 
+ \section{XGBoost}
+ \label{sec:xgboost}
+@@ -851,11 +850,7 @@ Ilustrasi \textit{purging} ditunjukkan pada Gambar~\ref{fig:purging}.
+ Pada Gambar~\ref{fig:purging}, setiap garis menunjukkan rentang label satu
+ baris latih, yaitu dari waktu fitur $t$ sampai waktu target $t+h$. Empat baris
+ pertama berakhir sebelum $t_u$, sehingga tetap dipakai. Dua baris terakhir
+-melewati $t_u$, sehingga dibuang. Selain \textit{purging}, terdapat
+-\textit{embargo}, yaitu membuang data latih yang letaknya tepat sesudah data
+-uji. \textit{Embargo} hanya diperlukan untuk data latih yang berada sesudah
+-data uji \cite{lopezdeprado2018}. Pada penelitian ini, data latih selalu
+-berada sebelum data uji, sehingga \textit{embargo} tidak dipakai.
++melewati $t_u$, sehingga dibuang.
+ 
+ 
+ \section{Pengukuran Nilai Error}
+@@ -905,9 +900,7 @@ Satuan MAE sama dengan satuan variabel yang diukur \cite{willmott2005},
+ sehingga pada penelitian ini MAE bersatuan rupiah dan mudah ditafsirkan. MAE
+ juga lebih tahan (\textit{robust}) terhadap pencilan, yaitu nilai yang jauh
+ berbeda dari nilai lainnya, dibandingkan ukuran yang berbasis
+-kuadrat \cite{hodson2022}. Prediksi yang meminimalkan \textit{loss} absolut
+-merupakan median, sedangkan prediksi yang meminimalkan \textit{loss} kuadrat
+-merupakan rata-rata \cite{gneiting2011}. Ukuran galat juga sebaiknya ditetapkan sejak awal serta
++kuadrat \cite{hodson2022}. Ukuran galat sebaiknya ditetapkan sejak awal serta
+ selaras dengan tugas prediksinya \cite{gneiting2011}. Pada penelitian ini,
+ ukuran yang ditetapkan sejak awal merupakan MAE. MAE dipakai sebagai fungsi
+ objektif pada optimasi \textit{hyperparameter} dan sebagai ukuran utama pada
+diff --git a/chapters/bab3-metodologi.tex b/chapters/bab3-metodologi.tex
+index da80e76..b799119 100644
+--- a/chapters/bab3-metodologi.tex
++++ b/chapters/bab3-metodologi.tex
+@@ -95,7 +95,7 @@ Gambar~\ref{fig:alur}. Langkah ketujuh merupakan pemilihan kombinasi
+ berdasarkan MAE validasi terhadap \textit{naive forecast}. Langkah kedelapan
+ merupakan prediksi harga pada data uji dengan kombinasi terpilih
+ (Subbab~\ref{sec:skenario}). Langkah kesembilan merupakan evaluasi dengan
+-\textit{Mean Absolute Error} (MAE), \textit{Root Mean Squared Error} (RMSE),
++\textit{Mean Absolute Error} (MAE), \textit{Root Mean Square Error} (RMSE),
+ dan \textit{Mean Absolute Percentage Error} (MAPE)
+ (Subbab~\ref{sec:evaluasi}). Hasil evaluasi kemudian disusun menjadi laporan
+ penelitian.
+@@ -120,11 +120,9 @@ publik Indodax. Skema pengumpulannya ditunjukkan pada Gambar~\ref{fig:kumpul}.
+   \label{fig:kumpul}
+ \end{figure}
+ Berdasarkan Gambar~\ref{fig:kumpul}, program pengumpul data
+-(\textit{collector}) mengambil dua jenis data dari API publik Indodax, yaitu
+-harga sesaat (\textit{ticker}) dan \textit{candle} 1 menit. Keduanya disimpan
+-di basis data SQLite, yaitu basis data yang tersimpan dalam satu berkas. Data
+-\textit{ticker} hanya disimpan, sedangkan \textit{candle} 1 menit dipakai
+-langsung sebagai dataset pertama dan digabungkan (agregasi) menjadi dataset
++(\textit{collector}) mengambil \textit{candle} 1 menit dari API publik Indodax,
++lalu menyimpannya di basis data SQLite, yaitu basis data yang tersimpan dalam
++satu berkas. \textit{Candle} 1 menit tersebut dipakai langsung sebagai dataset pertama dan digabungkan (agregasi) menjadi dataset
+ \textit{candle} 5 menit.
+ 
+ Program \textit{collector} ditulis dengan Python dan dijalankan setiap 1 menit
+@@ -139,19 +137,12 @@ lambat daripada WIB.
+ pada tabel \texttt{ohlc\_1m}. Waktu setiap \textit{candle} menandai awal
+ \textit{candle} dalam zona waktu UTC. Setiap \textit{candle} memuat nilai
+ \textit{open}, \textit{high}, \textit{low}, \textit{close}, dan volume
+-(OHLCV). Lama satu \textit{candle} disebut
+-\textit{time frame}. Indodax hanya menyediakan \textit{candle} dengan
+-\textit{time frame} 1, 15, 30, 60, dan 240 menit, serta harian, 3 harian, dan
+-mingguan. Karena itu, \textit{candle} 1 menit dipakai sebagai \textit{time
+-frame} terkecil yang tersedia. Setiap kali berjalan, program
++(OHLCV). \textit{Time frame} 1 menit dipilih karena merupakan yang terkecil
++pada API tersebut (Subbab~\ref{subsec:sumberdata}). Setiap kali berjalan, program
+ \textit{collector} juga mengambil ulang beberapa menit terakhir supaya
+ \textit{candle} yang belum lengkap terkoreksi dan menit yang terlewat dapat
+ ditambal.
+ 
+-Selain \textit{candle}, program tersebut juga menyimpan \textit{snapshot}
+-ticker pada tabel \texttt{ticker\_snapshots}. Data ticker tidak dipakai sebagai
+-fitur.
+-
+ Tabel~\ref{tab:data} merangkum kedua dataset yang dipakai.
+ 
+ \begin{table}[H]
+@@ -268,11 +259,9 @@ dapat berpindah-pindah antara harga beli dan harga jual terbaik, yang disebut
+ antar-\textit{candle} cenderung berbalik arah, sehingga sebagian polanya dapat
+ ditebak model walaupun tidak berasal dari arah pergerakan pasar.
+ 
+-Pada \textit{candle} tanpa transaksi (volume nol), harga penutupan sama
+-dengan harga penutupan \textit{candle} sebelumnya, seperti dijelaskan pada
+-Subbab~\ref{sec:kumpul}. Karena itu, harga pada \textit{candle} seperti itu
+-otomatis bernilai $P_t = P_{t-1}$, sehingga \textit{return}-nya nol. Aturan
+-yang sama berlaku pada \textit{candle} 5 menit yang kelima menitnya tanpa
++Pada \textit{candle} tanpa transaksi (Subbab~\ref{sec:kumpul}), harga
++penutupannya sama dengan \textit{candle} sebelumnya, sehingga
++\textit{return}-nya nol. Aturan yang sama berlaku pada \textit{candle} 5 menit yang kelima menitnya tanpa
+ transaksi.
+ 
+ \subsection{Penanganan Data Hilang}
+@@ -282,8 +271,7 @@ dataset kedua. \textit{Candle} yang tidak ada datanya dibiarkan kosong dan
+ tidak diisi dengan nilai dugaan. Fitur maupun target yang perhitungannya
+ melewati \textit{candle} kosong otomatis ikut terbuang pada tahap berikutnya.
+ Cara ini dipilih supaya tidak ada nilai buatan yang masuk ke dalam data latih
+-maupun data uji. Menit tanpa transaksi tidak termasuk celah, karena tetap
+-tercatat sebagai \textit{candle} dengan volume nol. Pada data penelitian ini
++maupun data uji. Pada data penelitian ini
+ tidak ada menit yang hilang (Subbab~\ref{sec:kumpul}), sehingga aturan tersebut
+ hanya menjadi pengaman.
+ 
+@@ -718,9 +706,9 @@ hasilnya belum tentu sama pada kondisi pasar yang lebih tenang. Ketiga,
+ percobaan awal untuk memilih XGBoost dan TPE memakai data dan jenis harga yang
+ berbeda dari eksperimen utama.
+ Keempat, penelitian ini hanya memakai satu jenis model, sehingga hasilnya tidak
+-menunjukkan apakah XGBoost lebih baik daripada model lain. Kelima, tidak ada uji
+-signifikansi statistik, sehingga selisih yang kecil ditafsirkan dengan
+-hati-hati.
++menunjukkan apakah XGBoost lebih baik daripada model lain. Kelima, optimasi TPE
++dibatasi 30 \textit{trial}, sehingga konfigurasi yang lebih baik mungkin belum
++ditemukan.
+ % 0,447% dan 0,200% dihitung dari 80.000 baris pertama dan 20.000 baris
+ % terakhir (harga penutupan).
+ 
+diff --git a/CLAUDE.md b/CLAUDE.md
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -1,4 +1,4 @@
+-# Praskripsi Ferdi — Prediksi Harga BTC/IDR dengan Model Boosting (v3.0)
++# Praskripsi Ferdi — Prediksi Harga Bitcoin Jangka Pendek dengan XGBoost + TPE (v4.1)
+ 
+ Repo LaTeX praskripsi (proposal) Informatika UPN "Veteran" Jawa Timur, kelas `upnjatim-skripsi.cls`. Penulis: Ferdi Endahas Ahmad. Komunikasi dengan Ferdi: bahasa Indonesia santai (gw/lu), langsung, ringkas.
+ 
+@@ -6,8 +6,9 @@ > **Topik lama (v2.x: LightGBM vs HAR-RV, realized variance, Binance BTC/USDT) sudah tidak dipakai.** Isinya hanya ada di `context/arsip/` dan `chapters/arsip-v2.9/`. Jangan dijadikan acuan.
+ 
+ ## Status
+ - **Praskripsi.** Bab I–III saja.
+-- Eksperimen 14–20 Okt 2026 (satu minggu) hanya **uji coba awal**. Eksperimen final dijalankan Februari 2027 dengan data Oktober 2026 – Februari 2027.
++- Eksperimen 14–20 Okt 2026 (satu minggu) hanya **uji coba awal**. Eksperimen final memakai 100.000 *candle* 1 menit (9 Okt – 17 Des 2026) yang sudah terkumpul.
++- **Butir di bawah ini berupa riwayat. Bila bertentangan, ikuti butir bertanggal paling akhir (25 Des 2026) dan bagian "Desain sekarang".**
+-- **ARAH BARU (1 Des 2026):** penelitian pendahuluan **sudah dijalankan** (data 10 Okt – 9 Nov 2026): **XGBoost + TPE**, *candle* 5 menit, horizon 5 menit, data latih 80%. Skripsi berfokus pada satu model + satu metode; model/metode/pembagian data lain, Naive, dan *default* menjadi pembanding. Metode optimasi 7 dari 4 *framework* (Grid, Random, TPE, CMA-ES, GA di Optuna; GP di scikit-optimize; PSO di Nevergrad). QMC dan Tahap 4 dikeluarkan. **Uji DM, HLN, dan Holm dihapus (arahan dosen).** Bab I–III sudah dirombak sebagian pada 2 Des 2026 (QMC, teknik tambahan, uji DM/HLN/Holm dihapus; *framework*, GP, PSO, Tahap 3 80/70/60% ditambah); judul, rumusan masalah, latar belakang Bab I, dan subbab penelitian pendahuluan menunggu dosen + paper, mengikuti kerangka daftar isi di `konteks_skripsi_v*` Bagian 5. Rincian: `hasil_riset_v4*` blok ARAH BARU, hasil: `hasil_eksperimen_v*` Bagian 3a. **Jangan merombak naskah sebelum ada brief.**
++- **ARAH BARU (1 Des 2026; sebagian sudah diganti):** penelitian pendahuluan **sudah dijalankan** (data 10 Okt – 9 Nov 2026): **XGBoost + TPE**, *candle* 5 menit, horizon 5 menit, data latih 80%. Skripsi berfokus pada satu model + satu metode; model/metode/pembagian data lain, Naive, dan *default* menjadi pembanding. Metode optimasi 7 dari 4 *framework* (Grid, Random, TPE, CMA-ES, GA di Optuna; GP di scikit-optimize; PSO di Nevergrad). QMC dan Tahap 4 dikeluarkan. **Uji DM, HLN, dan Holm dihapus (arahan dosen).** Bab I–III sudah dirombak sebagian pada 2 Des 2026 (QMC, teknik tambahan, uji DM/HLN/Holm dihapus; *framework*, GP, PSO, Tahap 3 80/70/60% ditambah); judul, rumusan masalah, latar belakang Bab I, dan subbab penelitian pendahuluan menunggu dosen + paper, mengikuti kerangka daftar isi di `konteks_skripsi_v*` Bagian 5. Rincian: `hasil_riset_v4*` blok ARAH BARU, hasil: `hasil_eksperimen_v*` Bagian 3a. **Jangan merombak naskah sebelum ada brief.**
+ - **Pemangkasan isi (10 Des 2026, patch pangkas v1):** Bab II 25 hlm, Bab III 25 hlm, PDF 66 hlm (sebelumnya 26/28/71). Yang dibuang dan **disimpan untuk Bab IV**: (a) Gambar 3.3 statistik data beserta narasinya — berkasnya tetap ada (`assets/tikz-v3/g3-statistik-data.tex`, `assets/data/*.dat`, `scripts/grafik_data.py`); (b) angka analisis harga di 3.5.2 (autokorelasi *typical*/penutupan, median selisih jual-beli, proporsi *candle* satu harga); (c) Tabel ruang pencarian *hyperparameter* model pembanding dan Tabel nilai parameter Grid Search empat model; (d) detail program *collector* dan catatan implementasi NSGA-II/GP. Di contoh perhitungan: contoh agregasi *candle* 5 menit, contoh hitung *return*, dan contoh pembagian data + *purging* dihapus. Bab II 2.7.3 *Framework* Optimasi dipindah menjadi satu paragraf di Bab III 3.10. Lima kalimat keterbatasan disatukan di akhir 3.11. Semuanya ada di riwayat git `0f4efbd`. **Menunggu dosen:** rincian 3.8 ditulis rinci atau ringkas, dan boleh/tidaknya lampiran di praskripsi (bila boleh, ruang pencarian pembanding dipindah ke lampiran). `bischl2023` jadi tidak tersitasi setelah 2.7.3 dihapus.
+ - **Perbaikan audit struktur (10 Des 2026, patch audit v1):** (a) Bab III **3.3 Studi Literatur digabung ke 3.2** Tahapan Penelitian sebagai satu paragraf, label `sec:literatur` dihapus — Bab III sekarang 12 subbab dan nomor subbab sesudahnya bergeser satu (Pengumpulan Data 3.3, Praproses 3.4, Penelitian Pendahuluan 3.7, Evaluasi 3.10, Contoh Perhitungan 3.11, Lingkungan 3.12); (b) **Tabel data penelitian berlabel rencana** (kolom "Periode (rencana)" dan "Jumlah baris (rencana)"), karena 10 Okt 2026 – 10 Feb 2027 belum lewat; angka sebenarnya diisi setelah 10 Feb 2027, dan narasinya menyebut data yang sudah terkumpul (10 Okt – 9 Nov 2026, 44.640 *candle*); (c) 3.1 tidak lagi mengulang urgensi Bab I, angka dilabeli "eksplorasi data awal"; (d) arti "paling baik" pada rumusan masalah kedua dipertegas di 3.9 (terbaik di antara sembilan kombinasi pada data validasi, bukan terbaik umum), dan "paling unggul" di Bab II 2.11 + Gambar Kerangka Pemikiran diganti "MAE validasi terbaik"; (e) 3.7 Penelitian Pendahuluan diringkas jadi ±1 halaman, isi keputusan tetap. **Tabel simbol ISO (Bab II 2.10) memakai `[H]`** (`float`) + `\FloatBarrier` (`placeins`) + `\clearpage` sebelum 2.10 — pengecualian tunggal atas larangan `[H]`, supaya tabelnya tidak terdorong melewati judul 2.11; akibatnya ada ruang kosong ±13,5 cm di halaman sebelum 2.10 (trade-off yang disetujui brief). **Tidak diubah (keputusan brief):** 2.10 tetap di Bab II, Gambar Bitcoin dan cuplikan data 2.2.1, contoh perhitungan di Bab III, Tabel *checklist*, istilah "data primer", judul 3.1, rumusan masalah, dan Bab I.
+ - **Hapus 2.10 Diagram Alir + tata letak float (21 Des 2026):** subbab **2.10 Diagram Alir Bab II beserta Tabel Simbol ISO 5807:1985 dihapus** atas permintaan Ferdi (menyimpang dari panduan dosen yang meminta subbab ini di Bab II — perlu dikonfirmasi). Kalimat ISO di Bab III **dan entri `iso5807` di `references.bib` ikut dihapus**; berkas `assets/tikz-v3/t2-simbol-iso.tex` dihapus (ada di riwayat git `99e5c57`). Bab II jadi 10 subbab (*Research Gap* = 2.10) dan Tabel *checklist* jadi Tabel 2.4. Diagram alir Bab III (Gambar 3.1 Alur Penelitian, Gambar 3.5 Alur TPE) **tetap**.
+@@ -17,6 +18,7 @@ - **Pangkas pembanding + data 100.000 candle (25 Des 2026, patch `context/briefs/revisi_pangkas_pembanding_100k_v1.patch`):** pembanding final tinggal **\textit{naive forecast}, XGBoost \textit{default}, dan LightGBM + TPE**. Enam metode optimasi lain (Grid, Random, CMA-ES, NSGA-II, GP, PSO), CatBoost, AdaBoost.R2, dan data latih 70/60% **hanya disebut di subbab Penelitian Pendahuluan**, tidak lagi jadi pembanding eksperimen final. Bab II 2.6 tinggal LightGBM; 2.7 jadi satu subbab TPE (Grid/Random tinggal satu paragraf pengantar, Gambar Grid vs Random dihapus — berkas `g2-grid-random.tex` tetap ada tapi tidak dipanggil). Tabel Metode Optimasi diganti **Tabel Ruang Pencarian LightGBM**. **Data final: 100.000 \textit{candle} 1 menit, 9 Okt 2026 06.28 – 17 Des 2026 17.07 UTC (±69 hari), 20.001 \textit{candle} 5 menit (2 parsial), volume nol 5,1%, 0 menit hilang** — menggantikan rencana 10 Okt 2026 – 10 Feb 2027. Angka eksplorasi 3.1 dan keterbatasan data uji (turun tajam awal Des 2026) dihitung ulang. Tidak ada uji signifikansi. Judul, rumusan masalah, dan tujuan tidak berubah. Hasil: 61 halaman, 57 referensi dikutip (14 entri `.bib` tidak terpakai, dibiarkan), 0 overfull, 0 rujukan menggantung.
+ - **Sisa tata letak (25 Des 2026, belum diputuskan):** Gambar Skenario Pengujian (3.7) tetap diletakkan **sesudah** paragraf penjelas bagian (a), menyimpang dari aturan rujuk → gambar → penjelasan; ini satu-satunya gambar/tabel yang masih terpisah. Empat halaman punya ruang kosong > 3 cm di tengah bab: hlm. PDF 19 (3,1 cm), 41 (3,9 cm, sebelum Tabel 3.2), 51 (3,6 cm, sebelum Tabel 3.6), dan 54 (4,5 cm, sebelum Tabel 3.11).
+ - **Fokus prediksi + istilah + gambar (25 Des 2026, patch `context/briefs/revisi_fokus_prediksi_v1.patch`, masukan dospem 2):** isi diselaraskan dengan judul, yaitu **prediksi**, bukan perbandingan model. **RM3 dan Tujuan 3 diubah** jadi "Seberapa akurat prediksi harga BTC/IDR … berdasarkan MAE, RMSE, dan MAPE?" / "Mengukur akurasi prediksi …". **LightGBM dihapus seluruhnya** (subbab Model Pembanding Bab II dan Tabel Ruang Pencarian LightGBM hilang); **subbab Penelitian Pendahuluan Bab III dihapus**, diringkas jadi satu paragraf "percobaan awal" di subbab Pembuatan Model XGBoost. *Naive forecast* dan XGBoost *default* tetap ada tetapi disebut **acuan penilaian**, bukan pembanding — istilah "pembanding" diganti "acuan" di seluruh naskah. Tahapan penelitian 10 langkah jadi **9 langkah**. Batasan masalah menegaskan penelitian tidak membandingkan XGBoost dengan model *machine learning* lain. **Istilah teknis kini dijelaskan di tempat pertama kali muncul** (volatilitas, *return*, *candle*, *overfitting*, GRU, normalisasi, *random walk*, API, JSON, *endpoint*, *proof-of-work*, pohon keputusan, gradien, Gain, kuantil, validasi silang, *fold*, pencilan, *collector*, *ticker*, SQLite, *cron*, VPS, UTC, autokorelasi, *seed*, median). **13 berkas TikZ diperbarui**: label simbol diganti atau ditemani kata; `g3-skenario` dibuat ulang jadi dua bagian (cari kombinasi → uji prediksi); `g2-data-indodax` memakai nilai nyata baris 1 Tabel Cuplikan Data; `g3-alur-penelitian` jadi sembilan langkah; `g2-kerangka-pemikiran` dipadatkan. Hasil: **59 halaman**, **46 referensi dikutip** (dari 57; 25 entri `.bib` kini tidak terpakai, dibiarkan), 0 overfull, 0 rujukan menggantung, latar belakang tetap 3 halaman (1.2 mulai tepat di awal halaman ke-4).
+ - **Perbaikan kalimat akhir (25 Des 2026, patch `context/briefs/revisi_kalimat_akhir_v1.patch`):** klaim di narasi kerangka pemikiran dibatasi ke penelitian yang ditinjau ("belum ditemukan penelitian yang memakai TPE untuk memprediksi nilai harga kripto per menit"), dan pengaturan *default* XGBoost ditulis "belum tentu baik" dengan rujukan ke subbab *Hyperparameter* XGBoost, bukan klaim "lebih lemah". Alasan *research gap* dibetulkan: yang perlu dibentuk sendiri adalah **\textit{candle} 5 menit**, bukan datanya. **Istilah disamakan jadi \textit{trial} dan konfigurasi** (bukan "percobaan"/"pengaturan") di Bab II 2.6, Gambar TPE, dan Gambar Alur TPE; artinya didefinisikan sekali di 2.6: satu susunan nilai *hyperparameter* = konfigurasi, satu kali percobaannya = *trial*. Empat komentar `% CEK` yang sudah selesai dibersihkan (perdagangan 24 jam tanpa sitasi, parameter API `symbol/tf/from/to` dalam detik, percobaan awal tanpa angka, pencarian *hyperparameter* dijalankan ulang pada data 100.000 *candle*). Hasil: tetap 59 halaman, 46 referensi, 0 overfull, 0 rujukan menggantung.
++- **Pangkas bagian kurang relevan (25 Des 2026, patch `context/briefs/revisi_relevansi_v1.patch`):** *ticker*, *embargo*, *proof-of-work*, dan median/rata-rata *loss* dihapus dari naskah; pengulangan *time frame*, volume nol, dan uji signifikansi dipangkas. Tabel Penelitian Terdahulu dibetulkan (Akyildirim dkk. memakai *random walk* untuk arah). Batasan 30 *trial* ditambahkan pada keterbatasan 3.9.
+ - **Hasil eksperimen tidak boleh muncul di Bab I–III**, termasuk angka MAE, persentase vs Naive, model/metode/horizon terbaik. Yang boleh: desain, deskripsi data, alasan pemilihan metode, literatur, dan angka dari paper orang lain yang tercatat di kartu. Apakah hasil penelitian pendahuluan boleh disebut di proposal masih menunggu dosen; sampai itu, aturan ini tetap berlaku.
+ 
+ ## Sumber konteks (`context/`) — selalu pakai nomor versi tertinggi
+@@ -56,7 +58,7 @@ - Rujuk persamaan, tabel, dan gambar dengan `\ref`/`\eqref`, jangan disalin ulang.
+ - **Contoh perhitungan manual** (`chapters/bab3-contoh-perhitungan.tex`) memakai **angka permisalan** yang ditulis manual (24 Nov 2026): 6 baris latih, 3 baris uji, fitur $x_1$/$x_2$, $\nu = 0{,}5$, 1 bp ≈ Rp100.000. Sejak 7 Des 2026 hanya XGBoost dan *naive forecast*; harga acuan = harga penutupan. Bila angka diubah, hitung ulang semua langkah dan cocokkan XGBoost/LightGBM/CatBoost (mode Plain) dengan pustaka aslinya. Ilustrasi *ordered boosting* di contoh hanya menjelaskan ide; eksperimen memakai CatBoost mode Plain (`boosting_type="Plain"` di kode, 27 Nov 2026). Contoh dengan data asli ada di `chapters/lampiran-contoh-data-asli.tex` (keluaran `scripts/contoh_manual.py`, belum di-`\input`).
+ - **Tata letak (panduan format, 27 Nov 2026):**
+   - **Prinsip gambar (keputusan Ferdi 27 Nov 2026):** (1) sebelum gambar, perkenalkan konteks dan rujuk nomornya ("ditunjukkan pada Gambar~\ref{...}"); (2) letakkan `figure` sesudah paragraf yang pertama kali merujuknya; (3) sesudah gambar, jelaskan isi, ciri, atau tafsirannya. Pembuka penjelasan boleh bervariasi ("Pada Gambar ...", "Berdasarkan Gambar ...", "Gambar ... menunjukkan ..."). `flafter` dipakai agar gambar tidak muncul di atas rujukannya.
+-  - Tidak ada ruang kosong > 3 cm, kecuali halaman terakhir bab. Jangan pakai `[H]`; gambar memakai `[!htbp]`.
++  - Tidak ada ruang kosong > 3 cm, kecuali halaman terakhir bab. Semua `figure` dan `table` Bab II–III memakai `[H]` (aturan 21 Des 2026).
+   - Setelah compile, jalankan `python scripts/cek_tata_letak.py build/praskripsi.pdf`. Hasil harus 0 pelanggaran gambar (gambar muncul sebelum dirujuk). Ruang kosong hanya boleh di akhir bab atau daftar.
+   - Tabel daftar diberi kolom No, dan judul kolom ditulis tebal. Hindari kode RM1/RQ1 di naskah; tulis "rumusan masalah pertama".
+   - Grafik data Bab III (`fig:statdata`) dibuat dari `scripts/grafik_data.py`, yang memakai `btcpred.data.load`. Datanya ada di `assets/data/`, dan grafik memakai pgfplots hitam-putih.
+@@ -80,17 +82,9 @@ - **Bab I mengikuti Panduan Format & Penulisan Skripsi S1 Informatika UPNVJT (3 Des 2026):** urutan 1.1 Latar Belakang → 1.2 Rumusan Masalah → 1.3 Tujuan → 1.4 Manfaat → 1.5 Batasan; latar belakang ≤ 3 halaman dan Rumusan Masalah mulai paling lambat di awal halaman ke-4 Bab I; alur latar belakang 5 tahap (konteks → masalah dan urgensi → tiga penelitian terdahulu dalam 1–2 paragraf → hipotesis → penutup); rumusan masalah 3 butir kronologis (data → penerapan metode → evaluasi), tanpa "Seberapa besar selisih …" dan tanpa kode RQ; tujuan sejajar; batasan per butir dan bukan tameng.
+ - **Rumusan masalah** (Bab I v5.4, 5 Des 2026; keputusan Ferdi, butir pertama sengaja tidak tentang data, menyimpang dari panduan yang meminta butir pertama tentang data, perlu dikonfirmasi ke pembimbing):
+   1. Bagaimana menerapkan model XGBoost dengan optimasi TPE untuk memprediksi harga BTC/IDR jangka pendek?
+   2. Pada *time frame* dan horizon prediksi berapa model XGBoost dengan optimasi TPE memberi prediksi paling baik?
+-  3. Bagaimana kinerja model XGBoost dengan optimasi TPE dibandingkan dengan *naive forecast* dan model pembanding lain berdasarkan nilai MAE, RMSE, dan MAPE?
++  3. Seberapa akurat prediksi harga BTC/IDR yang dihasilkan model XGBoost dengan optimasi TPE berdasarkan nilai MAE, RMSE, dan MAPE?
+ - Penelitian pendahuluan tidak disebut di Bab I (keputusan Ferdi 5 Des 2026); dibahas di Bab III.
+   Bab I tidak menyebut hasil penelitian pendahuluan (menunggu dosen, butir 10a). Bab III v4.0 (7 Des 2026): 3.1 studi kasus, 3.8 penelitian pendahuluan (tiga tahap, empat model; hasil tidak ditulis, butir 10a), 3.9 pembuatan model XGBoost, 3.10 skenario (9 kombinasi XGBoost + TPE, lalu 12 *run* pembanding pada kombinasi terpilih), evaluasi tanpa akurasi arah.
+ - **Data:** API publik Indodax; *collector* Python dijalankan cron tiap 1 menit di VPS (UTC) dan disimpan di SQLite. *Candle* 1 menit dari `tradingview/history_v2` (`tf=1`). **Indodax tidak menyediakan candle 5 menit**, jadi *candle* 5 menit dibentuk dari agregasi *candle* 1 menit. Snapshot ticker ikut disimpan, tetapi tidak dipakai dalam eksperimen.
+-- **Desain lama (naskah `ddafadf`; sebagian sudah diganti, lihat ARAH BARU):**
+-  - horizon prediksi 1, 5, 15, 30, 60 menit (1 menit hanya untuk *candle* 1 menit); *time frame* *candle* 1 dan 5 menit;
+-  - harga *typical* (high+low+close)/3; target *log return*, dikonversi ke rupiah;
+-  - fitur dari harga dan volume *candle* saja;
+-  - model XGBoost, LightGBM, CatBoost, AdaBoost (AdaBoost.R2) + Naive;
+-  - optimasi: default, Grid (27), Random, TPE, CMA-ES, GA (NSGA-II) (30 *trial*); **sekarang** + GP dan PSO, tanpa QMC dan tanpa teknik tambahan;
+-  - data latih ±80% + data uji 20% (*purging* berbasis waktu); validasi *walk-forward* 5 fold dengan *purging* berbasis waktu; Tahap 3 = panjang data latih 100/75/50% (**sekarang** pembagian data 80/70/60%, data uji tetap);
+-  - metrik MAE, RMSE, MAPE, akurasi arah; uji Diebold-Mariano dengan koreksi HLN; koreksi Holm untuk uji berganda (**sekarang** DM/HLN/Holm dihapus);
+-  - Tahap 1 dan 2 memilih dari median MAE validasi vs Naive 4 model (rata-rata dua nilai tengah); RM2 diuji dengan DM metode optimasi terpilih vs default (keluarga Holm sendiri).
+-- **Menunggu keputusan dosen:** ada/tidaknya aplikasi web, aturan menentukan "model terbaik" (dikunci sebelum eksperimen final), multi-*seed*, 7 hal dari panduan format, dan 5 pertanyaan arah baru 1 Des 2026 (`hasil_riset_v*` blok ARAH BARU butir 10). Periode data sudah pasti: 10 Okt 2026 – 10 Feb 2027.
++- **Desain sekarang (25 Des 2026):** XGBoost + TPE (Optuna, 30 *trial*, 10 awal acak, *seed* 42, 8 *hyperparameter*); harga penutupan; target *return* logaritmik yang dikembalikan ke rupiah; 42 fitur dari OHLCV dan waktu; data latih 80% dan data uji 20% dengan *purging*; *walk-forward* 5 *fold*; sembilan kombinasi *time frame* dan horizon; acuan penilaian *naive forecast* dan XGBoost *default*; metrik MAE, RMSE, MAPE; tanpa uji signifikansi dan tanpa akurasi arah.
++- **Menunggu keputusan dosen:** ada/tidaknya aplikasi web, aturan menentukan "model terbaik" (dikunci sebelum eksperimen final), multi-*seed*, 7 hal dari panduan format, dan 5 pertanyaan arah baru 1 Des 2026 (`hasil_riset_v*` blok ARAH BARU butir 10). Data 100.000 *candle* dan judul sudah disetujui dosen.

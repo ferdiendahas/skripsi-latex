@@ -1,6 +1,7 @@
 % G3-2 Pengumpulan data.
 % Sumber: diolah penulis; seluruh rincian dari
 % context/konteks_collector_data_v3.2.md (Bagian 1, 3, 4, 6).
+% v3 (25 Des 2026): ticker dihapus karena tidak dipakai penelitian.
 % v2 (9 Des 2026): path endpoint, nama kolom, dan kalimat dipindah ke narasi.
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
     every node/.append style={execute at begin node=\setstretch{1}},
@@ -10,42 +11,27 @@
       inner sep=2.5pt,minimum height=16mm},
     tabel/.style={draw,rectangle,text width=40mm,align=center,
       inner sep=2.5pt,minimum height=15mm},
-    takpakai/.style={tabel,dashed},
     berkas/.style={draw,trapezium,trapezium left angle=72,
       trapezium right angle=108,trapezium stretches body,
       text width=28mm,align=center,inner sep=2.5pt,minimum height=13mm},
     panah/.style={-{Stealth[length=2.2mm]}}]
 
-  % ===== kolom 1: API Indodax, dua endpoint =====
-  \node[anchor=south,font=\small,align=center] at (24,-10)
-    {\textbf{API publik Indodax}};
-  \node[sumber] (ep1) at (24,4) {harga sesaat\\(\textit{ticker})};
-  \node[sumber] (ep2) at (24,32)
-    {\textit{candle} 1 menit};
-
-  % ===== kolom 2: collector =====
-  \node[proses] (col) at (66,18)
+  % ===== baris atas: API -> collector -> basis data =====
+  \node[anchor=south,font=\small] at (20,-9) {\textbf{API publik Indodax}};
+  \node[sumber,text width=32mm] (ep) at (20,0) {\textit{candle} 1 menit};
+  \node[proses,text width=30mm] (col) at (66,0)
     {\textit{collector}\\(pengumpul data)\\tiap 1 menit};
-  \draw[panah] (ep1.east) -- (48,4)  -- (48,18) -- (col.west);
-  \draw[panah] (ep2.east) -- (48,32) -- (48,18) -- (col.west);
-
-  % ===== kolom 3: dua tabel SQLite =====
-  \node[anchor=south,font=\small,align=center] at (108,-10)
-    {\textbf{Basis data SQLite}};
-  \node[takpakai] (tb1) at (108,2) {tabel \textit{ticker}};
-  \node[anchor=north] at (108,10) {disimpan, tidak dipakai};
-  \node[tabel] (tb2) at (108,36) {tabel \textit{candle} 1 menit};
-  \draw[panah,dashed] (col.east) -- (82,18) -- (82,2)  -- (tb1.west);
-  \draw[panah]        (col.east) -- (82,18) -- (82,36) -- (tb2.west);
+  \node[anchor=south,font=\small] at (112,-9) {\textbf{Basis data SQLite}};
+  \node[tabel,text width=32mm] (tb) at (112,0) {tabel \textit{candle}\\1 menit};
+  \draw[panah] (ep.east) -- (col.west);
+  \draw[panah] (col.east) -- (tb.west);
 
   % ===== baris bawah: dua dataset eksperimen =====
-  \node[berkas] (ds1) at (20,74) {\textbf{dataset}\\\textit{candle} 1 menit};
-  \node[proses,text width=38mm] (agg) at (66,74) {gabungkan setiap\\lima \textit{candle}};
-  \node[berkas] (ds2) at (112,74) {\textbf{dataset}\\\textit{candle} 5 menit};
-
-  % dari ohlc_1m turun ke baris dataset (garis di y=54, di atas kotak agregasi)
-  \draw (108,44) -- (108,56) -- (20,56);
-  \draw[panah] (20,56) -- (ds1.north);
+  \node[berkas] (ds1) at (20,34) {\textbf{dataset}\\\textit{candle} 1 menit};
+  \node[proses,text width=38mm] (agg) at (66,34) {gabungkan setiap\\lima \textit{candle}};
+  \node[berkas] (ds2) at (112,34) {\textbf{dataset}\\\textit{candle} 5 menit};
+  \draw (tb.south) -- (112,17) -- (20,17);
+  \draw[panah] (20,17) -- (ds1.north);
   \draw[panah] (ds1.east) -- (agg.west);
   \draw[panah] (agg.east) -- (ds2.west);
 
