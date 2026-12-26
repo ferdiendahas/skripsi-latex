@@ -717,7 +717,11 @@ Berdasarkan Tabel~\ref{tab:petaRM}, rumusan masalah pertama dijawab dari
 langkah penerapan XGBoost dengan TPE pada kesembilan kombinasi. Rumusan
 masalah kedua dijawab dari pemilihan kombinasi pada data latih. Rumusan
 masalah ketiga dijawab dari nilai kesalahan prediksi XGBoost dengan TPE pada
-data uji.
+data uji, yang dinilai terhadap kedua acuan. Penilaian tersebut sekaligus
+memeriksa dua dugaan pada Subbab~\ref{sec:latar}. Dugaan bahwa optimasi TPE
+membuat XGBoost lebih akurat diperiksa terhadap XGBoost \textit{default},
+sedangkan dugaan bahwa keunggulan model kecil diperiksa terhadap \textit{naive
+forecast}.
 
 \section{Evaluasi Model}
 \label{sec:evaluasi}

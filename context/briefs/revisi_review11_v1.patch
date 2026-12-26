@@ -1,0 +1,331 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 9ab9068..49dbac3 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -20,6 +20,7 @@ Repo LaTeX praskripsi (proposal) Informatika UPN "Veteran" Jawa Timur, kelas `up
+ - **Perbaikan kalimat akhir (25 Des 2026, patch `context/briefs/revisi_kalimat_akhir_v1.patch`):** klaim di narasi kerangka pemikiran dibatasi ke penelitian yang ditinjau ("belum ditemukan penelitian yang memakai TPE untuk memprediksi nilai harga kripto per menit"), dan pengaturan *default* XGBoost ditulis "belum tentu baik" dengan rujukan ke subbab *Hyperparameter* XGBoost, bukan klaim "lebih lemah". Alasan *research gap* dibetulkan: yang perlu dibentuk sendiri adalah **\textit{candle} 5 menit**, bukan datanya. **Istilah disamakan jadi \textit{trial} dan konfigurasi** (bukan "percobaan"/"pengaturan") di Bab II 2.6, Gambar TPE, dan Gambar Alur TPE; artinya didefinisikan sekali di 2.6: satu susunan nilai *hyperparameter* = konfigurasi, satu kali percobaannya = *trial*. Empat komentar `% CEK` yang sudah selesai dibersihkan (perdagangan 24 jam tanpa sitasi, parameter API `symbol/tf/from/to` dalam detik, percobaan awal tanpa angka, pencarian *hyperparameter* dijalankan ulang pada data 100.000 *candle*). Hasil: tetap 59 halaman, 46 referensi, 0 overfull, 0 rujukan menggantung.
+ - **Pangkas bagian kurang relevan (25 Des 2026, patch `context/briefs/revisi_relevansi_v1.patch`):** *ticker*, *embargo*, *proof-of-work*, dan median/rata-rata *loss* dihapus dari naskah; pengulangan *time frame*, volume nol, dan uji signifikansi dipangkas. Tabel Penelitian Terdahulu dibetulkan (Akyildirim dkk. memakai *random walk* untuk arah). Batasan 30 *trial* ditambahkan pada keterbatasan 3.9.
+ - **Sisa review dosen (25 Des 2026, patch `context/briefs/revisi_sisa_review_v1.patch`):** alasan 80:20 dan Tabel Jumlah Baris Data Latih dan Data Uji ditambahkan di 3.6; aturan pelaporan bila *default* lebih akurat daripada TPE di 3.8; kode "RM" di Gambar Skenario Pengujian diganti kata.
++- **Konsistensi review 11 poin (26 Des 2026, patch `context/briefs/revisi_review11_v1.patch`):** contoh perhitungan manual memakai satu deret *return* permisalan yang bersambung (menit ke-0 s.d. ke-11: 0, −1, −3, −3, 1, 2, 3, 0, 1, 2, −3, −2 bp), baris ke-7 dibuang oleh *purging*, dan hasilnya sudah dicocokkan dengan pustaka `xgboost`; Jaquart dkk. dan Chen dkk. masuk Penelitian Terdahulu (jadi 10 penelitian); Tabel Ringkasan Penelitian Terdahulu dan Gambar Kerangka Pemikiran memakai `[t]` sebagai pengecualian aturan `[H]`, supaya tidak ada ruang kosong besar; *tuning* XGBoost pada Puoti dkk. ditulis "tidak disebut" di kedua tabel; dugaan di latar belakang dihubungkan ke rumusan masalah ketiga di 3.8.
+ - **Hasil eksperimen tidak boleh muncul di Bab I–III**, termasuk angka MAE, persentase vs Naive, model/metode/horizon terbaik. Yang boleh: desain, deskripsi data, alasan pemilihan metode, literatur, dan angka dari paper orang lain yang tercatat di kartu. Apakah hasil penelitian pendahuluan boleh disebut di proposal masih menunggu dosen; sampai itu, aturan ini tetap berlaku.
+ 
+ ## Sumber konteks (`context/`) — selalu pakai nomor versi tertinggi
+diff --git a/chapters/bab2-tinjauan-pustaka.tex b/chapters/bab2-tinjauan-pustaka.tex
+index 9f8d794..4e20fb3 100644
+--- a/chapters/bab2-tinjauan-pustaka.tex
++++ b/chapters/bab2-tinjauan-pustaka.tex
+@@ -46,7 +46,7 @@
+ Penelitian tentang prediksi harga kripto dengan \textit{machine learning}
+ sudah cukup banyak. Penelitian tersebut berbeda dalam jenis data, target yang
+ diprediksi, cara mengatur \textit{hyperparameter}, dan pembanding yang dipakai.
+-Subbab ini membahas delapan penelitian yang paling dekat dengan penelitian ini,
++Subbab ini membahas sepuluh penelitian yang paling dekat dengan penelitian ini,
+ dimulai dari penelitian yang menjadi acuan utama.
+ 
+ % [kartu A1] Rodrigues & Machado (2025) -- acuan utama, paling panjang.
+@@ -126,14 +126,30 @@ arah sekitar 55\% pada data uji. Pembanding \textit{random walk} pada penelitian
+ tersebut hanya dipakai untuk arah, dengan akurasi sekitar 50\%.
+ 
+ % [kartu B8]
++Penelitian Jaquart dkk.\ \cite{jaquart2021} memprediksi arah pergerakan
++Bitcoin dengan data per menit dari Maret sampai Desember 2019. Horizonnya 1, 5,
++15, dan 60 menit, sehingga mirip dengan horizon penelitian ini. Targetnya
++berupa dua kelas, yaitu \textit{return} di atas atau di bawah nilai tengah
++\textit{return} data latih, bukan nilai harga. Akurasi XGBoost pada data uji
++sekitar 51\% sampai 56\%. Hasil tersebut dinilai terhadap tebakan acak dengan
++akurasi 50\%, bukan terhadap model naive pada harga.
++
++Penelitian Chen dkk.\ \cite{chen2020} memprediksi arah harga Bitcoin, salah
++satunya dengan data 5 menit dari Juli 2017 sampai Januari 2018. XGBoost dengan
++pengaturan \textit{default} mencapai akurasi 65,4\% pada data tersebut, sedikit
++di bawah LSTM dengan akurasi 67,2\%. Penelitian tersebut tidak memakai
++pembanding naive.
++
+ Penelitian Oprea dan B\^{a}ra \cite{oprea2026} memprediksi harga Bitcoin harian dengan model
+ yang menyesuaikan diri terhadap kondisi pasar, lalu menggabungkan hasilnya
+ dengan XGBoost. Model tersebut lebih akurat daripada model yang tidak membedakan
+ kondisi pasar, tetapi pembandingnya tidak mencakup metode naive.
+ 
+-Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
++Kesepuluh penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
+ 
+-\begin{table}[H]
++% Pengecualian aturan [H] (26 Des 2026): tabel ini [t] supaya halaman sebelumnya
++% tidak menyisakan ruang kosong besar.
++\begin{table}[t]
+   \caption{Ringkasan Penelitian Terdahulu}
+   \label{tab:terdahulu}
+   \centering
+@@ -180,7 +196,15 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
+     5--60 menit, \textit{futures} & Arah & XGBoost dan lainnya &
+     Tidak disebut untuk XGBoost & Hanya untuk arah (\textit{random walk}) \\
+     \hline
+-    8 & Oprea dan B\^{a}ra (2026) \cite{oprea2026} &
++    8 & Jaquart dkk. (2021) \cite{jaquart2021} &
++    Per menit, 9 bulan, Bitcoin & Arah & XGBoost, LSTM, GRU, dan lainnya &
++    Data validasi (kedalaman pohon) & Tidak (tebakan acak) \\
++    \hline
++    9 & Chen dkk. (2020) \cite{chen2020} &
++    5 menit dan harian, Bitcoin & Arah & XGBoost, LSTM, dan lainnya &
++    \textit{Default} & Tidak \\
++    \hline
++    10 & Oprea dan B\^{a}ra (2026) \cite{oprea2026} &
+     Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak disebut &
+     Tidak \\
+     \hline
+@@ -1007,7 +1031,7 @@ pada Tabel~\ref{tab:gap}.
+     \hline
+     4 & Puoti dkk.\ \cite{puoti2024} &
+     Pembanding naive untuk harga kripto &
+-    Data per menit, optimasi \textit{hyperparameter} \\
++    Data per menit; \textit{tuning} XGBoost tidak disebut \\
+     \hline
+     5 & Akyildirim dkk.\ \cite{akyildirim2023} &
+     Data Bitcoin per menit dengan XGBoost &
+@@ -1040,7 +1064,9 @@ tidak menyediakannya, seperti dibahas pada Subbab~\ref{subsec:sumberdata}.
+ Seluruh uraian pada bab ini dirangkum dalam kerangka pemikiran pada
+ Gambar~\ref{fig:kerangka}.
+ 
+-\begin{figure}[H]
++% Pengecualian aturan [H] (26 Des 2026), alasannya sama dengan Tabel Ringkasan
++% Penelitian Terdahulu.
++\begin{figure}[t]
+   \centering
+   \gambartikz{assets/tikz-v3/g2-kerangka-pemikiran}
+   \caption{Kerangka Pemikiran Penelitian}
+diff --git a/chapters/bab3-contoh-perhitungan.tex b/chapters/bab3-contoh-perhitungan.tex
+index 089c182..cc04427 100644
+--- a/chapters/bab3-contoh-perhitungan.tex
++++ b/chapters/bab3-contoh-perhitungan.tex
+@@ -28,9 +28,13 @@ $x_2$ merupakan \textit{return} menit ke-$(j-1)$, dan target $y$ merupakan
+ \textit{return} menit ke-$(j+1)$. Fitur hanya memakai harga sampai menit
+ ke-$j$, sedangkan target memakai harga satu menit sesudahnya.
+ 
+-Supaya perhitungan model tetap singkat, contoh ini memakai enam baris data
+-latih pada Tabel~\ref{tab:man-latih} dan tiga baris data uji pada
+-Tabel~\ref{tab:man-uji}.
++Seluruh baris dibentuk dari satu deret \textit{return} permisalan. Dari menit
++ke-0 sampai menit ke-11, nilainya berturut-turut $0$, $-1$, $-3$, $-3$, $1$,
++$2$, $3$, $0$, $1$, $2$, $-3$, dan $-2$ bp. Baris ke-1 sampai ke-6 menjadi data
++latih pada Tabel~\ref{tab:man-latih}, sedangkan baris ke-8 sampai ke-10 menjadi
++data uji pada Tabel~\ref{tab:man-uji}. Baris ke-7 dibuang sesuai
++Persamaan~\eqref{eq:split}, karena targetnya berada pada menit ke-8, yaitu awal
++data uji.
+ 
+ \begin{table}[H]
+   \caption{Data Latih Permisalan}
+@@ -43,21 +47,21 @@ Tabel~\ref{tab:man-uji}.
+     \hline
+     \textbf{$j$} & \textbf{$x_1$ (bp)} & \textbf{$x_2$ (bp)} & \textbf{$y$ (bp)} & \textbf{$g_j$} \\
+     \hline
+-    1 & $-1$ & $-2$ & $-3$ & $3$ \\
+-    2 & $-2$ & $-1$ & $-3$ & $3$ \\
+-    3 & $-1$ & $1$ & $0$ & $0$ \\
+-    4 & $1$ & $-1$ & $2$ & $-2$ \\
+-    5 & $2$ & $2$ & $2$ & $-2$ \\
+-    6 & $3$ & $2$ & $2$ & $-2$ \\
++    1 & $-1$ & $0$ & $-3$ & $3$ \\
++    2 & $-3$ & $-1$ & $-3$ & $3$ \\
++    3 & $-3$ & $-3$ & $1$ & $-1$ \\
++    4 & $1$ & $-3$ & $2$ & $-2$ \\
++    5 & $2$ & $1$ & $3$ & $-3$ \\
++    6 & $3$ & $2$ & $0$ & $0$ \\
+     \textbf{Jumlah} &  &  & $0$ & $0$ \\
+     \hline
+   \end{tabular}
+   \endgroup
+ \end{table}
+ 
+-Berdasarkan Tabel~\ref{tab:man-latih}, tiga baris pertama memiliki
+-\textit{return} target negatif, sedangkan tiga baris terakhir memiliki
+-\textit{return} target positif. Kolom $g_j$ dijelaskan pada subbab berikutnya.
++Berdasarkan Tabel~\ref{tab:man-latih}, target pada satu baris sama dengan nilai
++$x_1$ pada baris berikutnya, karena baris-barisnya berurutan menurut waktu.
++Kolom $g_j$ dijelaskan pada subbab berikutnya.
+ 
+ \subsection{Satu Iterasi XGBoost}
+ Contoh ini memakai pohon dengan kedalaman 1, $\lambda = 1$, dan $\gamma = 0$. Nilai awal $F_0$ diambil dari
+@@ -79,13 +83,14 @@ dengan Persamaan~\eqref{eq:xgbgain} dan dimuat pada Tabel~\ref{tab:man-gain}.
+     \hline
+     \textbf{Kondisi} & \textbf{Baris kiri} & \textbf{$G_L$} & \textbf{$Q_L$} & \textbf{$G_R$} & \textbf{$Q_R$} & \textbf{\textit{Gain}} \\
+     \hline
+-    $x_1 < -1{,}5$ & 2 & $3$ & $1$ & $-3$ & $5$ & $3{,}00$ \\
+-    $x_1 < 0$ & 1, 2, 3 & $6$ & $3$ & $-6$ & $3$ & \textbf{9,00} \\
+-    $x_1 < 1{,}5$ & 1, 2, 3, 4 & $4$ & $4$ & $-4$ & $2$ & $4{,}27$ \\
+-    $x_1 < 2{,}5$ & 1, 2, 3, 4, 5 & $2$ & $5$ & $-2$ & $1$ & $1{,}33$ \\
+-    $x_2 < -1{,}5$ & 1 & $3$ & $1$ & $-3$ & $5$ & $3{,}00$ \\
+-    $x_2 < 0$ & 1, 2, 4 & $4$ & $3$ & $-4$ & $3$ & $4{,}00$ \\
+-    $x_2 < 1{,}5$ & 1, 2, 3, 4 & $4$ & $4$ & $-4$ & $2$ & $4{,}27$ \\
++    $x_1 < -2$ & 2, 3 & $2$ & $2$ & $-2$ & $4$ & $1{,}07$ \\
++    $x_1 < 0$ & 1, 2, 3 & $5$ & $3$ & $-5$ & $3$ & \textbf{6,25} \\
++    $x_1 < 1{,}5$ & 1, 2, 3, 4 & $3$ & $4$ & $-3$ & $2$ & $2{,}40$ \\
++    $x_1 < 2{,}5$ & 1, 2, 3, 4, 5 & $0$ & $5$ & $0$ & $1$ & $0{,}00$ \\
++    $x_2 < -2$ & 3, 4 & $-3$ & $2$ & $3$ & $4$ & $2{,}40$ \\
++    $x_2 < -0{,}5$ & 2, 3, 4 & $0$ & $3$ & $0$ & $3$ & $0{,}00$ \\
++    $x_2 < 0{,}5$ & 1, 2, 3, 4 & $3$ & $4$ & $-3$ & $2$ & $2{,}40$ \\
++    $x_2 < 1{,}5$ & 1, 2, 3, 4, 5 & $0$ & $5$ & $0$ & $1$ & $0{,}00$ \\
+     \hline
+   \end{tabular}
+   \endgroup
+@@ -95,26 +100,27 @@ Berdasarkan Tabel~\ref{tab:man-gain}, \textit{Gain} terbesar diperoleh pada
+ kondisi $x_1 < 0$, yaitu
+ \begin{equation*}
+   \textit{Gain} = \frac{1}{2}\left[
+-    \frac{6^2}{3 + 1} + \frac{(-6)^2}{3 + 1} - \frac{0^2}{6 + 1}
+-  \right] - 0 = \frac{1}{2}(9 + 9 - 0) = 9 .
++    \frac{5^2}{3 + 1} + \frac{(-5)^2}{3 + 1} - \frac{0^2}{6 + 1}
++  \right] - 0 = \frac{1}{2}(6{,}25 + 6{,}25 - 0) = 6{,}25 .
+ \end{equation*}
+ Bobot kedua daun menurut Persamaan~\eqref{eq:xgbbobot} merupakan
+ \begin{equation*}
+-  w^{*}_{\text{kiri}} = -\frac{6}{3 + 1} = -1{,}5, \qquad
+-  w^{*}_{\text{kanan}} = -\frac{-6}{3 + 1} = 1{,}5 .
++  w^{*}_{\text{kiri}} = -\frac{5}{3 + 1} = -1{,}25, \qquad
++  w^{*}_{\text{kanan}} = -\frac{-5}{3 + 1} = 1{,}25 .
+ \end{equation*}
+ Prediksi setelah satu pohon dihitung dengan Persamaan~\eqref{eq:boosting},
+ \begin{equation*}
+   F_1 = 0 + 0{,}5 \times w^{*} =
+   \begin{cases}
+-    -0{,}75~\text{bp}, & x_1 < 0,\\
+-    0{,}75~\text{bp}, & \text{lainnya}.
++    -0{,}625~\text{bp}, & x_1 < 0,\\
++    0{,}625~\text{bp}, & \text{lainnya}.
+   \end{cases}
+ \end{equation*}
+ 
+ \subsection{Prediksi dan Konversi ke Rupiah}
+ Data uji permisalan dimuat pada Tabel~\ref{tab:man-uji}. Nilai $x_1$, $x_2$,
+-dan $y$ ditulis dalam bp.
++dan $y$ ditulis dalam bp. U1, U2, dan U3 merupakan baris ke-8, ke-9, dan
++ke-10. Harga dibulatkan ke kelipatan Rp100.000.
+ 
+ \begin{table}[H]
+   \caption{Data Uji Permisalan}
+@@ -127,17 +133,17 @@ dan $y$ ditulis dalam bp.
+     \hline
+     \textbf{Baris} & \textbf{$x_1$} & \textbf{$x_2$} & \textbf{$y$} & \textbf{$P_t$ (Rp)} & \textbf{$P_{t+1}$ (Rp)} \\
+     \hline
+-    U1 & $-2$ & $-1$ & $-2$ & $1.000.000.000$ & $999.800.000$ \\
+-    U2 & $1$ & $2$ & $1$ & $999.800.000$ & $999.900.000$ \\
+-    U3 & $-1$ & $1$ & $1$ & $999.900.000$ & $1.000.000.000$ \\
++    U1 & $1$ & $0$ & $2$ & $1.000.000.000$ & $1.000.200.000$ \\
++    U2 & $2$ & $1$ & $-3$ & $1.000.200.000$ & $999.900.000$ \\
++    U3 & $-3$ & $2$ & $-2$ & $999.900.000$ & $999.700.000$ \\
+     \hline
+   \end{tabular}
+   \endgroup
+ \end{table}
+ 
+-Berdasarkan Tabel~\ref{tab:man-uji}, harga turun Rp200.000 pada U1, lalu naik
+-Rp100.000 pada U2 dan U3. Baris U1 dan U3 masuk ke daun $x_1 < 0$, sedangkan
+-baris U2 masuk ke daun lainnya. Prediksi \textit{return} dimuat pada
++Berdasarkan Tabel~\ref{tab:man-uji}, harga naik Rp200.000 pada U1, lalu turun
++Rp300.000 pada U2 dan Rp200.000 pada U3. Baris U3 masuk ke daun $x_1 < 0$,
++sedangkan baris U1 dan U2 masuk ke daun lainnya. Prediksi \textit{return} dimuat pada
+ Tabel~\ref{tab:man-pred}. \textit{Naive forecast} selalu memprediksi
+ \textit{return} 0, karena harga dianggap tidak berubah.
+ 
+@@ -152,9 +158,9 @@ Tabel~\ref{tab:man-pred}. \textit{Naive forecast} selalu memprediksi
+     \hline
+     \textbf{Baris} & \textbf{\textit{Naive forecast}} & \textbf{XGBoost} \\
+     \hline
+-    U1 & $0$ & $-0{,}75$ \\
+-    U2 & $0$ & $0{,}75$ \\
+-    U3 & $0$ & $-0{,}75$ \\
++    U1 & $0$ & $0{,}625$ \\
++    U2 & $0$ & $0{,}625$ \\
++    U3 & $0$ & $-0{,}625$ \\
+     \hline
+   \end{tabular}
+   \endgroup
+@@ -165,8 +171,8 @@ tempat baris tersebut berada. Prediksi \textit{return} dikembalikan ke rupiah de
+ Persamaan~\eqref{eq:konversi}. Sebagai contoh, prediksi XGBoost pada baris U1
+ merupakan
+ \begin{equation*}
+-  \hat{P} = 1.000.000.000 \times \exp\!\left(-0{,}75 \times 10^{-4}\right)
+-  \approx 999.925.000 .
++  \hat{P} = 1.000.000.000 \times \exp\!\left(0{,}625 \times 10^{-4}\right)
++  \approx 1.000.062.500 .
+ \end{equation*}
+ Karena \textit{return} sangat kecil, $\exp(r) \approx 1 + r$. Supaya
+ sederhana, galat pada contoh ini dihitung dengan pembulatan 1~bp
+@@ -184,9 +190,9 @@ Hasilnya dimuat pada Tabel~\ref{tab:man-galat}.
+     \hline
+     \textbf{Baris} & \textbf{\textit{Naive forecast}} & \textbf{XGBoost} \\
+     \hline
+-    U1 & $-200.000$ & $-125.000$ \\
+-    U2 & $100.000$ & $25.000$ \\
+-    U3 & $100.000$ & $175.000$ \\
++    U1 & $200.000$ & $137.500$ \\
++    U2 & $-300.000$ & $-362.500$ \\
++    U3 & $-200.000$ & $-137.500$ \\
+     \hline
+   \end{tabular}
+   \endgroup
+@@ -201,27 +207,27 @@ dipakai pada perhitungan metrik berikutnya.
+ MAE \textit{naive forecast} dan MAE XGBoost menurut Persamaan~\eqref{eq:mae} merupakan
+ \begin{equation*}
+   \begin{aligned}
+-  \text{MAE}_{\text{naive}} &= \frac{200.000 + 100.000 + 100.000}{3}
+-    = 133.333{,}33, \\
+-  \text{MAE}_{\text{XGBoost}} &= \frac{125.000 + 25.000 + 175.000}{3}
+-    = 108.333{,}33 .
++  \text{MAE}_{\text{naive}} &= \frac{200.000 + 300.000 + 200.000}{3}
++    = 233.333{,}33, \\
++  \text{MAE}_{\text{XGBoost}} &= \frac{137.500 + 362.500 + 137.500}{3}
++    = 212.500 .
+   \end{aligned}
+ \end{equation*}
+ MAE XGBoost relatif terhadap \textit{naive forecast} menurut Persamaan~\eqref{eq:maenaive} merupakan
+ \begin{equation*}
+-  \left(\frac{108.333{,}33}{133.333{,}33} - 1\right) \times 100\% = -18{,}75\% .
++  \left(\frac{212.500}{233.333{,}33} - 1\right) \times 100\% = -8{,}93\% .
+ \end{equation*}
+ RMSE XGBoost menurut Persamaan~\eqref{eq:rmse} merupakan
+ \begin{equation*}
+-  \sqrt{\frac{125.000^2 + 25.000^2 + 175.000^2}{3}}
+-  = \sqrt{15.625.000.000} = 125.000 .
++  \sqrt{\frac{137.500^2 + 362.500^2 + 137.500^2}{3}}
++  = \sqrt{56.406.250.000} = 237.500 .
+ \end{equation*}
+ MAPE XGBoost menurut Persamaan~\eqref{eq:mape} dihitung terhadap harga
+ sebenarnya $P_{t+1}$, yaitu
+ \begin{equation*}
+-  \frac{100\%}{3}\left(\frac{125.000}{999.800.000} +
+-  \frac{25.000}{999.900.000} + \frac{175.000}{1.000.000.000}\right)
+-  = 0{,}0108\% .
++  \frac{100\%}{3}\left(\frac{137.500}{1.000.200.000} +
++  \frac{362.500}{999.900.000} + \frac{137.500}{999.700.000}\right)
++  = 0{,}0213\% .
+ \end{equation*}
+ Tabel~\ref{tab:man-metrik} merangkum seluruh metrik.
+ 
+@@ -236,8 +242,8 @@ Tabel~\ref{tab:man-metrik} merangkum seluruh metrik.
+     \hline
+     \textbf{Model} & \textbf{MAE (Rp)} & \textbf{RMSE (Rp)} & \textbf{MAPE (\%)} & \textbf{\shortstack{MAE relatif terhadap\\\textit{naive forecast} (\%)}} \\
+     \hline
+-    \textit{Naive forecast} & $133.333{,}33$ & $141.421{,}36$ & $0{,}0133$ & -- \\
+-    XGBoost & $108.333{,}33$ & $125.000{,}00$ & $0{,}0108$ & $-18{,}75$ \\
++    \textit{Naive forecast} & $233.333{,}33$ & $238.047{,}61$ & $0{,}0233$ & -- \\
++    XGBoost & $212.500{,}00$ & $237.500{,}00$ & $0{,}0213$ & $-8{,}93$ \\
+     \hline
+   \end{tabular}
+   \endgroup
+diff --git a/chapters/bab3-metodologi.tex b/chapters/bab3-metodologi.tex
+index 91e27b4..06c1c50 100644
+--- a/chapters/bab3-metodologi.tex
++++ b/chapters/bab3-metodologi.tex
+@@ -717,7 +717,11 @@ Berdasarkan Tabel~\ref{tab:petaRM}, rumusan masalah pertama dijawab dari
+ langkah penerapan XGBoost dengan TPE pada kesembilan kombinasi. Rumusan
+ masalah kedua dijawab dari pemilihan kombinasi pada data latih. Rumusan
+ masalah ketiga dijawab dari nilai kesalahan prediksi XGBoost dengan TPE pada
+-data uji.
++data uji, yang dinilai terhadap kedua acuan. Penilaian tersebut sekaligus
++memeriksa dua dugaan pada Subbab~\ref{sec:latar}. Dugaan bahwa optimasi TPE
++membuat XGBoost lebih akurat diperiksa terhadap XGBoost \textit{default},
++sedangkan dugaan bahwa keunggulan model kecil diperiksa terhadap \textit{naive
++forecast}.
+ 
+ \section{Evaluasi Model}
+ \label{sec:evaluasi}

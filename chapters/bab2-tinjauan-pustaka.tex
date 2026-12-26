@@ -46,7 +46,7 @@
 Penelitian tentang prediksi harga kripto dengan \textit{machine learning}
 sudah cukup banyak. Penelitian tersebut berbeda dalam jenis data, target yang
 diprediksi, cara mengatur \textit{hyperparameter}, dan pembanding yang dipakai.
-Subbab ini membahas delapan penelitian yang paling dekat dengan penelitian ini,
+Subbab ini membahas sepuluh penelitian yang paling dekat dengan penelitian ini,
 dimulai dari penelitian yang menjadi acuan utama.
 
 % [kartu A1] Rodrigues & Machado (2025) -- acuan utama, paling panjang.
@@ -126,14 +126,30 @@ arah sekitar 55\% pada data uji. Pembanding \textit{random walk} pada penelitian
 tersebut hanya dipakai untuk arah, dengan akurasi sekitar 50\%.
 
 % [kartu B8]
+Penelitian Jaquart dkk.\ \cite{jaquart2021} memprediksi arah pergerakan
+Bitcoin dengan data per menit dari Maret sampai Desember 2019. Horizonnya 1, 5,
+15, dan 60 menit, sehingga mirip dengan horizon penelitian ini. Targetnya
+berupa dua kelas, yaitu \textit{return} di atas atau di bawah nilai tengah
+\textit{return} data latih, bukan nilai harga. Akurasi XGBoost pada data uji
+sekitar 51\% sampai 56\%. Hasil tersebut dinilai terhadap tebakan acak dengan
+akurasi 50\%, bukan terhadap model naive pada harga.
+
+Penelitian Chen dkk.\ \cite{chen2020} memprediksi arah harga Bitcoin, salah
+satunya dengan data 5 menit dari Juli 2017 sampai Januari 2018. XGBoost dengan
+pengaturan \textit{default} mencapai akurasi 65,4\% pada data tersebut, sedikit
+di bawah LSTM dengan akurasi 67,2\%. Penelitian tersebut tidak memakai
+pembanding naive.
+
 Penelitian Oprea dan B\^{a}ra \cite{oprea2026} memprediksi harga Bitcoin harian dengan model
 yang menyesuaikan diri terhadap kondisi pasar, lalu menggabungkan hasilnya
 dengan XGBoost. Model tersebut lebih akurat daripada model yang tidak membedakan
 kondisi pasar, tetapi pembandingnya tidak mencakup metode naive.
 
-Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
+Kesepuluh penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
 
-\begin{table}[H]
+% Pengecualian aturan [H] (26 Des 2026): tabel ini [t] supaya halaman sebelumnya
+% tidak menyisakan ruang kosong besar.
+\begin{table}[t]
   \caption{Ringkasan Penelitian Terdahulu}
   \label{tab:terdahulu}
   \centering
@@ -180,7 +196,15 @@ Kedelapan penelitian tersebut dirangkum pada Tabel~\ref{tab:terdahulu}.
     5--60 menit, \textit{futures} & Arah & XGBoost dan lainnya &
     Tidak disebut untuk XGBoost & Hanya untuk arah (\textit{random walk}) \\
     \hline
-    8 & Oprea dan B\^{a}ra (2026) \cite{oprea2026} &
+    8 & Jaquart dkk. (2021) \cite{jaquart2021} &
+    Per menit, 9 bulan, Bitcoin & Arah & XGBoost, LSTM, GRU, dan lainnya &
+    Data validasi (kedalaman pohon) & Tidak (tebakan acak) \\
+    \hline
+    9 & Chen dkk. (2020) \cite{chen2020} &
+    5 menit dan harian, Bitcoin & Arah & XGBoost, LSTM, dan lainnya &
+    \textit{Default} & Tidak \\
+    \hline
+    10 & Oprea dan B\^{a}ra (2026) \cite{oprea2026} &
     Harian, Bitcoin & Harga & XGBoost (penggabung) & Tidak disebut &
     Tidak \\
     \hline
@@ -1007,7 +1031,7 @@ pada Tabel~\ref{tab:gap}.
     \hline
     4 & Puoti dkk.\ \cite{puoti2024} &
     Pembanding naive untuk harga kripto &
-    Data per menit, optimasi \textit{hyperparameter} \\
+    Data per menit; \textit{tuning} XGBoost tidak disebut \\
     \hline
     5 & Akyildirim dkk.\ \cite{akyildirim2023} &
     Data Bitcoin per menit dengan XGBoost &
@@ -1040,7 +1064,9 @@ tidak menyediakannya, seperti dibahas pada Subbab~\ref{subsec:sumberdata}.
 Seluruh uraian pada bab ini dirangkum dalam kerangka pemikiran pada
 Gambar~\ref{fig:kerangka}.
 
-\begin{figure}[H]
+% Pengecualian aturan [H] (26 Des 2026), alasannya sama dengan Tabel Ringkasan
+% Penelitian Terdahulu.
+\begin{figure}[t]
   \centering
   \gambartikz{assets/tikz-v3/g2-kerangka-pemikiran}
   \caption{Kerangka Pemikiran Penelitian}

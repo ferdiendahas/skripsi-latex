@@ -1,0 +1,24 @@
+diff --git a/chapters/bab1-pendahuluan.tex b/chapters/bab1-pendahuluan.tex
+index 2f18c57..e7ae436 100644
+--- a/chapters/bab1-pendahuluan.tex
++++ b/chapters/bab1-pendahuluan.tex
+@@ -160,7 +160,8 @@ sebagai berikut:
+         model XGBoost dengan optimasi TPE memberi prediksi paling baik?
+   \item\label{rm:3} Seberapa akurat prediksi harga BTC/IDR yang dihasilkan
+         model XGBoost dengan optimasi TPE berdasarkan nilai MAE, RMSE, dan
+-        MAPE?
++        MAPE, bila dinilai terhadap \textit{naive forecast} dan XGBoost
++        dengan pengaturan \textit{default}?
+ \end{enumerate}
+ 
+ \section{Tujuan Penelitian}
+@@ -173,7 +174,8 @@ Tujuan penelitian ini adalah sebagai berikut:
+         paling baik.
+   \item\label{tujuan:3} Mengukur akurasi prediksi harga BTC/IDR yang
+         dihasilkan model XGBoost dengan optimasi TPE berdasarkan nilai MAE,
+-        RMSE, dan MAPE.
++        RMSE, dan MAPE, lalu menilainya terhadap \textit{naive forecast} dan
++        XGBoost dengan pengaturan \textit{default}.
+ \end{enumerate}
+ 
+ \section{Manfaat Penelitian}

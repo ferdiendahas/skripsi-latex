@@ -1,382 +1,348 @@
-# Bagian Referensi yang Dipakai di Skripsi
+# Indeks Referensi Skripsi
+
+Skripsi: Prediksi Harga Bitcoin Jangka Pendek dengan Model XGBoost dan Optimasi Tree-structured Parzen Estimator
+
+Nomor mengikuti Daftar Pustaka naskah v4.1.6.
+
+**Cara membaca PDF:**
+
+- Halaman pertama setiap PDF berisi Lembar Keterangan, yaitu daftar semua bagian yang dipakai.
+- Setiap bagian yang dipakai diberi nomor, warna tegas, dan garis bawah. Rumus, tabel, dan gambar diberi kotak.
+- Panel di kanan halaman memuat isi sumber dan kalimat di laporan yang memakainya. Warna panel sama dengan warna tandanya.
+- "Hlm. PDF" berarti urutan halaman di berkas ini, bukan nomor halaman cetak.
+
+## Ringkasan
+
+| No | Referensi | Judul | Dipakai di subbab | Tanda |
+| --- | --- | --- | --- | --- |
+| 1 | `01-nakamoto2008-ditandai.pdf` | Bitcoin A Peer-to-Peer Electronic Cash System | 1.1, 2.2 | 1 |
+| 2 | `02-baur2021-ditandai.pdf` | Volatility of Bitcoin | 1.1 | 2 |
+| 3 | `03-mokni2024-ditandai.pdf` | Efficiency and Its Drivers in the Cryptocurrency Market | 1.1, 2.2 | 2 |
+| 4 | `04-muller1997-ditandai.pdf` | Volatilities of Different Time Resolutions | 1.1, 2.3.1 | 2 |
+| 5 | `05-silber1984-ditandai.pdf` | Marketmaker Behavior in an Auction Market | 1.1, 2.3.1, 3.1 | 4 |
+| 6 | `06-hyndman2021fpp3-ditandai.pdf` | Forecasting Principles and Practice | 1.1, 2.3.1, 2.3.3, 2.3.4 | 7 |
+| 7 | `07-yi2023-ditandai.pdf` | Market Efficiency of Cryptocurrency | 1.1, 2.2 | 3 |
+| 8 | `08-jaquart2021-ditandai.pdf` | Short-term Bitcoin Market Prediction | 1.1 | 2 |
+| 9 | `09-puoti2024-ditandai.pdf` | Quantifying Cryptocurrency Unpredictability | 1.1, 2.1, 2.3.3 | 5 |
+| 10 | `10-hyndman2006-ditandai.pdf` | Another Look at Measures of Forecast Accuracy | 1.1, 2.3.3, 2.8, 2.8.1, 2.8.3 | 5 |
+| 11 | `11-chen2016-ditandai.pdf` | XGBoost | 1.1, 2.5, 2.5.1, 2.5.2, 2.5.3 | 7 |
+| 12 | `12-chen2020-ditandai.pdf` | Bitcoin Price Prediction Using Machine Learning | 1.1 | 2 |
+| 13 | `13-wei2023-ditandai.pdf` | Forecasting and Trading Bitcoin | 1.1, 2.1 | 4 |
+| 14 | `14-bentejac2021-ditandai.pdf` | Comparative Analysis of Gradient Boosting Algorithms | 1.1, 2.5.3 | 2 |
+| 15 | `15-bergstra2011-ditandai.pdf` | Algorithms for Hyper-Parameter Optimization | 1.1, 2.6 | 4 |
+| 16 | `16-motz2022-ditandai.pdf` | Benchmarking of Hyperparameter Optimization Techniques | 1.1, 2.6 | 3 |
+| 17 | `17-rodrigues2025-ditandai.pdf` | High-Frequency Cryptocurrency Price Forecasting | 1.1, 2.1 | 10 |
+| 18 | `18-araichi2026-ditandai.pdf` | Feature Selection in Bitcoin Price Forecasting | 1.1, 2.1 | 5 |
+| 19 | `19-liu2023ribaf-ditandai.pdf` | Forecasting Cryptocurrency Returns with Machine Learning | 1.1, 2.1 | 4 |
+| 20 | `20-bouteska2024-ditandai.pdf` | Cryptocurrency Price Forecasting | 2.1 | 4 |
+| 21 | `21-akyildirim2023-ditandai.pdf` | Mid-price Movement of Bitcoin Futures | 2.1 | 5 |
+| 22 | `22-oprea2026-ditandai.pdf` | Regime-Aware Forecasting for Bitcoin Prices | 2.1 | 3 |
+| 23 | `23-do2026-ditandai.pdf` | Maturation of Bitcoin Market Microstructure | 2.2 | 2 |
+| 24 | `24-indodaxapi-ditandai.pdf` | Public REST API | 2.2.1, 3.1, 3.9 | 7 |
+| 25 | `25-liu2023-ditandai.pdf` | Trading Patterns in the Bitcoin Market | 2.3.1 | 3 |
+| 26 | `26-hastie2009-ditandai.pdf` | The Elements of Statistical Learning | 2.3.2, 3.4.4 | 2 |
+| 27 | `27-tsay2002-ditandai.pdf` | Analysis of Financial Time Series | 2.3.2 | 2 |
+| 28 | `28-nasios2022-ditandai.pdf` | Blending Gradient Boosted Trees and Neural Networks | 2.3.4 | 3 |
+| 29 | `29-friedman2001-ditandai.pdf` | Greedy Function Approximation | 2.4 | 4 |
+| 30 | `30-grinsztajn2022-ditandai.pdf` | Why Do Tree-Based Models Still Outperform Deep Learning | 2.4 | 1 |
+| 31 | `31-xgboostpyapi-ditandai.pdf` | Python API Reference | 2.5.3 | 1 |
+| 32 | `32-xgboostparams-ditandai.pdf` | XGBoost Parameters | 2.5.3 | 8 |
+| 33 | `33-probst2019-ditandai.pdf` | Tunability | 2.5.3 | 1 |
+| 34 | `34-bergstra2012-ditandai.pdf` | Random Search for Hyper-Parameter Optimization | 2.6 | 1 |
+| 35 | `35-bergstra2013-ditandai.pdf` | Making a Science of Model Search | 2.6 | 2 |
+| 36 | `36-optunadocs-ditandai.pdf` | TPESampler | 2.6 | 2 |
+| 37 | `37-cerqueira2020-ditandai.pdf` | Evaluating Time Series Forecasting Models | 2.7 | 4 |
+| 38 | `38-tashman2000-ditandai.pdf` | Out-of-sample Tests of Forecasting Accuracy | 2.7, 3.6 | 3 |
+| 39 | `39-lopezdeprado2018-ditandai.pdf` | Advances in Financial Machine Learning | 2.7 | 2 |
+| 40 | `40-willmott2005-ditandai.pdf` | Advantages of MAE over RMSE | 2.8.1, 2.8.2 | 2 |
+| 41 | `41-hodson2022-ditandai.pdf` | RMSE or MAE When to Use Them or Not | 2.8.1 | 2 |
+| 42 | `42-gneiting2011-ditandai.pdf` | Making and Evaluating Point Forecasts | 2.8.1 | 1 |
+| 43 | `43-chai2014-ditandai.pdf` | RMSE or MAE | 2.8.2 | 4 |
+| 44 | `44-kim2016-ditandai.pdf` | A New Metric of Absolute Percentage Error | 2.8.3 | 1 |
+| 45 | `45-akiba2019-ditandai.pdf` | Optuna | 3.7.3 | 1 |
+
+## Rincian bagian yang ditandai
+
+### [1] Nakamoto (2008) - Bitcoin A Peer-to-Peer Electronic Cash System
+
+- **Tanda 1** (hlm. PDF 2). Abstrak: uang elektronik peer-to-peer membuat pembayaran daring dapat dikirim langsung antarpihak tanpa lembaga keuangan. Menjadi dasar definisi Bitcoin. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.2 (hlm. 9).
+
+### [2] Baur dan Dimpfl (2021) - Volatility of Bitcoin
+
+- **Tanda 1** (hlm. PDF 2). Abstrak: volatilitas Bitcoin sangat tinggi, hampir 10 kali volatilitas kurs mata uang utama (dolar AS terhadap euro dan yen). Dipakai di Subbab 1.1 (hlm. 1).
+- **Tanda 2** (hlm. PDF 6). Bagian data: sampel dimulai 1 April 2014. Menjadi dasar frasa “sejak tahun 2014”. Dipakai di Subbab 1.1 (hlm. 1).
+
+### [3] Mokni dkk (2024) - Efficiency and Its Drivers in the Cryptocurrency Market
+
+- **Tanda 1** (hlm. PDF 2). Abstrak: tingkat efisiensi pasar kripto berubah menurut waktu, dan penggeraknya antara lain likuiditas dan tekanan keuangan. Dipakai di Subbab 2.2 (hlm. 9).
+- **Tanda 2** (hlm. PDF 22). Penulis memakai metode yang memperhitungkan sebaran return kripto yang berekor tebal (fat-tailed). Dipakai di Subbab 1.1 (hlm. 1).
+
+### [4] Muller dkk (1997) - Volatilities of Different Time Resolutions
+
+- **Tanda 1** (hlm. PDF 3). Pasar terdiri atas pelaku dengan horizon waktu berbeda, dari dealer jangka pendek sampai investor jangka panjang. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.3.1 (hlm. 11).
+- **Tanda 2** (hlm. PDF 15). Tabel 3 merinci komponen pasar menurut rentang waktunya, dari hitungan menit sampai beberapa hari atau lebih. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.3.1 (hlm. 11).
+
+### [5] Silber (1984) - Marketmaker Behavior in an Auction Market
+
+- **Tanda 1** (hlm. PDF 3). Scalper pada dasarnya pembuat pasar (marketmaker) yang memasang harga beli dan harga jual. Menjelaskan siapa yang disebut scalper. Dipakai di Subbab 2.3.1 (hlm. 11).
+- **Tanda 2** (hlm. PDF 14). Rata-rata satu posisi dibuka selama 116 detik. Menjadi dasar angka “kurang dari 2 menit”. Dipakai di Subbab 2.3.1 (hlm. 11).
+- **Tanda 3** (hlm. PDF 14). Posisi rata-rata dibuka kurang dari 2 menit, sehingga scalper bekerja pada horizon yang sangat pendek. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.3.1 (hlm. 11), Subbab 3.1 (hlm. 29).
+- **Tanda 4** (hlm. PDF 14). Scalper memegang posisi antara 1 dan 10 menit. Menjadi dasar frasa “hanya dalam hitungan menit”. Dipakai di Subbab 1.1 (hlm. 1).
+
+### [6] Hyndman dan Athanasopoulos (2021) - Forecasting Principles and Practice
+
+- **Tanda 1** (hlm. PDF 10). Bab 1: tujuan prediksi deret waktu ialah memperkirakan kelanjutan rangkaian pengamatan ke masa depan. Menjadi dasar definisi prediksi. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.3.1 (hlm. 11).
+- **Tanda 2** (hlm. PDF 63). Bab 5: pada metode naive, semua prediksi disamakan dengan nilai pengamatan terakhir. Menjadi dasar gambar naive forecast. Dipakai di Subbab 2.3.3 (hlm. 13).
+- **Tanda 3** (hlm. PDF 64). Bab 5: naive forecast optimal bila data mengikuti random walk. Dipakai di Subbab 2.3.3 (hlm. 12).
+- **Tanda 4** (hlm. PDF 64). Bab 5: naive musiman memakai nilai terakhir dari musim yang sama. Dipakai di Subbab 2.3.3 (hlm. 12).
+- **Tanda 5** (hlm. PDF 65). Bab 5: varian drift membiarkan prediksi naik atau turun sebesar perubahan rata-rata pada data historis. Dipakai di Subbab 2.3.3 (hlm. 12).
+- **Tanda 6** (hlm. PDF 136). Bab 7: pasangan sinus dan kosinus dapat meniru pola berulang. Menjadi dasar fitur jam_sin dan jam_cos. Dipakai di Subbab 2.3.4 (hlm. 13).
+- **Tanda 7** (hlm. PDF 181). Bab 10: pengaruh suatu variabel bisa datang terlambat, sehingga nilai periode sebelumnya (lag) perlu dipakai. Dipakai di Subbab 2.3.4 (hlm. 13).
+
+### [7] Yi dkk (2023) - Market Efficiency of Cryptocurrency
 
-Nomor mengikuti Daftar Pustaka naskah v4.1.5. Pada PDF, teks yang dipakai diblok kuning. Tabel, rumus, dan gambar diberi kotak kuning. Klik bagian yang diblok untuk melihat bab dan klaim yang didukungnya. Halaman yang diblok juga ada di daftar isi (bookmark) PDF.
+- **Tanda 1** (hlm. PDF 2). Hasil penelitian: pasar Bitcoin mendekati efisien. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.2 (hlm. 9).
+- **Tanda 2** (hlm. PDF 2). Informasi tingkat pertama ialah riwayat harga dan return. Menjelaskan istilah pada definisi efisiensi bentuk lemah. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.2 (hlm. 9).
+- **Tanda 3** (hlm. PDF 2). Efisiensi bentuk lemah berarti harga tidak dapat diprediksi dengan informasi tingkat pertama. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.2 (hlm. 9).
 
-"Hlm. PDF" berarti urutan halaman di berkas, bukan nomor halaman cetak jurnal.
+### [8] Jaquart dkk (2021) - Short-term Bitcoin Market Prediction
 
-Semua 45 referensi sudah tersedia.
+- **Tanda 1** (hlm. PDF 12). Kepala tabel menunjukkan horizon prediksi yang diuji, yaitu 1, 5, 15, dan 60 menit. Dipakai di Subbab 1.1 (hlm. 1).
+- **Tanda 2** (hlm. PDF 12). Baris GBC (gradient boosting): akurasi arah 0,511; 0,529; 0,537; dan 0,557. Dibulatkan menjadi 51 sampai 56 persen. Dipakai di Subbab 1.1 (hlm. 1).
 
-## [1] Bitcoin: A Peer-to-Peer Electronic Cash System
+### [9] Puoti dkk (2024) - Quantifying Cryptocurrency Unpredictability
 
-Berkas: `01-nakamoto2008-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 2). Abstrak: model sederhana seperti naive secara konsisten mengungguli model machine learning dan deep learning. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.1 (hlm. 7), Subbab 2.3.3 (hlm. 13).
+- **Tanda 2** (hlm. PDF 3). Data berupa nilai tukar lima mata uang kripto terhadap dolar AS. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 3** (hlm. PDF 5). Daftar model memuat NaiveDrift dan NaiveSeasonal, yaitu varian naive yang disebut di laporan. Dipakai di Subbab 2.3.3 (hlm. 12).
+- **Tanda 4** (hlm. PDF 7). Tabel hasil: MAPE NaiveSeasonal untuk Bitcoin pada horizon 1 hari sebesar 1,296%. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 5** (hlm. PDF 7). Tabel hasil: MAPE XGBoost untuk Bitcoin pada horizon 1 hari sebesar 1,902%, lebih besar daripada naive. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.1 (hlm. 7).
 
-- Hlm. PDF 1 (Bab I dan II, teks): Bitcoin merupakan uang elektronik yang dikirim langsung antarpihak tanpa lembaga keuangan.
+### [10] Hyndman dan Koehler (2006) - Another Look at Measures of Forecast Accuracy
 
-## [2] The volatility of Bitcoin and its role as a medium of exchange and a store of value
+- **Tanda 1** (hlm. PDF 6). Definisi galat: selisih antara pengamatan Y dan prediksi F pada waktu t. Dipakai di Subbab 2.8 (hlm. 23).
+- **Tanda 2** (hlm. PDF 7). Ukuran berbasis persen menjadi tak hingga atau tidak terdefinisi bila nilai sebenarnya nol, dan sangat menceng bila mendekati nol. Dipakai di Subbab 2.8.3 (hlm. 25).
+- **Tanda 3** (hlm. PDF 7). Pada random walk, prediksi sama dengan pengamatan terakhir. Menjadi dasar rumus naive forecast. Dipakai di Subbab 1.1 (hlm. 1), Subbab 2.3.3 (hlm. 12).
+- **Tanda 4** (hlm. PDF 8). Relative MAE: MAE model dibagi MAE metode acuan. Laporan memakai turunannya dalam bentuk persen. Dipakai di Subbab 2.8.1 (hlm. 24).
+- **Tanda 5** (hlm. PDF 8). Naive (prediksi = pengamatan terakhir) disebut sebagai metode acuan yang paling umum. Dipakai di Subbab 1.1 (hlm. 1).
 
-Berkas: `02-baur2021-ditandai.pdf`
+### [11] Chen dan Guestrin (2016) - XGBoost
 
-- Hlm. PDF 1 (Bab I, teks): Volatilitas Bitcoin hampir 10 kali lebih tinggi daripada kurs mata uang utama.
-- Hlm. PDF 5 (Bab I, teks): Datanya dimulai sejak tahun 2014.
+- **Tanda 1** (hlm. PDF 3). Persamaan 2: fungsi objektif = jumlah loss + penalti kerumitan setiap pohon. Dipakai di Subbab 2.5 (hlm. 15), Subbab 2.5.1 (hlm. 15).
+- **Tanda 2** (hlm. PDF 3). Suku penalti menghukum model yang rumit dan memperhalus bobot daun supaya tidak overfitting. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.5 (hlm. 15), Subbab 2.5.3 (hlm. 18).
+- **Tanda 3** (hlm. PDF 4). Persamaan 5: bobot optimal satu daun. Di laporan, turunan kedua ditulis q, bukan h. Dipakai di Subbab 2.5.2 (hlm. 16, 17).
+- **Tanda 4** (hlm. PDF 4). Persamaan 7: penurunan loss setelah pemecahan. Di laporan disebut Gain. Dipakai di Subbab 2.5.2 (hlm. 17).
+- **Tanda 5** (hlm. PDF 4). Selain regularisasi, ada dua teknik tambahan untuk mencegah overfitting. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.5.1 (hlm. 16).
+- **Tanda 6** (hlm. PDF 4). Shrinkage mengecilkan bobot pohon baru dengan suatu faktor. Sama dengan learning_rate. Dipakai di Subbab 2.5.1 (hlm. 16), Subbab 2.5.3 (hlm. 18).
+- **Tanda 7** (hlm. PDF 4). Teknik kedua ialah mengambil sebagian kolom (fitur). Sama dengan colsample_bytree. Dipakai di Subbab 2.5.1 (hlm. 16), Subbab 2.5.3 (hlm. 18).
 
-## [3] On the efficiency and its drivers in the cryptocurrency market: the case of Bitcoin and Ethereum
+### [12] Chen dkk (2020) - Bitcoin Price Prediction Using Machine Learning
 
-Berkas: `03-mokni2024-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 2). Abstrak: XGBoost termasuk model yang dipakai untuk harga Bitcoin interval 5 menit. Dipakai di Subbab 1.1 (hlm. 2).
+- **Tanda 2** (hlm. PDF 12). Tabel 12: hasil setiap model pada data 5 menit, termasuk baris XGB. Dipakai di Subbab 1.1 (hlm. 2).
 
-- Hlm. PDF 1 (Bab II, teks): Tingkat efisiensi berubah dari waktu ke waktu, antara lain karena likuiditas dan tekanan keuangan.
-- Hlm. PDF 21 (Bab I, teks): Return kripto berekor tebal.
+### [13] Wei dkk (2023) - Forecasting and Trading Bitcoin
 
-## [4] Volatilities of different time resolutions - Analyzing the dynamics of market components
+- **Tanda 1** (hlm. PDF 3). Penulis menguji overfitting dan data-snooping, yaitu kemungkinan keunggulan muncul karena kebetulan. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 2** (hlm. PDF 4). XGBoost menjadi prediktor terbaik di antara model penggabung prediksi. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
+- **Tanda 3** (hlm. PDF 4). Data berupa 1.749 harga harian Bitcoin. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
+- **Tanda 4** (hlm. PDF 7). XGBoost dan LightGBM dipakai sebagai model penggabung. Dipakai di Subbab 2.1 (hlm. 7).
 
-Berkas: `04-muller1997-ditandai.pdf`
+### [14] Bentejac dkk (2021) - Comparative Analysis of Gradient Boosting Algorithms
 
-- Hlm. PDF 2 (Bab I dan II, teks): Pelaku pasar berbeda menurut horizon waktunya.
-- Hlm. PDF 14 (Bab I dan II, kotak): Tabel 3: komponen pasar, dari dealer dalam hitungan menit sampai trader yang memegang posisi beberapa hari.
+- **Tanda 1** (hlm. PDF 9). Perbandingan memakai 28 kumpulan data dari UCI. Semuanya data klasifikasi, bukan data harga. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.5.3 (hlm. 19).
+- **Tanda 2** (hlm. PDF 15). Peringkat rata-rata: XGBoost yang dioptimasi lebih baik daripada XGBoost default. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.5.3 (hlm. 19).
 
-## [5] Marketmaker Behavior in an Auction Market: An Analysis of Scalpers in Futures Markets
+### [15] Bergstra dkk (2011) - Algorithms for Hyper-Parameter Optimization
 
-Berkas: `05-silber1984-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 3). Metode ini membangun model dari riwayat pengamatan, yaitu trial yang sudah dijalankan. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.6 (hlm. 19).
+- **Tanda 2** (hlm. PDF 5). Persamaan 2: sebaran l(x) untuk loss di bawah y* dan g(x) untuk sisanya. Menjadi dasar rumus dan gambar TPE. Dipakai di Subbab 2.6 (hlm. 20).
+- **Tanda 3** (hlm. PDF 5). l(x) dibentuk dari trial dengan loss kecil, sedangkan g(x) dari trial lainnya. Dipakai di Subbab 2.6 (hlm. 19, 20).
+- **Tanda 4** (hlm. PDF 5). Kandidat terbaik mempunyai peluang tinggi pada l(x) dan rendah pada g(x), sehingga rasio g/l paling kecil. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.6 (hlm. 20).
 
-- Hlm. PDF 2 (Bab II, teks): Scalper sebagai pelaku pasar jangka sangat pendek.
-- Hlm. PDF 13 (Bab II, teks): Posisi scalper dipegang rata-rata 116 detik (kurang dari 2 menit).
-- Hlm. PDF 13 (Bab I, II, dan III, teks): Scalper memegang posisi rata-rata kurang dari 2 menit.
-- Hlm. PDF 13 (Bab I, teks): Scalper memegang posisi dalam hitungan menit.
+### [16] Motz dkk (2022) - Benchmarking of Hyperparameter Optimization Techniques
 
-## [6] Forecasting: Principles and Practice
+- **Tanda 1** (hlm. PDF 8). BOHB dan TPE memberi hasil terbaik secara keseluruhan. Dipakai di Subbab 2.6 (hlm. 21).
+- **Tanda 2** (hlm. PDF 8). TPE umumnya mengungguli BOHB pada kumpulan data kecil dan pada algoritme gradient boosting. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.6 (hlm. 21).
+- **Tanda 3** (hlm. PDF 12). Tabel: baris Default Values. Nilai kolom terakhir 0,593 paling jauh dari hasil terbaik. Dipakai di Subbab 2.6 (hlm. 21).
 
-Berkas: `06-hyndman2021fpp3-ditandai.pdf`
+### [17] Rodrigues dan Machado (2025) - High-Frequency Cryptocurrency Price Forecasting
 
-- Hlm. PDF 9 (Bab I dan II, teks): Prediksi merupakan perkiraan kelanjutan deret waktu dari data yang tersedia.
-- Hlm. PDF 62 (Bab II, teks): Naive forecast memakai pengamatan terakhir (juga Gambar Horizon Prediksi dan Naive Forecast).
-- Hlm. PDF 63 (Bab II, teks): Naive forecast optimal bila data mengikuti random walk.
-- Hlm. PDF 63 (Bab II, teks): Varian naive musiman (seasonal naive).
-- Hlm. PDF 64 (Bab II, teks): Varian naive dengan drift.
-- Hlm. PDF 135 (Bab II, teks): Fitur waktu berulang diubah dengan sinus dan kosinus.
-- Hlm. PDF 180 (Bab II, teks): Fitur lag memakai nilai variabel pada periode sebelumnya.
+- **Tanda 1** (hlm. PDF 3). Abstrak: memprediksi harga penutupan sepuluh mata uang kripto. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 6).
+- **Tanda 2** (hlm. PDF 3). Abstrak: data per menit selama 30 hari untuk memprediksi harga 60 menit ke depan. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 6).
+- **Tanda 3** (hlm. PDF 9). Periode pengambilan data 12 Mei sampai 11 Juni 2024. Dipakai di Subbab 2.1 (hlm. 6).
+- **Tanda 4** (hlm. PDF 11). Penskalaan MinMaxScaler diterapkan pada semua fitur sebelum model dijalankan. Menjadi dasar kritik tentang kebocoran data. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 6).
+- **Tanda 5** (hlm. PDF 13). Model lain memakai parameter default, sedangkan LSTM dan GRU dioptimasi. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 6, 8).
+- **Tanda 6** (hlm. PDF 13). LightGBM memakai nilai konfigurasi default. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 6).
+- **Tanda 7** (hlm. PDF 14). Tabel hasil: GRU mencapai RMSE 77,17; MAE 60,20; dan MAPE 0,09%. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 6).
+- **Tanda 8** (hlm. PDF 14). Tabel hasil: XGBoost memberi RMSE 2.050,87 dan MAE 1.053,07, jauh lebih buruk daripada GRU. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 6).
+- **Tanda 9** (hlm. PDF 14). Regresi linear (LR) disebut model terbaik kedua. Dipakai di Subbab 2.1 (hlm. 6).
+- **Tanda 10** (hlm. PDF 15). Kinerja stabil sampai prediksi 240 menit, lalu kesalahannya naik tajam. Dipakai di Subbab 2.1 (hlm. 6).
 
-## [7] Market efficiency of cryptocurrency: evidence from the Bitcoin market
+### [18] Araichi dan Saket (2026) - Feature Selection in Bitcoin Price Forecasting
 
-Berkas: `07-yi2023-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 3). Data harian Bitcoin Januari 2015 sampai Mei 2024, dengan target harga penutupan hari berikutnya. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
+- **Tanda 2** (hlm. PDF 11). Validasi menjaga urutan waktu pada data latih. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 3** (hlm. PDF 11). Pencarian acak dilakukan tiga kali berurutan untuk setiap spesifikasi. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
+- **Tanda 4** (hlm. PDF 18). Tabel hasil: RMSE random walk 1.021,576. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
+- **Tanda 5** (hlm. PDF 18). Tabel hasil: RMSE XGBoost terbaik 2.549,294, lebih besar daripada random walk. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
 
-- Hlm. PDF 1 (Bab I dan II, teks): Pasar efisien bentuk lemah: harga tidak dapat diprediksi dari riwayatnya.
-- Hlm. PDF 1 (Bab I dan II, teks): "First level of information" berarti riwayat harga dan return.
-- Hlm. PDF 1 (Bab I dan II, teks): Pasar Bitcoin ditemukan mendekati efisien.
+### [19] Liu dkk (2023) - Forecasting Cryptocurrency Returns with Machine Learning
 
-## [8] Short-term bitcoin market prediction via machine learning
+- **Tanda 1** (hlm. PDF 5). Data harga dan volume 3.703 mata uang kripto sampai 30 November 2021. Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
+- **Tanda 2** (hlm. PDF 9). Hyperparameter dipilih dengan validasi silang lima bagian. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 3** (hlm. PDF 10). P1DR, yaitu return satu hari sebelumnya, menjadi fitur paling kuat. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 4** (hlm. PDF 10). R2 XGBoost jauh lebih tinggi daripada model OLS (regresi linear). Dipakai di Subbab 1.1 (hlm. 2), Subbab 2.1 (hlm. 7).
 
-Berkas: `08-jaquart2021-ditandai.pdf`
+### [20] Bouteska dkk (2024) - Cryptocurrency Price Forecasting
 
-- Hlm. PDF 11 (Bab I, teks): Akurasi arah gradient boosting (GBC) sekitar 51 sampai 56 persen untuk horizon 1 sampai 60 menit.
-- Hlm. PDF 11 (Bab I, teks): Horizon 1 sampai 60 menit.
+- **Tanda 1** (hlm. PDF 3). Empat mata uang kripto: Bitcoin, Ethereum, Ripple, dan Litecoin. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 2** (hlm. PDF 5). Grid Search dengan validasi silang jendela bergulir. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 3** (hlm. PDF 6). Data diubah menjadi selisih logaritma harga harian, yaitu return. Karena itu pembandingnya juga dihitung pada return. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 4** (hlm. PDF 8). LightGBM dan AdaBoost memberi hasil terbaik untuk Bitcoin dan Ethereum. Dipakai di Subbab 2.1 (hlm. 7).
 
-## [9] Quantifying Cryptocurrency Unpredictability: A Comprehensive Study of Complexity and Forecasting
+### [21] Akyildirim dkk (2023) - Mid-price Movement of Bitcoin Futures
 
-Berkas: `09-puoti2024-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 7). Data diambil pada frekuensi 5, 10, 15, 30, dan 60 menit. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 2** (hlm. PDF 13). Target semua model ialah tanda (arah) return harga tengah Bitcoin futures. Dipakai di Subbab 2.1 (hlm. 7).
+- **Tanda 3** (hlm. PDF 14). Akurasi random walk hampir tidak berbeda dari 50%. Dipakai di Subbab 2.1 (hlm. 8).
+- **Tanda 4** (hlm. PDF 27). Tabel 9: hasil random walk untuk arah harga, sekitar 0,50. Dipakai di Subbab 2.1 (hlm. 8).
+- **Tanda 5** (hlm. PDF 29). Akurasi di luar data latih rata-rata sekitar 55%. Dipakai di Subbab 2.1 (hlm. 7).
 
-- Hlm. PDF 1 (Bab I dan II, teks): Model naive lebih akurat daripada machine learning dan deep learning.
-- Hlm. PDF 2 (Bab II, teks): Data lima mata uang kripto.
-- Hlm. PDF 4 (Bab II, teks): Varian naive: musiman dan drift.
-- Hlm. PDF 6 (Bab II, teks): MAPE naive musiman untuk Bitcoin horizon 1 hari: 1,296%.
-- Hlm. PDF 6 (Bab I dan II, teks): MAPE XGBoost untuk Bitcoin horizon 1 hari: 1,902%.
+### [22] Oprea dan Bara (2026) - Regime-Aware Forecasting for Bitcoin Prices
 
-## [10] Another look at measures of forecast accuracy
+- **Tanda 1** (hlm. PDF 2). Abstrak: lapisan penggabung (meta-learning) memakai XGBoost. Dipakai di Subbab 2.1 (hlm. 8).
+- **Tanda 2** (hlm. PDF 2). Model yang membedakan kondisi pasar (regime) mengungguli model tanpa pembedaan pada semua metrik. Dipakai di Subbab 2.1 (hlm. 8).
+- **Tanda 3** (hlm. PDF 23). Tabel 3 hanya membandingkan dua model. Metode naive tidak termasuk pembanding. Dipakai di Subbab 2.1 (hlm. 8).
 
-Berkas: `10-hyndman2006-ditandai.pdf`
+### [23] Do (2026) - Maturation of Bitcoin Market Microstructure
 
-- Hlm. PDF 5 (Bab II, teks): Galat prediksi: selisih harga sebenarnya dan harga prediksi (juga Gambar Galat Prediksi).
-- Hlm. PDF 6 (Bab I dan II, teks): Naive forecast: prediksi sama dengan pengamatan terakhir.
-- Hlm. PDF 6 (Bab II, teks): Kelemahan MAPE bila nilai sebenarnya nol atau mendekati nol.
-- Hlm. PDF 7 (Bab II, teks): Naive forecast sebagai acuan.
-- Hlm. PDF 7 (Bab II, teks): MAE relatif: MAE model dibagi MAE naive.
+- **Tanda 1** (hlm. PDF 3). Volatilitas menurun, likuiditas meningkat, dan pergerakan return mendekati efisiensi bentuk lemah. Dipakai di Subbab 2.2 (hlm. 9).
+- **Tanda 2** (hlm. PDF 9). Tabel: era 2021–2025 bernilai 0,4821 dan dinilai mendekati random walk. Dipakai di Subbab 2.2 (hlm. 9).
 
-## [11] XGBoost: A Scalable Tree Boosting System
+### [24] Indodax - Public REST API
 
-Berkas: `11-chen2016-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 2). API publik dapat dipakai tanpa kunci akses. Dipakai di Subbab 2.2.1 (hlm. 9), Subbab 3.1 (hlm. 29).
+- **Tanda 2** (hlm. PDF 2). Semua respons dikembalikan dalam format JSON. Dipakai di Subbab 2.2.1 (hlm. 9).
+- **Tanda 3** (hlm. PDF 2). Batas permintaan API publik 180 kali per menit. Dipakai di Subbab 2.2.1 (hlm. 9).
+- **Tanda 4** (hlm. PDF 3). Kenaikan harga BTC/IDR sebesar Rp1.000. Dipakai di Subbab 3.9 (hlm. 45).
+- **Tanda 5** (hlm. PDF 6). Bagian riwayat OHLC (history_v2), yaitu sumber data candle. Dipakai di Subbab 2.2.1 (hlm. 9, 10).
+- **Tanda 6** (hlm. PDF 7). Parameter time frame. Nilai terkecilnya 1 menit. Dipakai di Subbab 2.2.1 (hlm. 9), Subbab 3.1 (hlm. 29).
+- **Tanda 7** (hlm. PDF 7). Contoh respons: waktu, open, high, low, close, dan volume dalam satu objek. Dipakai di Subbab 2.2.1 (hlm. 10).
 
-- Hlm. PDF 2 (Bab II, kotak): Persamaan 2: fungsi objektif dengan penalti kerumitan pohon.
-- Hlm. PDF 2 (Bab I dan II, teks): Penalti (termasuk L2 bobot daun, reg_lambda) mencegah overfitting.
-- Hlm. PDF 3 (Bab II, kotak): Persamaan 5: bobot daun (dasar Gambar Bobot Daun dan Skor Pemecahan).
-- Hlm. PDF 3 (Bab II, kotak): Persamaan 7: penurunan loss (Gain) saat satu simpul dipecah.
-- Hlm. PDF 3 (Bab II, teks): Shrinkage (learning_rate).
-- Hlm. PDF 3 (Bab I dan II, teks): Cara lain mencegah overfitting.
-- Hlm. PDF 3 (Bab II, teks): Column subsampling (colsample_bytree).
+### [25] Liu dkk (2023) - Trading Patterns in the Bitcoin Market
 
-## [12] Bitcoin Price Prediction Using Machine Learning: An Approach to Sample Dimension Engineering
+- **Tanda 1** (hlm. PDF 12). Satu kelompok pengguna memegang posisi rata-rata 22 hari. Dipakai di Subbab 2.3.1 (hlm. 11).
+- **Tanda 2** (hlm. PDF 12). Kelompok lain memegang posisi rata-rata paling lama 5 hari. Dipakai di Subbab 2.3.1 (hlm. 11).
+- **Tanda 3** (hlm. PDF 12). Kelompok pengguna juga dibedakan dari frekuensi transaksinya yang sangat tinggi. Dipakai di Subbab 2.3.1 (hlm. 11).
 
-Berkas: `12-chen2020-ditandai.pdf`
+### [26] Hastie dkk (2009) - The Elements of Statistical Learning
 
-- Hlm. PDF 1 (Bab I, teks): XGBoost pernah diterapkan pada data Bitcoin 5 menit.
-- Hlm. PDF 11 (Bab I, kotak): Tabel 12: hasil XGBoost (XGB) pada data Bitcoin 5 menit.
+- **Tanda 1** (hlm. PDF 327). Nilai prediksi terbaik pada satu daerah pohon ialah rata-rata target di daerah itu (persamaan 9.11). Akibatnya, pohon tidak dapat memprediksi di luar rentang data latih. Dipakai di Subbab 2.3.2 (hlm. 11).
+- **Tanda 2** (hlm. PDF 372). Pohon tidak berubah oleh transformasi monoton pada fitur, sehingga penskalaan tidak menjadi masalah. Menjadi alasan tanpa normalisasi. Dipakai di Subbab 3.4.4 (hlm. 35).
 
-## [13] Forecasting and trading Bitcoin with machine learning techniques and a hybrid volatility/sentiment leverage
+### [27] Tsay (2002) - Analysis of Financial Time Series
 
-Berkas: `13-wei2023-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 16). Definisi log return: logaritma natural dari return kotor (persamaan 1.6). Dipakai di Subbab 2.3.2 (hlm. 11).
+- **Tanda 2** (hlm. PDF 17). Log return beberapa periode ialah jumlah log return setiap periodenya. Dipakai di Subbab 2.3.2 (hlm. 12).
 
-- Hlm. PDF 2 (Bab II, teks): Memeriksa apakah keunggulan hanya muncul karena kebetulan.
-- Hlm. PDF 3 (Bab I dan II, teks): XGBoost menjadi penggabung prediksi terbaik.
-- Hlm. PDF 3 (Bab I dan II, teks): Data Bitcoin harian.
-- Hlm. PDF 6 (Bab II, teks): Memakai XGBoost dan LightGBM.
+### [28] Nasios dan Vogklis (2022) - Blending Gradient Boosted Trees and Neural Networks
 
-## [14] A Comparative Analysis of Gradient Boosting Algorithms
+- **Tanda 1** (hlm. PDF 5). Fitur bergulir berupa rata-rata dan simpangan baku dari data masa lalu. Dipakai di Subbab 2.3.4 (hlm. 13).
+- **Tanda 2** (hlm. PDF 7). Model yang dipakai termasuk LightGBM, yaitu model gradient boosting. Dipakai di Subbab 2.3.4 (hlm. 13).
+- **Tanda 3** (hlm. PDF 20). Tabel A.8 memuat fitur bergulir yang dipakai, misalnya rolling mean 7 dan rolling std 180. Dipakai di Subbab 2.3.4 (hlm. 13).
 
-Berkas: `14-bentejac2021-ditandai.pdf`
+### [29] Friedman (2001) - Greedy Function Approximation
 
-- Hlm. PDF 8 (Bab I dan II, teks): 28 kumpulan data.
-- Hlm. PDF 14 (Bab I dan II, teks): XGBoost default lebih buruk daripada XGBoost yang dioptimasi.
+- **Tanda 1** (hlm. PDF 2). Abstrak: boosting dijelaskan sebagai penambahan model secara bertahap (stagewise additive). Dipakai di Subbab 2.4 (hlm. 14).
+- **Tanda 2** (hlm. PDF 6). Algoritma 1 memuat langkah tebakan awal, sisa kesalahan, pohon baru, dan pembaruan model. Menjadi dasar gambar skema. Dipakai di Subbab 2.4 (hlm. 14, 15).
+- **Tanda 3** (hlm. PDF 16). Regularisasi mencegah overfitting dengan membatasi proses pelatihan. Dipakai di Subbab 2.4 (hlm. 14).
+- **Tanda 4** (hlm. PDF 16). Dua pengatur regularisasinya ialah learning rate dan jumlah komponen (pohon) M. Dipakai di Subbab 2.4 (hlm. 14).
 
-## [15] Algorithms for Hyper-Parameter Optimization
+### [30] Grinsztajn dkk (2022) - Why Do Tree-Based Models Still Outperform Deep Learning
 
-Berkas: `15-bergstra2011-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 2). Abstrak: model berbasis pohon tetap unggul pada data tabel berukuran menengah. Dipakai di Subbab 2.4 (hlm. 14).
 
-- Hlm. PDF 2 (Bab I dan II, teks): Memakai riwayat trial sebelumnya.
-- Hlm. PDF 4 (Bab II, kotak): Persamaan 2: kepadatan l(x) dan g(x) (Gambar Cara Kerja TPE).
-- Hlm. PDF 4 (Bab II, teks): l(x) dari trial dengan loss kecil, g(x) dari sisanya.
-- Hlm. PDF 4 (Bab I dan II, teks): Konfigurasi berikutnya dipilih dari kandidat dengan rasio g(x)/l(x) paling kecil.
+### [31] XGBoost Docs - Python API Reference
 
-## [16] Benchmarking of Hyperparameter Optimization Techniques for Machine Learning Applications in Production
+- **Tanda 1** (hlm. PDF 40). n_estimators ialah jumlah pohon, sama dengan jumlah putaran boosting. Dipakai di Subbab 2.5.3 (hlm. 18).
 
-Berkas: `16-motz2022-ditandai.pdf`
+### [32] XGBoost Docs - XGBoost Parameters
 
-- Hlm. PDF 7 (Bab I dan II, teks): TPE kuat pada data kecil dan model gradient boosting.
-- Hlm. PDF 7 (Bab II, teks): TPE termasuk yang terbaik.
-- Hlm. PDF 11 (Bab II, teks): Pengaturan default paling jauh dari hasil terbaik (0,593).
+- **Tanda 1** (hlm. PDF 4). eta (learning_rate): pengecilan langkah untuk mencegah overfitting. Dipakai di Subbab 2.5.3 (hlm. 18).
+- **Tanda 2** (hlm. PDF 5). max_depth: nilai lebih besar membuat model lebih rumit dan lebih mudah overfitting. Dipakai di Subbab 2.5.3 (hlm. 18).
+- **Tanda 3** (hlm. PDF 5). min_child_weight: batas bawah jumlah bobot (hessian) pada satu daun. Bila kurang, pemecahan dihentikan. Dipakai di Subbab 2.5.3 (hlm. 18).
+- **Tanda 4** (hlm. PDF 5). subsample: bagian baris data latih yang dipakai. Dipakai di Subbab 2.5.3 (hlm. 18).
+- **Tanda 5** (hlm. PDF 6). colsample_bytree: bagian kolom yang dipakai saat membangun setiap pohon. Dipakai di Subbab 2.5.3 (hlm. 18).
+- **Tanda 6** (hlm. PDF 6). lambda: penalti L2 pada bobot. Nilai besar membuat model lebih konservatif. Dipakai di Subbab 2.5.3 (hlm. 18).
+- **Tanda 7** (hlm. PDF 6). alpha: penalti L1 pada bobot. Nilai besar membuat model lebih konservatif. Dipakai di Subbab 2.5.3 (hlm. 18).
+- **Tanda 8** (hlm. PDF 11). objective bawaan ialah reg:squarederror, yaitu regresi dengan loss kuadrat. Dipakai di Subbab 2.5.3 (hlm. 18).
 
-## [17] High-Frequency Cryptocurrency Price Forecasting Using Machine Learning Models: A Comparative Study
+### [33] Probst dkk (2019) - Tunability
 
-Berkas: `17-rodrigues2025-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 15). Pada XGBoost, dua parameter yang paling berpengaruh bila diatur ialah eta (learning rate) dan booster. Dipakai di Subbab 2.5.3 (hlm. 18).
 
-- Hlm. PDF 1 (Bab I dan II, teks): Memprediksi harga sepuluh mata uang kripto.
-- Hlm. PDF 1 (Bab I dan II, teks): Data per menit, 30 hari, horizon 60 menit.
-- Hlm. PDF 7 (Bab II, teks): Periode data 12 Mei sampai 11 Juni 2024.
-- Hlm. PDF 9 (Bab II, teks): Normalisasi dilakukan pada seluruh data (sebelum dibagi).
-- Hlm. PDF 11 (Bab I dan II, teks): Model lain memakai pengaturan default, sedangkan jaringan saraf dioptimasi.
-- Hlm. PDF 11 (Bab II, teks): LightGBM memakai pengaturan default.
-- Hlm. PDF 12 (Bab II, teks): Hasil GRU: MAE 60,20; RMSE 77,17; MAPE 0,09%.
-- Hlm. PDF 12 (Bab II, teks): Regresi linear berada di urutan kedua.
-- Hlm. PDF 12 (Bab II, teks): XGBoost jauh lebih buruk daripada GRU.
-- Hlm. PDF 13 (Bab II, teks): Kinerja GRU stabil sampai 240 menit dan memburuk pada 1.440 menit.
+### [34] Bergstra dan Bengio (2012) - Random Search for Hyper-Parameter Optimization
 
-## [18] Feature Selection in Bitcoin Price Forecasting: Temporal Persistence Across Walk-Forward Periods and Learning Models
+- **Tanda 1** (hlm. PDF 4). Random Search mengambil kombinasi secara acak dan independen dari ruang yang sama dengan grid. Dipakai di Subbab 2.6 (hlm. 19).
 
-Berkas: `18-araichi2026-ditandai.pdf`
+### [35] Bergstra dkk (2013) - Making a Science of Model Search
 
-- Hlm. PDF 2 (Bab I dan II, teks): Data harian Januari 2015 sampai Mei 2024, target harga penutupan besok.
-- Hlm. PDF 10 (Bab I dan II, teks): Hyperparameter XGBoost dicari dengan Random Search dalam tiga tahap.
-- Hlm. PDF 10 (Bab II, teks): Validasi menjaga urutan waktu.
-- Hlm. PDF 17 (Bab I dan II, teks): RMSE random walk 1.021,6.
-- Hlm. PDF 17 (Bab I dan II, teks): RMSE XGBoost terbaik 2.549,3.
+- **Tanda 1** (hlm. PDF 8). Penulis menguji TPE sebagai metode pengaturan hyperparameter otomatis. Dipakai di Subbab 2.6 (hlm. 21).
+- **Tanda 2** (hlm. PDF 8). TPE mencapai tingkat kesalahan 16,2%, lebih rendah daripada Random Search 21,9%. Dipakai di Subbab 2.6 (hlm. 21).
 
-## [19] Forecasting Cryptocurrency Returns with Machine Learning
+### [36] Optuna Docs - TPESampler
 
-Berkas: `19-liu2023ribaf-ditandai.pdf`
-
-- Hlm. PDF 4 (Bab I dan II, teks): 3.703 mata uang kripto, April 2013 sampai November 2021.
-- Hlm. PDF 8 (Bab II, teks): Hyperparameter dipilih dengan validasi silang.
-- Hlm. PDF 9 (Bab I dan II, teks): XGBoost lebih akurat daripada regresi linear.
-- Hlm. PDF 9 (Bab II, teks): Return satu hari sebelumnya paling berpengaruh.
-
-## [20] Cryptocurrency price forecasting - A comparative analysis of ensemble learning and deep learning methods
-
-Berkas: `20-bouteska2024-ditandai.pdf`
-
-- Hlm. PDF 2 (Bab II, teks): Empat mata uang kripto.
-- Hlm. PDF 4 (Bab II, teks): Hyperparameter dicari dengan Grid Search.
-- Hlm. PDF 5 (Bab II, teks): Targetnya return harian (termasuk untuk random walk).
-- Hlm. PDF 7 (Bab II, teks): LightGBM dan AdaBoost terbaik untuk Bitcoin.
-
-## [21] Forecasting mid-price movement of Bitcoin futures using machine learning
-
-Berkas: `21-akyildirim2023-ditandai.pdf`
-
-- Hlm. PDF 6 (Bab II, teks): Time frame 5 sampai 60 menit.
-- Hlm. PDF 12 (Bab II, teks): Targetnya arah perubahan mid-price Bitcoin futures.
-- Hlm. PDF 13 (Bab II, teks): Pembanding random walk hanya untuk arah, dengan akurasi sekitar 50%.
-- Hlm. PDF 26 (Bab II, kotak): Tabel 9: hasil random walk untuk arah harga, sekitar 50%.
-- Hlm. PDF 28 (Bab II, teks): Akurasi arah XGBoost sekitar 55%.
-
-## [22] Regime-Aware Adaptive Forecasting Framework for Bitcoin Prices Using Probabilistic Generative Models
-
-Berkas: `22-oprea2026-ditandai.pdf`
-
-- Hlm. PDF 1 (Bab II, teks): Hasil beberapa model digabungkan dengan XGBoost.
-- Hlm. PDF 1 (Bab II, teks): Model yang membedakan kondisi pasar lebih akurat.
-- Hlm. PDF 22 (Bab II, teks): Pembandingnya tidak mencakup metode naive.
-
-## [23] Maturation of Bitcoin market microstructure: Evidence of institutional-grade liquidity and efficiency (2012-2025)
-
-Berkas: `23-do2026-ditandai.pdf`
-
-- Hlm. PDF 2 (Bab II, teks): Volatilitas menurun dan likuiditas meningkat.
-- Hlm. PDF 8 (Bab II, teks): Era terbaru mendekati random walk.
-
-## [24] Public REST API
-
-Berkas: `24-indodaxapi-ditandai.pdf`
-
-- Hlm. PDF 1 (Bab II dan III, teks): API dapat dipakai tanpa kunci akses.
-- Hlm. PDF 1 (Bab II, teks): Data dikembalikan dalam bentuk JSON.
-- Hlm. PDF 1 (Bab II, teks): Permintaan dibatasi 180 kali per menit.
-- Hlm. PDF 2 (Bab III, teks): Harga BTC/IDR bergerak dalam kelipatan Rp1.000.
-- Hlm. PDF 5 (Bab II dan III, teks): Sumber data candle (Gambar Struktur Data Candle dari API Publik Indodax).
-- Hlm. PDF 6 (Bab III, teks): Menyediakan candle 1 menit.
-- Hlm. PDF 6 (Bab II, teks): Isi satu candle: waktu, OHLC, dan volume (dasar Gambar Struktur Data Candle).
-
-## [25] Trading patterns in the bitcoin market
-
-Berkas: `25-liu2023-ditandai.pdf`
-
-- Hlm. PDF 11 (Bab II, teks): Pengguna Bitcoin dibedakan menurut lama memegang posisi.
-- Hlm. PDF 11 (Bab II, teks): Kelompok lain memegang posisi paling lama 5 hari.
-- Hlm. PDF 11 (Bab II, teks): Dibedakan juga menurut frekuensi transaksi.
-
-## [26] The Elements of Statistical Learning: Data Mining, Inference, and Prediction
-
-Berkas: `26-hastie2009-ditandai.pdf`
-
-- Hlm. PDF 326 (Bab II, teks): Prediksi pohon pada setiap daerah = rata-rata target data latih (pers. 9.11).
-- Hlm. PDF 371 (Bab III, teks): Model pohon tidak terpengaruh perubahan skala fitur.
-
-## [27] Analysis of Financial Time Series
-
-Berkas: `27-tsay2002-ditandai.pdf`
-
-- Hlm. PDF 15 (Bab II, teks): Definisi return logaritmik (pers. 1.6).
-- Hlm. PDF 16 (Bab II, teks): Return logaritmik beberapa periode = jumlah return logaritmik setiap periode.
-
-## [28] Blending gradient boosted trees and neural networks for point and probabilistic forecasting of hierarchical time series
-
-Berkas: `28-nasios2022-ditandai.pdf`
-
-- Hlm. PDF 4 (Bab II, teks): Rata-rata dan simpangan baku bergulir dipakai sebagai fitur.
-- Hlm. PDF 6 (Bab II, teks): Modelnya model boosting (LightGBM).
-- Hlm. PDF 19 (Bab II, teks): Daftar fitur bergulir (Tabel A.8).
-
-## [29] Greedy function approximation: A gradient boosting machine
-
-Berkas: `29-friedman2001-ditandai.pdf`
-
-- Hlm. PDF 1 (Bab II, teks): Gradient boosting membangun model secara bertahap.
-- Hlm. PDF 5 (Bab II, kotak): Algoritma 1 (Gradient Boost), dasar Gambar Skema Gradient Boosting.
-- Hlm. PDF 15 (Bab II, teks): Regularisasi mencegah model terlalu mengikuti data latih.
-- Hlm. PDF 15 (Bab II, teks): Learning rate dan jumlah pohon mencegah overfitting.
-
-## [30] Why do tree-based models still outperform deep learning on typical tabular data?
-
-Berkas: `30-grinsztajn2022-ditandai.pdf`
-
-- Hlm. PDF 1 (Bab II, teks): Model berbasis pohon mengungguli deep learning pada data tabel berukuran menengah.
-
-## [31] Python API Reference
-
-Berkas: `31-xgboostpyapi-ditandai.pdf`
-
-- Hlm. PDF 39 (Bab II, teks): n_estimators: jumlah pohon = jumlah putaran boosting.
-
-## [32] XGBoost Parameters
-
-Berkas: `32-xgboostparams-ditandai.pdf`
-
-- Hlm. PDF 3 (Bab II, teks): learning_rate: faktor pengecil sumbangan setiap pohon.
-- Hlm. PDF 4 (Bab II, teks): max_depth: nilai besar lebih mudah overfitting.
-- Hlm. PDF 4 (Bab II, teks): min_child_weight: pemecahan dibatalkan bila jumlahnya lebih kecil.
-- Hlm. PDF 4 (Bab II, teks): subsample: bagian baris data latih untuk setiap pohon.
-- Hlm. PDF 5 (Bab II, teks): colsample_bytree: bagian fitur untuk setiap pohon.
-- Hlm. PDF 5 (Bab II, teks): reg_lambda: penalti L2.
-- Hlm. PDF 5 (Bab II, teks): reg_alpha: penalti L1.
-- Hlm. PDF 10 (Bab II, teks): Fungsi bawaan untuk regresi: galat kuadrat.
-
-## [33] Tunability: Importance of Hyperparameters of Machine Learning Algorithms
-
-Berkas: `33-probst2019-ditandai.pdf`
-
-- Hlm. PDF 14 (Bab II, teks): Learning rate (eta) termasuk hyperparameter paling berpengaruh.
-
-## [34] Random Search for Hyper-Parameter Optimization
-
-Berkas: `34-bergstra2012-ditandai.pdf`
-
-- Hlm. PDF 3 (Bab II, teks): Random Search mengambil kombinasi secara acak dari ruang pencarian.
-
-## [35] Making a Science of Model Search: Hyperparameter Optimization in Hundreds of Dimensions for Vision Architectures
-
-Berkas: `35-bergstra2013-ditandai.pdf`
-
-- Hlm. PDF 7 (Bab II, teks): Membandingkan TPE dengan Random Search.
-- Hlm. PDF 7 (Bab II, teks): TPE lebih efisien daripada Random Search.
-
-## [36] optuna.samplers
-
-Berkas: `36-optunadocs-ditandai.pdf`
-
-- Hlm. PDF 1 (Bab II, teks): Pencarian diawali 10 trial acak (nilai bawaan).
-- Hlm. PDF 2 (Bab II, teks): Trial awal diambil acak sebelum TPE mulai memilih.
+- **Tanda 1** (hlm. PDF 2). Nilai bawaan jumlah trial awal ialah 10. Dipakai di Subbab 2.6 (hlm. 21).
+- **Tanda 2** (hlm. PDF 3). Random sampling dipakai sampai jumlah trial awal terpenuhi, lalu TPE mulai memilih. Dipakai di Subbab 2.6 (hlm. 21).
 
 Catatan: PDF ini halaman TPESampler versi 5.1.0. Naskah mengutip halaman yang sama versi 5.0.0, dengan nilai bawaan yang juga 10.
 
-## [37] Evaluating time series forecasting models: an empirical study on performance estimation methods
+### [37] Cerqueira dkk (2020) - Evaluating Time Series Forecasting Models
 
-Berkas: `37-cerqueira2020-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 3). Validasi silang merusak urutan waktu pada data deret waktu. Dipakai di Subbab 2.7 (hlm. 21).
+- **Tanda 2** (hlm. PDF 5). Gambar 3: skema penilaian berurutan. Menjadi dasar gambar satu dan beberapa titik asal. Dipakai di Subbab 2.7 (hlm. 21).
+- **Tanda 3** (hlm. PDF 6). Validasi silang K-fold biasanya mengacak data. Dipakai di Subbab 2.7 (hlm. 21).
+- **Tanda 4** (hlm. PDF 8). Memakai satu titik asal berisiko terpengaruh keadaan khusus pada titik itu. Dipakai di Subbab 2.7 (hlm. 21, 22).
 
-- Hlm. PDF 2 (Bab II, teks): Validasi silang biasa merusak urutan waktu.
-- Hlm. PDF 4 (Bab II, kotak): Gambar 3, dasar Gambar Evaluasi dengan Satu dan Beberapa Titik Asal.
-- Hlm. PDF 5 (Bab II, teks): Validasi silang biasa mengacak data.
-- Hlm. PDF 7 (Bab II, teks): Kelemahan satu titik asal.
+### [38] Tashman (2000) - Out-of-sample Tests of Forecasting Accuracy
 
-## [38] Out-of-sample tests of forecasting accuracy: an analysis and review
+- **Tanda 1** (hlm. PDF 4). Hasil dari satu titik asal rentan terganggu kejadian unik pada titik itu. Dipakai di Subbab 2.7 (hlm. 22), Subbab 3.6 (hlm. 37).
+- **Tanda 2** (hlm. PDF 6). Satu periode uji cenderung hanya mencerminkan satu fase kondisi. Dipakai di Subbab 2.7 (hlm. 22), Subbab 3.6 (hlm. 37).
+- **Tanda 3** (hlm. PDF 11). Peringkat akurasi antarmetode berubah cukup besar ketika periode ujinya berganti. Dipakai di Subbab 2.7 (hlm. 22).
 
-Berkas: `38-tashman2000-ditandai.pdf`
+### [39] Lopez de Prado (2018) - Advances in Financial Machine Learning
 
-- Hlm. PDF 3 (Bab II dan III, teks): Satu periode uji rentan terhadap kejadian unik.
-- Hlm. PDF 5 (Bab II dan III, teks): Satu periode uji hanya mencerminkan satu kondisi.
-- Hlm. PDF 10 (Bab II, teks): Urutan akurasi antarmetode berubah ketika periode uji diganti.
-- Hlm. PDF 10 (Bab II, teks): Urutan akurasi antarmetode berubah ketika periode uji diganti (lanjut ke baris berikutnya).
+- **Tanda 1** (hlm. PDF 64). Snippet 7.1: kode untuk membuang baris latih yang labelnya tumpang tindih dengan data uji. Dipakai di Subbab 2.7 (hlm. 22).
+- **Tanda 2** (hlm. PDF 65). Gambar 7.2: baris latih di dekat batas data uji dibuang. Menjadi dasar gambar purging. Dipakai di Subbab 2.7 (hlm. 22).
 
-## [39] Advances in Financial Machine Learning
+Catatan: PDF ini hanya berisi gambar dan kode, bukan teks buku. Definisi purging (hlm. cetak 105) dan kebocoran data (hlm. cetak 104-105) belum bisa ditandai.
 
-Berkas: `39-lopezdeprado2018-ditandai.pdf`
+### [40] Willmott dan Matsuura (2005) - Advantages of MAE over RMSE
 
-- Hlm. PDF 63 (Bab II, kotak): Snippet 7.1: membuang baris latih yang tumpang tindih (purging).
-- Hlm. PDF 64 (Bab II, kotak): Gambar 7.2: purging (dasar Gambar Purging pada Data Latih).
+- **Tanda 1** (hlm. PDF 2). MAE menyatakan rata-rata kesalahan dalam satuan variabel yang diukur. Dipakai di Subbab 2.8.1 (hlm. 24).
+- **Tanda 2** (hlm. PDF 3). Batas bawah RMSE ialah MAE, sehingga RMSE tidak pernah lebih kecil daripada MAE. Dipakai di Subbab 2.8.2 (hlm. 25).
 
-Catatan: berkas ini PDF pendamping yang hanya berisi gambar dan kode, bukan teks buku. Kalimat tentang kebocoran (hlm. cetak 104-105) dan definisi purging (hlm. 105) belum bisa diblok.
+### [41] Hodson (2022) - RMSE or MAE When to Use Them or Not
 
-## [40] Advantages of the mean absolute error (MAE) over the root mean square error (RMSE) in assessing average model performance
+- **Tanda 1** (hlm. PDF 5). Data sering memuat pencilan yang menyimpang dari sebaran normal. Menjadi alasan perlunya ukuran yang tahan. Dipakai di Subbab 2.8.1 (hlm. 24).
+- **Tanda 2** (hlm. PDF 5). Meminimalkan MAE dikenal sebagai bentuk yang tahan (robust). Dipakai di Subbab 2.8.1 (hlm. 24).
 
-Berkas: `40-willmott2005-ditandai.pdf`
+### [42] Gneiting (2011) - Making and Evaluating Point Forecasts
 
-- Hlm. PDF 1 (Bab II, teks): Satuan MAE sama dengan satuan variabel yang diukur.
-- Hlm. PDF 2 (Bab II, teks): RMSE selalu lebih besar atau sama dengan MAE.
+- **Tanda 1** (hlm. PDF 2). Ukuran galat dan tugas prediksi harus dicocokkan, dan sebaiknya ditetapkan di awal. Dipakai di Subbab 2.8.1 (hlm. 24).
 
-## [41] Root-mean-square error (RMSE) or mean absolute error (MAE): when to use them or not
+### [43] Chai dan Draxler (2014) - RMSE or MAE
 
-Berkas: `41-hodson2022-ditandai.pdf`
+- **Tanda 1** (hlm. PDF 2). Gabungan beberapa metrik sering diperlukan untuk menilai model. Dipakai di Subbab 2.8.2 (hlm. 25).
+- **Tanda 2** (hlm. PDF 2). RMSE memberi bobot lebih besar pada galat yang besar. Dipakai di Subbab 2.8.2 (hlm. 25).
+- **Tanda 3** (hlm. PDF 4). Kepekaan RMSE terhadap pencilan menjadi keberatan yang paling umum. Dipakai di Subbab 2.8.2 (hlm. 25).
+- **Tanda 4** (hlm. PDF 4). Satu metrik hanya menunjukkan satu sisi dari kesalahan model. Dipakai di Subbab 2.8.2 (hlm. 25).
 
-- Hlm. PDF 4 (Bab II, teks): MAE lebih tahan terhadap pencilan.
-- Hlm. PDF 4 (Bab II, teks): Alasannya: data sering memuat pencilan.
+### [44] Kim dan Kim (2016) - A New Metric of Absolute Percentage Error
 
-## [42] Making and Evaluating Point Forecasts
+- **Tanda 1** (hlm. PDF 2). MAPE tidak bergantung pada skala dan mudah ditafsirkan. Dipakai di Subbab 2.8.3 (hlm. 25).
 
-Berkas: `42-gneiting2011-ditandai.pdf`
+### [45] Akiba dkk (2019) - Optuna
 
-- Hlm. PDF 1 (Bab II, teks): Ukuran galat ditetapkan sejak awal dan selaras dengan tugas prediksi.
-
-## [43] Root mean square error (RMSE) or mean absolute error (MAE)? - Arguments against avoiding RMSE in the literature
-
-Berkas: `43-chai2014-ditandai.pdf`
-
-- Hlm. PDF 1 (Bab II, teks): RMSE memberi bobot lebih besar pada galat besar.
-- Hlm. PDF 1 (Bab II, teks): MAE dan RMSE sebaiknya dipakai bersama.
-- Hlm. PDF 3 (Bab II, teks): RMSE sensitif terhadap pencilan.
-- Hlm. PDF 3 (Bab II, teks): Satu metrik belum cukup menggambarkan galat.
-
-## [44] A new metric of absolute percentage error for intermittent demand forecasts
-
-Berkas: `44-kim2016-ditandai.pdf`
-
-- Hlm. PDF 1 (Bab II, teks): MAPE bebas skala dan mudah ditafsirkan.
-
-## [45] Optuna: A Next-generation Hyperparameter Optimization Framework
-
-Berkas: `45-akiba2019-ditandai.pdf`
-
-- Hlm. PDF 4 (Bab III, teks): TPE dijalankan dengan TPESampler dari Optuna.
+- **Tanda 1** (hlm. PDF 5). Optuna mendukung berbagai metode pengambilan sampel, termasuk TPE. Dipakai di Subbab 3.7.3 (hlm. 40).

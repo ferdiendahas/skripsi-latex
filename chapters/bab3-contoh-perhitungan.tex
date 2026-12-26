@@ -28,9 +28,13 @@ $x_2$ merupakan \textit{return} menit ke-$(j-1)$, dan target $y$ merupakan
 \textit{return} menit ke-$(j+1)$. Fitur hanya memakai harga sampai menit
 ke-$j$, sedangkan target memakai harga satu menit sesudahnya.
 
-Supaya perhitungan model tetap singkat, contoh ini memakai enam baris data
-latih pada Tabel~\ref{tab:man-latih} dan tiga baris data uji pada
-Tabel~\ref{tab:man-uji}.
+Seluruh baris dibentuk dari satu deret \textit{return} permisalan. Dari menit
+ke-0 sampai menit ke-11, nilainya berturut-turut $0$, $-1$, $-3$, $-3$, $1$,
+$2$, $3$, $0$, $1$, $2$, $-3$, dan $-2$ bp. Baris ke-1 sampai ke-6 menjadi data
+latih pada Tabel~\ref{tab:man-latih}, sedangkan baris ke-8 sampai ke-10 menjadi
+data uji pada Tabel~\ref{tab:man-uji}. Baris ke-7 dibuang sesuai
+Persamaan~\eqref{eq:split}, karena targetnya berada pada menit ke-8, yaitu awal
+data uji.
 
 \begin{table}[H]
   \caption{Data Latih Permisalan}
@@ -43,21 +47,21 @@ Tabel~\ref{tab:man-uji}.
     \hline
     \textbf{$j$} & \textbf{$x_1$ (bp)} & \textbf{$x_2$ (bp)} & \textbf{$y$ (bp)} & \textbf{$g_j$} \\
     \hline
-    1 & $-1$ & $-2$ & $-3$ & $3$ \\
-    2 & $-2$ & $-1$ & $-3$ & $3$ \\
-    3 & $-1$ & $1$ & $0$ & $0$ \\
-    4 & $1$ & $-1$ & $2$ & $-2$ \\
-    5 & $2$ & $2$ & $2$ & $-2$ \\
-    6 & $3$ & $2$ & $2$ & $-2$ \\
+    1 & $-1$ & $0$ & $-3$ & $3$ \\
+    2 & $-3$ & $-1$ & $-3$ & $3$ \\
+    3 & $-3$ & $-3$ & $1$ & $-1$ \\
+    4 & $1$ & $-3$ & $2$ & $-2$ \\
+    5 & $2$ & $1$ & $3$ & $-3$ \\
+    6 & $3$ & $2$ & $0$ & $0$ \\
     \textbf{Jumlah} &  &  & $0$ & $0$ \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:man-latih}, tiga baris pertama memiliki
-\textit{return} target negatif, sedangkan tiga baris terakhir memiliki
-\textit{return} target positif. Kolom $g_j$ dijelaskan pada subbab berikutnya.
+Berdasarkan Tabel~\ref{tab:man-latih}, target pada satu baris sama dengan nilai
+$x_1$ pada baris berikutnya, karena baris-barisnya berurutan menurut waktu.
+Kolom $g_j$ dijelaskan pada subbab berikutnya.
 
 \subsection{Satu Iterasi XGBoost}
 Contoh ini memakai pohon dengan kedalaman 1, $\lambda = 1$, dan $\gamma = 0$. Nilai awal $F_0$ diambil dari
@@ -79,13 +83,14 @@ dengan Persamaan~\eqref{eq:xgbgain} dan dimuat pada Tabel~\ref{tab:man-gain}.
     \hline
     \textbf{Kondisi} & \textbf{Baris kiri} & \textbf{$G_L$} & \textbf{$Q_L$} & \textbf{$G_R$} & \textbf{$Q_R$} & \textbf{\textit{Gain}} \\
     \hline
-    $x_1 < -1{,}5$ & 2 & $3$ & $1$ & $-3$ & $5$ & $3{,}00$ \\
-    $x_1 < 0$ & 1, 2, 3 & $6$ & $3$ & $-6$ & $3$ & \textbf{9,00} \\
-    $x_1 < 1{,}5$ & 1, 2, 3, 4 & $4$ & $4$ & $-4$ & $2$ & $4{,}27$ \\
-    $x_1 < 2{,}5$ & 1, 2, 3, 4, 5 & $2$ & $5$ & $-2$ & $1$ & $1{,}33$ \\
-    $x_2 < -1{,}5$ & 1 & $3$ & $1$ & $-3$ & $5$ & $3{,}00$ \\
-    $x_2 < 0$ & 1, 2, 4 & $4$ & $3$ & $-4$ & $3$ & $4{,}00$ \\
-    $x_2 < 1{,}5$ & 1, 2, 3, 4 & $4$ & $4$ & $-4$ & $2$ & $4{,}27$ \\
+    $x_1 < -2$ & 2, 3 & $2$ & $2$ & $-2$ & $4$ & $1{,}07$ \\
+    $x_1 < 0$ & 1, 2, 3 & $5$ & $3$ & $-5$ & $3$ & \textbf{6,25} \\
+    $x_1 < 1{,}5$ & 1, 2, 3, 4 & $3$ & $4$ & $-3$ & $2$ & $2{,}40$ \\
+    $x_1 < 2{,}5$ & 1, 2, 3, 4, 5 & $0$ & $5$ & $0$ & $1$ & $0{,}00$ \\
+    $x_2 < -2$ & 3, 4 & $-3$ & $2$ & $3$ & $4$ & $2{,}40$ \\
+    $x_2 < -0{,}5$ & 2, 3, 4 & $0$ & $3$ & $0$ & $3$ & $0{,}00$ \\
+    $x_2 < 0{,}5$ & 1, 2, 3, 4 & $3$ & $4$ & $-3$ & $2$ & $2{,}40$ \\
+    $x_2 < 1{,}5$ & 1, 2, 3, 4, 5 & $0$ & $5$ & $0$ & $1$ & $0{,}00$ \\
     \hline
   \end{tabular}
   \endgroup
@@ -95,26 +100,27 @@ Berdasarkan Tabel~\ref{tab:man-gain}, \textit{Gain} terbesar diperoleh pada
 kondisi $x_1 < 0$, yaitu
 \begin{equation*}
   \textit{Gain} = \frac{1}{2}\left[
-    \frac{6^2}{3 + 1} + \frac{(-6)^2}{3 + 1} - \frac{0^2}{6 + 1}
-  \right] - 0 = \frac{1}{2}(9 + 9 - 0) = 9 .
+    \frac{5^2}{3 + 1} + \frac{(-5)^2}{3 + 1} - \frac{0^2}{6 + 1}
+  \right] - 0 = \frac{1}{2}(6{,}25 + 6{,}25 - 0) = 6{,}25 .
 \end{equation*}
 Bobot kedua daun menurut Persamaan~\eqref{eq:xgbbobot} merupakan
 \begin{equation*}
-  w^{*}_{\text{kiri}} = -\frac{6}{3 + 1} = -1{,}5, \qquad
-  w^{*}_{\text{kanan}} = -\frac{-6}{3 + 1} = 1{,}5 .
+  w^{*}_{\text{kiri}} = -\frac{5}{3 + 1} = -1{,}25, \qquad
+  w^{*}_{\text{kanan}} = -\frac{-5}{3 + 1} = 1{,}25 .
 \end{equation*}
 Prediksi setelah satu pohon dihitung dengan Persamaan~\eqref{eq:boosting},
 \begin{equation*}
   F_1 = 0 + 0{,}5 \times w^{*} =
   \begin{cases}
-    -0{,}75~\text{bp}, & x_1 < 0,\\
-    0{,}75~\text{bp}, & \text{lainnya}.
+    -0{,}625~\text{bp}, & x_1 < 0,\\
+    0{,}625~\text{bp}, & \text{lainnya}.
   \end{cases}
 \end{equation*}
 
 \subsection{Prediksi dan Konversi ke Rupiah}
 Data uji permisalan dimuat pada Tabel~\ref{tab:man-uji}. Nilai $x_1$, $x_2$,
-dan $y$ ditulis dalam bp.
+dan $y$ ditulis dalam bp. U1, U2, dan U3 merupakan baris ke-8, ke-9, dan
+ke-10. Harga dibulatkan ke kelipatan Rp100.000.
 
 \begin{table}[H]
   \caption{Data Uji Permisalan}
@@ -127,17 +133,17 @@ dan $y$ ditulis dalam bp.
     \hline
     \textbf{Baris} & \textbf{$x_1$} & \textbf{$x_2$} & \textbf{$y$} & \textbf{$P_t$ (Rp)} & \textbf{$P_{t+1}$ (Rp)} \\
     \hline
-    U1 & $-2$ & $-1$ & $-2$ & $1.000.000.000$ & $999.800.000$ \\
-    U2 & $1$ & $2$ & $1$ & $999.800.000$ & $999.900.000$ \\
-    U3 & $-1$ & $1$ & $1$ & $999.900.000$ & $1.000.000.000$ \\
+    U1 & $1$ & $0$ & $2$ & $1.000.000.000$ & $1.000.200.000$ \\
+    U2 & $2$ & $1$ & $-3$ & $1.000.200.000$ & $999.900.000$ \\
+    U3 & $-3$ & $2$ & $-2$ & $999.900.000$ & $999.700.000$ \\
     \hline
   \end{tabular}
   \endgroup
 \end{table}
 
-Berdasarkan Tabel~\ref{tab:man-uji}, harga turun Rp200.000 pada U1, lalu naik
-Rp100.000 pada U2 dan U3. Baris U1 dan U3 masuk ke daun $x_1 < 0$, sedangkan
-baris U2 masuk ke daun lainnya. Prediksi \textit{return} dimuat pada
+Berdasarkan Tabel~\ref{tab:man-uji}, harga naik Rp200.000 pada U1, lalu turun
+Rp300.000 pada U2 dan Rp200.000 pada U3. Baris U3 masuk ke daun $x_1 < 0$,
+sedangkan baris U1 dan U2 masuk ke daun lainnya. Prediksi \textit{return} dimuat pada
 Tabel~\ref{tab:man-pred}. \textit{Naive forecast} selalu memprediksi
 \textit{return} 0, karena harga dianggap tidak berubah.
 
@@ -152,9 +158,9 @@ Tabel~\ref{tab:man-pred}. \textit{Naive forecast} selalu memprediksi
     \hline
     \textbf{Baris} & \textbf{\textit{Naive forecast}} & \textbf{XGBoost} \\
     \hline
-    U1 & $0$ & $-0{,}75$ \\
-    U2 & $0$ & $0{,}75$ \\
-    U3 & $0$ & $-0{,}75$ \\
+    U1 & $0$ & $0{,}625$ \\
+    U2 & $0$ & $0{,}625$ \\
+    U3 & $0$ & $-0{,}625$ \\
     \hline
   \end{tabular}
   \endgroup
@@ -165,8 +171,8 @@ tempat baris tersebut berada. Prediksi \textit{return} dikembalikan ke rupiah de
 Persamaan~\eqref{eq:konversi}. Sebagai contoh, prediksi XGBoost pada baris U1
 merupakan
 \begin{equation*}
-  \hat{P} = 1.000.000.000 \times \exp\!\left(-0{,}75 \times 10^{-4}\right)
-  \approx 999.925.000 .
+  \hat{P} = 1.000.000.000 \times \exp\!\left(0{,}625 \times 10^{-4}\right)
+  \approx 1.000.062.500 .
 \end{equation*}
 Karena \textit{return} sangat kecil, $\exp(r) \approx 1 + r$. Supaya
 sederhana, galat pada contoh ini dihitung dengan pembulatan 1~bp
@@ -184,9 +190,9 @@ Hasilnya dimuat pada Tabel~\ref{tab:man-galat}.
     \hline
     \textbf{Baris} & \textbf{\textit{Naive forecast}} & \textbf{XGBoost} \\
     \hline
-    U1 & $-200.000$ & $-125.000$ \\
-    U2 & $100.000$ & $25.000$ \\
-    U3 & $100.000$ & $175.000$ \\
+    U1 & $200.000$ & $137.500$ \\
+    U2 & $-300.000$ & $-362.500$ \\
+    U3 & $-200.000$ & $-137.500$ \\
     \hline
   \end{tabular}
   \endgroup
@@ -201,27 +207,27 @@ dipakai pada perhitungan metrik berikutnya.
 MAE \textit{naive forecast} dan MAE XGBoost menurut Persamaan~\eqref{eq:mae} merupakan
 \begin{equation*}
   \begin{aligned}
-  \text{MAE}_{\text{naive}} &= \frac{200.000 + 100.000 + 100.000}{3}
-    = 133.333{,}33, \\
-  \text{MAE}_{\text{XGBoost}} &= \frac{125.000 + 25.000 + 175.000}{3}
-    = 108.333{,}33 .
+  \text{MAE}_{\text{naive}} &= \frac{200.000 + 300.000 + 200.000}{3}
+    = 233.333{,}33, \\
+  \text{MAE}_{\text{XGBoost}} &= \frac{137.500 + 362.500 + 137.500}{3}
+    = 212.500 .
   \end{aligned}
 \end{equation*}
 MAE XGBoost relatif terhadap \textit{naive forecast} menurut Persamaan~\eqref{eq:maenaive} merupakan
 \begin{equation*}
-  \left(\frac{108.333{,}33}{133.333{,}33} - 1\right) \times 100\% = -18{,}75\% .
+  \left(\frac{212.500}{233.333{,}33} - 1\right) \times 100\% = -8{,}93\% .
 \end{equation*}
 RMSE XGBoost menurut Persamaan~\eqref{eq:rmse} merupakan
 \begin{equation*}
-  \sqrt{\frac{125.000^2 + 25.000^2 + 175.000^2}{3}}
-  = \sqrt{15.625.000.000} = 125.000 .
+  \sqrt{\frac{137.500^2 + 362.500^2 + 137.500^2}{3}}
+  = \sqrt{56.406.250.000} = 237.500 .
 \end{equation*}
 MAPE XGBoost menurut Persamaan~\eqref{eq:mape} dihitung terhadap harga
 sebenarnya $P_{t+1}$, yaitu
 \begin{equation*}
-  \frac{100\%}{3}\left(\frac{125.000}{999.800.000} +
-  \frac{25.000}{999.900.000} + \frac{175.000}{1.000.000.000}\right)
-  = 0{,}0108\% .
+  \frac{100\%}{3}\left(\frac{137.500}{1.000.200.000} +
+  \frac{362.500}{999.900.000} + \frac{137.500}{999.700.000}\right)
+  = 0{,}0213\% .
 \end{equation*}
 Tabel~\ref{tab:man-metrik} merangkum seluruh metrik.
 
@@ -236,8 +242,8 @@ Tabel~\ref{tab:man-metrik} merangkum seluruh metrik.
     \hline
     \textbf{Model} & \textbf{MAE (Rp)} & \textbf{RMSE (Rp)} & \textbf{MAPE (\%)} & \textbf{\shortstack{MAE relatif terhadap\\\textit{naive forecast} (\%)}} \\
     \hline
-    \textit{Naive forecast} & $133.333{,}33$ & $141.421{,}36$ & $0{,}0133$ & -- \\
-    XGBoost & $108.333{,}33$ & $125.000{,}00$ & $0{,}0108$ & $-18{,}75$ \\
+    \textit{Naive forecast} & $233.333{,}33$ & $238.047{,}61$ & $0{,}0233$ & -- \\
+    XGBoost & $212.500{,}00$ & $237.500{,}00$ & $0{,}0213$ & $-8{,}93$ \\
     \hline
   \end{tabular}
   \endgroup
